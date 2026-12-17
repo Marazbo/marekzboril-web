@@ -40,66 +40,72 @@
   </script>
   <style>
     *{box-sizing:border-box}
-    :root{color-scheme:dark;--blue:#8bd5ff;--line:#36434e;--soft:#bfccd5}
-    body{margin:0;background:#10171e;color:#f6f8fa;font:1rem/1.6 Arial,sans-serif}
-    header,main,footer{width:min(1100px,91%);margin:auto}
-    a{color:var(--blue);text-underline-offset:.2em}
-    a:hover{color:white}
-    :focus-visible{outline:3px solid #ffd78a;outline-offset:4px}
-    .skip{position:absolute;top:-6rem;background:#111;padding:1rem}
+    :root{--red:#d82034;--wine:#a11c36;--ink:#353535;--paper:#f4f4f4;--edge:max(6%,(100% - 1140px)/2)}
+    body{margin:0;color:var(--ink);font:1.04rem/1.65 Arial,sans-serif}
+    a,summary{color:var(--wine);text-underline-offset:.22em}
+    a:hover,summary:hover{color:#79112a}
+    :focus-visible{outline:3px solid #126292;outline-offset:4px}
+    .skip{position:absolute;top:-6rem;background:white;padding:1rem}
     .skip:focus{top:0}
-    nav,.actions,footer{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
-    nav{padding:1.25rem 0;border-bottom:1px solid var(--line)}
-    nav a{color:#eef5fb;text-decoration:none}
+    nav,.actions,footer{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+    nav{padding:1rem var(--edge);border-bottom:1px solid #ddd;font-size:.95rem}
+    nav a{color:inherit;text-decoration:none;padding:.55rem 0}
     nav a:hover{text-decoration:underline}
-    .brand{margin-right:auto;letter-spacing:.08em;font-weight:700;color:var(--blue)}
-    .hero,.contact{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%}
-    .hero,section{padding:clamp(2rem,5vw,4rem) 0}
-    section,footer{border-top:1px solid var(--line)}
+    .brand{margin-right:auto;display:flex;align-items:center;gap:.8rem;font-weight:bold;font-size:1.13rem}
+    .brand span{background:var(--red);color:white;padding:.38rem .5rem;letter-spacing:-.05em}
+    .hero,section{padding:clamp(3rem,6vw,5.5rem) var(--edge)}
+    .hero,.contact,.services,#o-mne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:5vw}
     h1,h2,h3,p{margin:0}
-    h1,h2,h3{line-height:1.18}
+    h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
     h1,h2{font-family:Georgia,serif;font-weight:400}
-    h1{font-size:clamp(2.6rem,6.2vw,5.25rem);letter-spacing:-.045em}
-    h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.45rem}
-    h3{font-size:1.18rem;margin:.75rem 0}
-    p{color:var(--soft)}
-    .kicker{color:var(--blue);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;margin-bottom:.75rem}
-    .lead{max-width:48ch;margin:1.1rem 0 1.65rem;font-size:1.12rem}
-    .actions{gap:1.15rem}
-    button,.cta{cursor:pointer;background:var(--blue);color:#091d2c;border:0;border-radius:.45rem;padding:.8rem 1.15rem;font:700 1rem/1.4 Arial,sans-serif;text-decoration:none}
-    button:hover,.cta:hover{background:#c1e9ff;color:#091d2c}
-    img{display:block;width:100%;height:auto;border-radius:.7rem;object-fit:cover}
-    .hero img{aspect-ratio:4/3}
-    .services,.benefit-list,.listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-    .services{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .service img{aspect-ratio:2.4}
-    .benefit-item{border-top:2px solid #5988a4}
-    .listing{display:flex;flex-direction:column;padding:1.35rem;background:#1a2631;border-radius:.65rem;color:white;text-decoration:none;border:1px solid var(--line)}
-    .listing:hover{border-color:var(--blue)}
-    .listing h3{font-size:1.32rem}
+    h1{font-size:clamp(2.7rem,6vw,5.2rem)}
+    h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:2rem}
+    h3{font-size:1.4rem;margin:1.2rem 0 .75rem}
+    p{color:#515151}
+    .kicker{color:var(--wine);font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;font-weight:bold;margin-bottom:1rem}
+    .hero .kicker:before{content:"";display:inline-block;width:2.6rem;border-top:3px solid var(--red);vertical-align:middle;margin-right:.8rem}
+    .role{font-size:clamp(1.15rem,1.65vw,1.45rem);margin-top:.65rem}
+    .lead{max-width:45ch;margin:1.2rem 0 1.8rem}
+    .actions{gap:1.25rem;font-weight:bold;font-size:.97rem}
+    button,.cta{cursor:pointer;background:var(--red);color:white;border:0;border-radius:3px;padding:.95rem 1.35rem;font:700 1rem/1.4 Arial,sans-serif;text-decoration:none}
+    button:hover,.cta:hover{background:var(--wine);color:white}
+    img{display:block;width:100%;height:auto;object-fit:cover}
+    .hero img{aspect-ratio:1.22;box-shadow:12px 12px var(--paper)}
+    #o-mne,#properties,.contact{background:var(--paper)}
+    #o-mne{grid-template-columns:1fr 2fr;padding-block:3rem}
+    #o-mne h2{margin-bottom:0}
+    #o-mne p+p{margin-top:.7rem}
+    .services,.contact{align-items:start}
+    .services img{aspect-ratio:2.45}
+    .benefit-list,.listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+    .benefit-item{border-top:2px solid var(--red)}
+    .listing{display:flex;flex-direction:column;padding:clamp(1rem,2vw,2rem);background:white;color:inherit;text-decoration:none;border-top:3px solid var(--wine)}
+    .listing:hover{border-color:var(--red);box-shadow:0 6px 20px #35353514}
+    .listing h3{margin-top:0}
     .listing strong{margin-top:auto;padding-top:1.4rem;font-size:1.25rem}
-    .listing span{color:var(--blue);margin-top:.7rem;text-decoration:underline}
-    .all{display:inline-block;margin-top:1.5rem}
-    .contact{align-items:start}
+    .listing span{color:var(--wine);margin-top:.7rem;text-decoration:underline}
+    .all{display:inline-block;margin-top:1.7rem;font-weight:bold}
     .contact p{margin-bottom:1rem}
     .contact a{overflow-wrap:anywhere}
     form{display:grid;gap:.45rem;min-width:0}
-    input,textarea{width:100%;padding:.68rem;border:1px solid #748797;border-radius:.4rem;background:#17232e;color:white;font:inherit;margin-bottom:.4rem}
+    input,textarea{width:100%;min-width:0;padding:.68rem;border:1px solid #777;border-radius:3px;background:white;color:inherit;font:inherit;margin-bottom:.4rem}
     textarea{resize:vertical}
-    details{margin:.75rem 0;font-size:.95rem;color:var(--soft)}
+    details{margin:.75rem 0;font-size:.95rem}
     details p{margin:.75rem 0}
-    summary{color:var(--blue);cursor:pointer;padding:.4rem 0}
-    footer{align-items:start;justify-content:space-between;font-size:.95rem;padding:2rem 0 3rem}
-    footer p{max-width:40rem}
-    @media(max-width:760px){
-      .hero,.contact,.services,.benefit-list,.listings{grid-template-columns:1fr;gap:1.4rem}
-      .hero img,.service img{aspect-ratio:2}
-      nav{gap:.85rem;font-size:.94rem;justify-content:space-between}
-      .brand{display:none}
-      nav a{padding:.35rem 0}
-      .lead{font-size:1rem}
+    summary{cursor:pointer;padding:.4rem 0}
+    footer{background:var(--ink);align-items:start;justify-content:space-between;font-size:.95rem;padding:2.5rem var(--edge)}
+    footer p{color:#eee}
+    footer a,footer a:hover{color:white;outline-color:white!important}
+    @media(max-width:850px){
+      .hero,.contact,.services,.benefit-list,.listings,#o-mne{grid-template-columns:1fr;gap:1.7rem}
+      .hero img{aspect-ratio:1.8;box-shadow:6px 6px var(--paper)}
+      nav{gap:.5rem;font-size:.9rem;justify-content:space-between}
+      .brand{width:100%;padding:0}
       .actions{gap:1rem}
-      .actions a{font-size:.95rem}
+      .lead{margin:1rem 0 1.4rem}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      a,button{transition:color .18s,background-color .18s,box-shadow .18s}
     }
   </style>
 </head>
@@ -107,7 +113,8 @@
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <header>
   <nav aria-label="Hlavní navigace">
-    <a class="brand" href="#top">MZ</a>
+    <a class="brand" href="#top"><span aria-hidden="true">MZ</span>Marek Zbořil</a>
+    <a href="#o-mne">O mně</a>
     <a href="#sluzby">Služby</a>
     <a href="#properties">Nemovitosti</a>
     <a href="#kontakt">Kontakt</a>
@@ -116,42 +123,40 @@
 <main id="obsah">
   <div class="hero">
     <div>
-      <p class="kicker">Hradec Králové · Manažer Swiss Life Select</p>
+      <p class="kicker">Hradec Králové</p>
       <h1>Marek Zbořil</h1>
-      <p style="font-size:1.18rem;margin-top:.7rem;color:white">Realitní makléř a finanční konzultant</p>
-      <p class="lead">Prodáváte nemovitost, vybíráte hypotéku nebo přemýšlíte, kam investovat? Probereme vaše plány a společně vybereme další krok.</p>
+      <p class="role">Realitní makléř a finanční konzultant</p>
+      <p class="lead">Pomohu vám prodat nemovitost, naplánovat koupi nového bydlení i vybrat hypotéku, která se vejde do vašeho rozpočtu.</p>
       <div class="actions">
-        <a class="cta" href="tel:+420730667124">Zavolat 730 667 124</a>
-        <a href="#kontakt">Domluvit konzultaci</a>
+        <a class="cta" href="#kontakt">Domluvit konzultaci →</a>
+        <a href="tel:+420730667124">730 667 124</a>
       </div>
     </div>
     <img src="images/reality.webp" width="880" height="587" fetchpriority="high" alt="Ilustrační pohled na dům u vody">
   </div>
+  <section id="o-mne">
+    <h2>O mně</h2>
+    <div>
+      <p>Jsem manažer ve Swiss Life Select v Hradci Králové. Propojuji reality s finančním poradenstvím a jsem členem Mensy ČR.</p>
+      <p>Když například prodáváte byt a kupujete dům, společně naplánujeme, kdy dát byt do nabídky, kolik peněz z prodeje můžete použít a jak financovat rozdíl.</p>
+    </div>
+  </section>
   <section id="sluzby">
     <h2>S čím vám pomohu</h2>
     <div class="services">
-      <div class="service">
-        <img src="images/konzultace.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
-        <h3>Realitní služby</h3>
-        <p>Prodáváte byt, dům nebo pozemek? Pomohu vám stanovit nabídkovou cenu, zajistím profesionální fotografie a připravím inzerát pro zájemce.</p>
-      </div>
-      <div class="service">
-        <img src="images/uver.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
-        <h3>Úvěry a hypotéky</h3>
-        <p>Ještě před první prohlídkou spočítáme, kolik můžete dát za bydlení. Projdeme vlastní úspory, měsíční splátku i rezervu na nečekané výdaje.</p>
-      </div>
-      <div class="service">
+      <div>
         <img src="images/pojisteni.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
-        <h3>Pojištění</h3>
-        <p>Projdeme vaše pojistné smlouvy a ukážu vám, co pojištění kryje, kde má limity a kdy pojišťovna nemusí škodu uhradit.</p>
+        <h3>Reality</h3>
+        <p>Prodáváte byt, dům nebo pozemek? Pomohu vám stanovit nabídkovou cenu, zajistím profesionální fotografie a připravím inzerát pro zájemce.</p>
+        <a class="all" href="#properties">Prohlédnout nemovitosti ↓</a>
       </div>
-      <div class="service">
-        <img src="images/investice.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
-        <h3>Investice</h3>
-        <p>Kdy budete peníze potřebovat a jak velký pokles hodnoty investice unesete? Podle toho společně sestavíme plán a probereme rizika i poplatky.</p>
+      <div>
+        <img src="images/konzultace.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
+        <h3>Finance</h3>
+        <p>Spočítáme dostupnou splátku hypotéky i rezervu na nečekané výdaje. Projdeme vaše pojištění a podle vašich plánů a vztahu k riziku probereme možnosti investování.</p>
+        <a class="all" href="#kontakt">Domluvit konzultaci zdarma →</a>
       </div>
     </div>
-    <a class="all" href="#kontakt">Domluvit konzultaci zdarma →</a>
   </section>
   <section id="properties">
     <h2>Aktuální nabídka nemovitostí</h2>
@@ -184,31 +189,22 @@
     <a class="all" href="https://swisslife-reality.cz/reality/makler/marek.zboril">Všechny moje nabídky na Swiss Life Select Reality →</a>
   </section>
   <section id="benefits">
-  <h2>Proč si vybrat právě mě</h2>
-  <div class="benefit-list">
-    <div class="benefit-item">
-
-      <h3>Analytické schopnosti</h3>
-      <p>
-        Dokážu se rychle zorientovat i ve složitějších situacích a najít řešení, která jsou promyšlená a fungují v praxi. Moje analytické schopnosti dokazuje i členství v Mense ČR.
-      </p>
+    <h2>Jak spolu budeme pracovat</h2>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <h3>Vaše priority</h3>
+        <p>Na první schůzce si ujasníme, co chcete změnit, jaký máte rozpočet a které termíny potřebujete dodržet.</p>
+      </div>
+      <div class="benefit-item">
+        <h3>Porovnání možností</h3>
+        <p>Ukážu vám, jak se jednotlivé varianty projeví v měsíčních výdajích a s jakými náklady a riziky počítat.</p>
+      </div>
+      <div class="benefit-item">
+        <h3>Konkrétní postup</h3>
+        <p>Domluvíme se, co zařídím já, jaké podklady budete potřebovat a čím začneme.</p>
+      </div>
     </div>
-    <div class="benefit-item">
-
-      <h3>Komplexní služby</h3>
-      <p>
-        Postarám se o vše od investic a pojištění až po reality a úvěry. Veškeré služby propojím tak, aby pro vás dávaly smysl a přinesly skutečný užitek.
-      </p>
-    </div>
-    <div class="benefit-item">
-
-      <h3>Individuální přístup</h3>
-      <p>
-        Vždy hledám řešení na míru vašim potřebám a cílům. S každým klientem jednám s respektem a navrhuji to nejlepší pro jeho situaci.
-      </p>
-    </div>
-  </div>
-</section>
+  </section>
   <section id="kontakt" class="contact">
     <div>
       <h2>Domluvit konzultaci</h2>
