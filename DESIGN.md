@@ -33,3 +33,11 @@ Na /o-mne/ a v úvodu psát střídmě v první osobě. Přístup ke klientům v
 ## Pohyb ilustrací
 
 Při úpravách synchronizovat statické SVG a jejich varianty -motion.svg. Animace je jednorázová. Prvek picture vybírá pohyb pouze při prefers-reduced-motion: no-preference. Výchozí obrázek zůstává statický.
+
+## Finance, vyhledávání a soukromí
+
+V sekci Finance jsou samostatné stránky hypoték, pojištění a investic. Kalkulačka sčítá celé roky a měsíce, celkem 1 až 600 splátek. Příklad při 0 % a 18 měsících je 180 000 Kč / 18 = 10 000 Kč. Při změnách ověřit také kombinaci 1 roku a 6 měsíců.
+
+Při publikaci přidat stránku do sitemap.xml, odkaz ze související stránky, kanonickou URL, strukturovaná data. Na úvodu ponechat dva nejnovější články. Hradec Králové uvádět tam, kde to dává smysl. Neuvádět sídlo jako místo pro návštěvy bez domluvy.
+
+Statistiky udržovat neveřejné. Žádné skutečné počty v repozitáři ani veřejné rozhraní pro čtení. Souhrny případně odesílat jen majiteli. Nesbírat identifikátory, obsah formulářů ani hodnoty kalkulačky. Rozlišovat zobrazení, kliknutí, pokusy o odeslání a přijaté poptávky. Přijaté poptávky ověřovat v Netlify Forms, doručení v poště.

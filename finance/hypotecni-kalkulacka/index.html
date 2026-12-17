@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hypoteční kalkulačka – výpočet měsíční splátky | Marek Zbořil</title>
+  <title>Hypoteční kalkulačka a splátky spotřebitelských úvěrů | Marek Zbořil</title>
   <meta name="description" content="Spočítejte si splátku hypotéky, celkové úroky a dopad vyšší sazby. Bez registrace a bez odesílání zadaných údajů.">
   <link rel="canonical" href="https://marekzboril.cz/finance/hypotecni-kalkulacka/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/web.css">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:title" content="Hypoteční kalkulačka – výpočet měsíční splátky | Marek Zbořil">
+  <meta property="og:title" content="Hypoteční kalkulačka a splátky spotřebitelských úvěrů | Marek Zbořil">
   <meta property="og:description" content="Spočítejte si splátku hypotéky, celkové úroky a dopad vyšší sazby. Bez registrace a bez odesílání zadaných údajů.">
   <meta property="og:url" content="https://marekzboril.cz/finance/hypotecni-kalkulacka/">
   <meta property="og:image" content="https://marekzboril.cz/images/sdileni.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marek Zbořil", "item": "https://marekzboril.cz/"}, {"@type": "ListItem", "position": 2, "name": "Finance", "item": "https://marekzboril.cz/finance/"}, {"@type": "ListItem", "position": 3, "name": "Hypoteční kalkulačka", "item": "https://marekzboril.cz/finance/hypotecni-kalkulacka/"}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -32,7 +33,7 @@
   <section class="mortgage">
     <p class="kicker"><a href="/finance/">Finance</a> · Bydlení</p>
     <h1>Hypoteční kalkulačka</h1>
-    <p>Kolik budete měsíčně splácet? Upravte ukázkové hodnoty podle sebe. Čísla zůstávají ve vašem prohlížeči.</p>
+    <p>Spočítejte si splátku hypotéky nebo spotřebitelského úvěru. Pro 18 měsíců zadejte 1 rok a 6 měsíců nebo 0 let a 18 měsíců. Čísla zůstávají ve vašem prohlížeči.</p>
     <noscript>Pro výpočet zapněte JavaScript nebo mi <a href="tel:+420730667124">zavolejte</a>.</noscript>
     <div class="calculator" hidden>
       <div>
@@ -42,9 +43,17 @@
         <label for="rate">Roční úroková sazba (%)</label>
         <input id="rate" inputmode="decimal" value="5" data-min="0" data-max="30" aria-describedby="rate-error">
         <small hidden id="rate-error">Zadejte 0 až 30 % s nejvýše třemi desetinnými místy.</small>
-        <label for="years">Doba splácení (roky)</label>
-        <input id="years" inputmode="numeric" value="30" data-min="1" data-max="50" aria-describedby="years-error">
-        <small hidden id="years-error">Zadejte 1 až 50 celých let.</small>
+        <fieldset class="term"><legend>Doba splácení</legend><div><div><label for="years">Roky</label>
+        <input id="years" inputmode="numeric" value="30" data-min="0" data-max="50" aria-describedby="years-error">
+        <small hidden id="years-error">Zadejte 0 až 50 celých let.</small>
+        </div><div>
+          <label for="months">Měsíce navíc</label>
+          <input id="months" inputmode="numeric" value="0" data-min="0" data-max="600" aria-describedby="months-error">
+          <small hidden id="months-error">Zadejte 0 až 600 měsíců.</small>
+        </div></div>
+        <small hidden id="term-error">Celkem zadejte 1 až 600 měsíců.</small>
+        <small id="duration"></small>
+        </fieldset>
       </div>
       <div class="summary" aria-live="polite" aria-atomic="true">
         <p id="warning" hidden>Pro výpočet opravte označené údaje.</p>
@@ -59,7 +68,7 @@
         </div>
       </div>
     </div>
-    <p style="margin-bottom:1rem">Kalkulačku můžete použít i pro spotřebitelský úvěr se stejnými měsíčními splátkami a pevnou sazbou. Zadejte roční úrokovou sazbu, nikoli RPSN, a dobu splácení v celých letech.</p>
+    <p style="margin-bottom:1rem">Pro úvěr se stejnými měsíčními splátkami zadejte roční úrokovou sazbu, nikoli RPSN. Kalkulačka se nehodí pro kreditní karty ani kontokorenty.</p>
     <p>Výpočet je orientační. Předpokládá stejnou sazbu po celou dobu, pravidelné měsíční splátky a žádné poplatky ani pojištění. Po skončení fixace se může splátka změnit. Ukázková sazba není nabídkou úvěru.</p>
     <details>
       <summary>Jak číst výsledky?</summary>

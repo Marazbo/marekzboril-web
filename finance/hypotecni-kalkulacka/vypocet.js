@@ -11,7 +11,7 @@ function payment(amount, percent, months) {
 }
 
 function calculate() {
-  const [amount, percent, years] = fields.map((field, i) => {
+  const [amount, percent, years, extraMonths] = fields.map((field, i) => {
     const raw = field.value.trim();
     const pattern = i === 1 ? /^\d+(?:[.,]\d{1,3})?$/ : i === 0 ? /^(?:\d+|\d{1,3}(?:\s\d{3})+)$/ : /^\d+$/;
     const value = Number(raw.replace(/\s/g, '').replace(',', '.'));
@@ -20,12 +20,16 @@ function calculate() {
     document.getElementById(field.id + '-error').hidden = valid;
     return value;
   });
-  const invalid = fields.some(field => field.matches('[aria-invalid="true"]'));
+  const months = years * 12 + extraMonths;
+  const badTerm = fields.slice(2).every(f => f.getAttribute('aria-invalid') === 'false')
+    && (months < 1 || months > 600);
+  document.querySelector('#term-error').hidden = !badTerm;
+  const invalid = badTerm || fields.some(field => field.matches('[aria-invalid="true"]'));
+  document.querySelector('#duration').textContent = invalid ? '' : 'Počet splátek: ' + months;
   result.hidden = invalid;
   document.querySelector('#warning').hidden = !invalid;
   if (invalid) return;
 
-  const months = years * 12;
   const monthly = payment(amount, percent, months);
   const total = monthly * months;
   const higher = payment(amount, percent + 1, months);
