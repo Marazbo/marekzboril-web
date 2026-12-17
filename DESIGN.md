@@ -12,4 +12,8 @@ Soubory mesto.svg, bydleni.svg a rozpocet.svg vznikly pro tento web kresbou z ge
 
 ## Stránky služeb
 
-/reality/ a /finance/ sdílejí s úvodem web.css. Při změnách navigace a patičky kontrolovat všechny tři stránky. Nabídky a formulář udržovat na úvodu, kam vedou odkazy /#properties a /#kontakt.
+/reality/ a /finance/ sdílejí s úvodem web.css. Při změnách navigace a patičky kontrolovat všechny stránky včetně článků. Nabídky a formulář udržovat na úvodu, kam vedou odkazy /#properties a /#kontakt.
+
+## Články
+
+Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klienta a ukázat konkrétní příklad. Modelové částky označit. Při publikaci aktualizovat přehled /clanky/, odkaz u příslušné služby a sitemap.xml.
