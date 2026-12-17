@@ -94,3 +94,18 @@ nav [aria-current]{color:var(--wine);text-decoration:underline;text-decoration-t
   nav a:nth-child(3n){text-align:center}
   nav a:nth-child(3n+1):not(.brand){text-align:right}
 }
+
+.mortgage h1{margin-bottom:1rem}
+.calculator:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:3vw;margin:2rem 0}
+.calculator label,.calculator small:not([hidden]){display:block}
+.calculator input{margin:.3rem 0 .7rem;font-size:1.15rem}
+.calculator small{color:var(--wine);margin-bottom:.8rem}
+.calculator [aria-invalid=true]{border:2px solid var(--wine)}
+.calculator .summary{padding:clamp(1rem,3vw,2.4rem);background:white;border-top:3px solid var(--red);overflow-wrap:anywhere}
+#monthly{font:clamp(1.8rem,4vw,3rem) Georgia,serif}
+.calculator dl{margin-bottom:0}
+.calculator dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;border-top:1px solid #ddd;padding:.6rem 0}
+.calculator dd{margin:0;font-weight:bold}
+@media(max-width:850px){
+  .calculator:not([hidden]){grid-template-columns:minmax(0,1fr)}
+}

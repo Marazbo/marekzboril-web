@@ -21,3 +21,7 @@ Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klie
 ## Bezplatný odhad
 
 /reality/odhad-ceny/ nabízí osobní orientační odhad pro prodej. Formulář používá stejná pole a příjem přes Netlify jako kontakt na úvodu. Při úpravě formuláře nebo informací o soukromí zkontrolovat obě stránky.
+
+## Hypoteční kalkulačka
+
+/finance/hypotecni-kalkulacka/ počítá anuitní splátky lokálně, bez přenosu vstupů. Sazba je modelová, pevná po celou splatnost. Bez poplatků a pojištění. Kontrolní příklad pro 3 miliony Kč při 5 % na 30 let vychází na 16 105 Kč měsíčně.

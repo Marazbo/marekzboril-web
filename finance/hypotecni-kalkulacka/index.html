@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypoteční kalkulačka – výpočet měsíční splátky | Marek Zbořil</title>
+  <meta name="description" content="Spočítejte si splátku hypotéky, celkové úroky a dopad vyšší sazby. Bez registrace a bez odesílání zadaných údajů.">
+  <link rel="canonical" href="https://marekzboril.cz/finance/hypotecni-kalkulacka/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Hypoteční kalkulačka – výpočet měsíční splátky | Marek Zbořil">
+  <meta property="og:description" content="Spočítejte si splátku hypotéky, celkové úroky a dopad vyšší sazby. Bez registrace a bez odesílání zadaných údajů.">
+  <meta property="og:url" content="https://marekzboril.cz/finance/hypotecni-kalkulacka/">
+  <meta property="og:image" content="https://marekzboril.cz/images/sdileni.png">
+</head>
+<body id="top">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header>
+  <nav aria-label="Hlavní navigace">
+    <a class="brand" href="/"><span aria-hidden="true">MZ</span>Marek Zbořil</a>
+    <a href="/#o-mne">O mně</a>
+    <a href="/reality/">Reality</a>
+    <a href="/finance/" aria-current="location">Finance</a>
+    <a href="/#properties">Nabídky</a>
+    <a href="/clanky/">Články</a>
+    <a href="/#kontakt">Kontakt</a>
+  </nav>
+</header>
+<main id="obsah" class="detail">
+  <section class="mortgage">
+    <p class="kicker"><a href="/finance/">Finance</a> · Bydlení</p>
+    <h1>Hypoteční kalkulačka</h1>
+    <p>Kolik budete měsíčně splácet? Upravte ukázkové hodnoty podle sebe. Čísla zůstávají ve vašem prohlížeči.</p>
+    <noscript>Pro výpočet zapněte JavaScript nebo mi <a href="tel:+420730667124">zavolejte</a>.</noscript>
+    <div class="calculator" hidden>
+      <div>
+        <label for="amount">Kolik si chcete půjčit (Kč)</label>
+        <input id="amount" inputmode="numeric" value="3 000 000" data-min="1000" data-max="100000000" aria-describedby="amount-error">
+        <small hidden id="amount-error">Zadejte celé koruny od 1 000 do 100 000 000 Kč.</small>
+        <label for="rate">Roční úroková sazba (%)</label>
+        <input id="rate" inputmode="decimal" value="5" data-min="0" data-max="30" aria-describedby="rate-error">
+        <small hidden id="rate-error">Zadejte 0 až 30 % s nejvýše třemi desetinnými místy.</small>
+        <label for="years">Doba splácení (roky)</label>
+        <input id="years" inputmode="numeric" value="30" data-min="1" data-max="50" aria-describedby="years-error">
+        <small hidden id="years-error">Zadejte 1 až 50 celých let.</small>
+      </div>
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <p id="warning" hidden>Pro výpočet opravte označené údaje.</p>
+        <div id="result">
+          <p class="kicker">Měsíční splátka</p>
+          <strong id="monthly"></strong>
+          <dl>
+            <div><dt>Celkem zaplatíte</dt><dd id="total"></dd></div>
+            <div><dt>Z toho úroky</dt><dd id="interest"></dd></div>
+            <div><dt>Splátka při sazbě vyšší o 1 procentní bod</dt><dd id="higher"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p>Výpočet je orientační. Předpokládá stejnou sazbu po celou dobu, pravidelné měsíční splátky a žádné poplatky ani pojištění. Po skončení fixace se může splátka změnit. Ukázková sazba není nabídkou úvěru.</p>
+    <details>
+      <summary>Jak číst výsledky?</summary>
+      <p>Zadejte pouze částku, kterou si půjčíte. Pokud byt stojí čtyři miliony a milion zaplatíte ze svého, do kalkulačky patří tři miliony.</p>
+      <p>Poslední řádek ukazuje, jaká by byla splátka při vyšší sazbě od začátku úvěru, například 6 % místo 5 %. Při změně sazby během splácení zadejte zbývající dluh a zbývající dobu.</p>
+      <p>Každý měsíc splácíte část dluhu a úrok ze zbývající částky. Výsledky zaokrouhluji až po výpočtu na celé koruny.</p>
+    </details>
+    <div class="actions">
+      <a class="cta" href="/#kontakt">Probrat hypotéku zdarma →</a>
+      <a href="/clanky/porovnani-hypotek/">Je nižší splátka vždy levnější?</a>
+    </div>
+  </section>
+</main>
+<script src="./vypocet.js"></script>
+<footer>
+  <p><strong>Marek Zbořil · IČO 17311519</strong><br>
+  Sídlo podnikatele · Marie Pujmanové 224/31, Třebeš, 500 11 Hradec Králové<br>
+  Zapsán v živnostenském rejstříku · <a href="https://ares.gov.cz/ekonomicke-subjekty?ico=17311519">Výpis v ARES</a></p>
+  <p><a href="https://www.swisslifeselect.cz/cs/home/infoservis.html">Reklamační řád a informace Swiss Life Select</a><br><a href="#top">Zpět nahoru ↑</a></p>
+</footer>
+</body>
+</html>
