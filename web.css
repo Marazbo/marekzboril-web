@@ -109,3 +109,9 @@ nav [aria-current]{color:var(--wine);text-decoration:underline;text-decoration-t
 @media(max-width:850px){
   .calculator:not([hidden]){grid-template-columns:minmax(0,1fr)}
 }
+
+.faq h2{scroll-margin-top:1.5rem}
+.faq details{border-top:1px solid #ddd;margin:0;font-size:1rem}
+.faq summary{padding:1rem 0;font-weight:bold}
+.faq details p{margin:0 0 1.25rem}
+.faq .source{margin-top:2rem}
