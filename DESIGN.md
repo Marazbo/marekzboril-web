@@ -9,3 +9,7 @@ Hlavní značkou je Marek Zbořil. Návaznost na [Swiss Life Select](https://www
 Pro web používat vlastní ilustrace nebo bezplatné snímky s doloženou licencí pro komerční web. U každé převzaté fotografie zaznamenat autora, zdroj, datum, licenci a podmínky uvedení autora. U nabídek použít výhradně ověřené fotografie dané nemovitosti.
 
 Soubory mesto.svg, bydleni.svg a rozpocet.svg vznikly pro tento web kresbou z geometrických tvarů bez převzatých obrázků, fontů či externích knihoven. Sdílecí obrázek sdileni.png je výřez z mesto.svg. Panorama je stylizované. U starších JPG a WebP z revize cb45f9b nebyla v historii ani metadatech doložena licence, proto je bez dalšího ověření nevracet.
+
+## Stránky služeb
+
+/reality/ a /finance/ sdílejí s úvodem web.css. Při změnách navigace a patičky kontrolovat všechny tři stránky. Nabídky a formulář udržovat na úvodu, kam vedou odkazy /#properties a /#kontakt.
