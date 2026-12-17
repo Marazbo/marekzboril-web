@@ -11,370 +11,196 @@
   <meta property="og:description" content="Profesionální služby v oblasti realit, financí, pojištění a investic. Osobní přístup a maximální efektivita.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://marekzboril.cz/">
-  <meta property="og:image" content="https://marekzboril.cz/images/reality.jpg">
+  <meta property="og:image" content="https://marekzboril.cz/images/reality.webp">
   <meta property="og:site_name" content="Marek Zbořil">
   <meta property="og:locale" content="cs_CZ">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://marekzboril.cz/">
-  <link rel="icon" type="image/png" href="/favicon.png">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Marek Zbořil",
-    "image": "https://marekzboril.cz/images/reality.jpg",
+    "image": "https://marekzboril.cz/images/reality.webp",
     "telephone": "+420730667124",
     "email": "marek.zboril@sls.cz",
     "url": "https://marekzboril.cz/",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Kollárova 1257/7",
+      "streetAddress": "Marie Pujmanové 224/31, Třebeš",
       "addressLocality": "Hradec Králové",
-      "postalCode": "50002",
+      "postalCode": "50011",
       "addressCountry": "CZ"
     },
     "description": "Realitní makléř a finanční poradce v Hradci Králové. Prodej nemovitostí, úvěry, pojištění, investice. Individuální přístup, komplexní služby.",
-    "priceRange": "$$"
+    "identifier": "IČO 17311519"
   }
   </script>
   <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #111;
-      color: #f4f4f4;
-      line-height: 1.6;
-    }
-
-    header {
-      background-color: #333;
-      padding: 3rem 1rem 2rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 4rem;
-      color: #fff;
-      margin: 0.5rem 0;
-    }
-
-    header h2 {
-      font-size: 1.8rem;
-      color: #ccc;
-      margin: 0.5rem 0 1rem;
-    }
-
-    .intro {
-      max-width: 800px;
-      margin: 3.5rem auto 2.5rem auto;
-      padding: 2.2rem 2.2rem 2rem 2.2rem;
-      font-size: 1.18rem;
-      text-align: center;
-      color: #f9f9f9;
-      background: rgba(25, 28, 34, 0.80);
-      border-radius: 18px;
-      border: 1.2px solid #444;
-      box-shadow: 0 4px 28px 0 rgba(70,166,228,0.07), 0 2px 8px 0 rgba(10,20,40,0.08);
-      backdrop-filter: blur(1px);
-      letter-spacing: 0.01em;
-    }
-
-    section {
-      padding: 3rem 1rem 2.5rem 1rem;
-      max-width: 1100px;
-      margin: 0 auto 0 auto;
-      background: transparent;
-    }
-
-    h2 {
-      font-size: 2.3rem;
-      margin-bottom: 2rem;
-      margin-top: 0;
-      color: #fff;
-      text-align: center;
-      letter-spacing: 0.03em;
-    }
-
-    /* SLUŽBY */
-    .services {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .service {
-      width: 30%;
-      background: #222;
-      padding: 1rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-      margin-bottom: 0;
-      min-width: 260px;
-    }
-
-    .service:nth-child(n+4) {
-      width: 40%;
-      min-width: 280px;
-    }
-
-    .service img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 5px;
-    }
-
-    .service h3 {
-      margin-top: 0.5rem;
-      color: #f4f4f4;
-    }
-
-    /* USP sekce */
-    #benefits {
-      padding: 3rem 1em 2.5em 1em;
-      text-align: center;
-    }
-    .benefit-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: center;
-    }
-    .benefit-item {
-      flex: 1 1 230px;
-      max-width: 280px;
-      padding: 1.2em 0.7em;
-      background: #191c22;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(70,166,228,0.08);
-    }
-    .benefit-item h3 {
-      font-size: 1.17rem;
-      margin: 0.7em 0 0.3em 0;
-    }
-    .benefit-item p {
-      font-size: 1rem;
-      color: #b5e2fd;
-      min-height: 3.6em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .benefit-item span {
-      display: block;
-      font-size:2.3rem;
-      color:#46a6e4;
-      margin-bottom: 0.4em;
-    }
-    @media (max-width: 900px) {
-      .benefit-list { flex-direction: column; align-items: center; }
-      .benefit-item { max-width: 90vw; }
-    }
-
-    /* Nemovitosti - rozložení 2+1 */
-    #properties {
-      padding: 3rem 1em 2.5rem 1em;
-    }
-    .property-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: center;
-      margin-bottom: 0;
-    }
-    .property-list-single {
-      margin-top: 2.5rem;
-      justify-content: center;
-      display: flex;
-    }
-    .property-list-single .property-item {
-      max-width: 430px;
-      width: 100%;
-    }
-    .property-item {
-      border: 1px solid #284f63;
-      border-radius: 12px;
-      padding: 1.3em 1em;
-      background: #161b22;
-      box-shadow: 0 2px 8px rgba(70,166,228,0.08);
-      transition: transform 0.17s, box-shadow 0.17s;
-      text-align: center;
-      width: 350px;
-    }
-    .property-item img {
-      width: 100%;
-      max-width: 400px;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      border-radius: 7px;
-      margin-bottom: 1em;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .property-item h3 {
-      margin: 0.5em 0 0.7em 0;
-    }
-    .property-item ul {
-      padding-left: 0;
-      margin: 0 0 0.7em 0;
-      color: #aee1f9;
-      font-size: 0.98rem;
-      list-style: none;
-    }
-    .detail-link {
-      display: inline-block;
-      color: #46a6e4;
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: 0.5em;
-      border-bottom: 1px solid #46a6e4;
-      transition: color 0.15s, border 0.15s;
-    }
-    .detail-link:hover {
-      color: #3090c7;
-      border-bottom: 2px solid #3090c7;
-    }
-
-    /* Kontakt */
-    .contact-info-box {
-      max-width: 400px; 
-      margin: 0 auto 2.5rem auto; 
-      background: #23272b; 
-      border-radius: 10px; 
-      padding: 1.5rem 2rem; 
-      box-shadow: 0 2px 10px rgba(70,166,228,0.06); 
-      text-align: left;
-      font-size: 1.08rem;
-    }
-    .contact-info-box a {
-      color: #79cfff; 
-      text-decoration: none;
-      word-break: break-all;
-    }
-    .contact-info-box strong {
-      color: #fff;
-    }
-    .contact-form {
-      background: #222;
-      padding: 2.5rem;
-      border-radius: 10px;
-    }
-    .contact-form label {
-      display: block;
-      margin: 1rem 0 0.5rem;
-    }
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 0.5rem;
-      background-color: #333;
-      border: 1px solid #555;
-      color: #fff;
-      border-radius: 5px;
-    }
-    .contact-form button {
-      margin-top: 1rem;
-      padding: 0.7rem 1.5rem;
-      background-color: #5cb85c;
-      border: none;
-      color: white;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.9rem;
-      color: #aaa;
-    }
-
-    @media (max-width: 900px) {
-      .property-list, .property-list-single { flex-direction: column; align-items: center; }
-      .property-item { width: 100%; max-width: 430px; }
-      .contact-info-box { padding: 1rem 1em; }
-    }
-    @media (max-width: 768px) {
-      .service,
-      .service:nth-child(n+4) { width: 100%!important; min-width: unset;}
-      header h1 { font-size: 2.5rem; }
-      header h2 { font-size: 1.3rem; }
-      .intro { font-size: 1rem; }
-      h2 { font-size: 1.5rem; }
-      section { padding: 2rem 1rem 1.5rem 1rem; }
-      #benefits { padding: 2rem 1rem 1.5rem 1rem;}
-      #properties { padding: 2rem 1rem 1.5rem 1rem;}
-      .contact-form { padding: 1.5rem; }
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--blue:#8bd5ff;--line:#36434e;--soft:#bfccd5}
+    body{margin:0;background:#10171e;color:#f6f8fa;font:1rem/1.6 Arial,sans-serif}
+    header,main,footer{width:min(1100px,91%);margin:auto}
+    a{color:var(--blue);text-underline-offset:.2em}
+    a:hover{color:white}
+    :focus-visible{outline:3px solid #ffd78a;outline-offset:4px}
+    .skip{position:absolute;top:-6rem;background:#111;padding:1rem}
+    .skip:focus{top:0}
+    nav,.actions,footer{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+    nav{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+    nav a{color:#eef5fb;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .brand{margin-right:auto;letter-spacing:.08em;font-weight:700;color:var(--blue)}
+    .hero,.contact{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%}
+    .hero,section{padding:clamp(2rem,5vw,4rem) 0}
+    section,footer{border-top:1px solid var(--line)}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.18}
+    h1,h2{font-family:Georgia,serif;font-weight:400}
+    h1{font-size:clamp(2.6rem,6.2vw,5.25rem);letter-spacing:-.045em}
+    h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.45rem}
+    h3{font-size:1.18rem;margin:.75rem 0}
+    p{color:var(--soft)}
+    .kicker{color:var(--blue);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;margin-bottom:.75rem}
+    .lead{max-width:48ch;margin:1.1rem 0 1.65rem;font-size:1.12rem}
+    .actions{gap:1.15rem}
+    button,.cta{cursor:pointer;background:var(--blue);color:#091d2c;border:0;border-radius:.45rem;padding:.8rem 1.15rem;font:700 1rem/1.4 Arial,sans-serif;text-decoration:none}
+    button:hover,.cta:hover{background:#c1e9ff;color:#091d2c}
+    img{display:block;width:100%;height:auto;border-radius:.7rem;object-fit:cover}
+    .hero img{aspect-ratio:4/3}
+    .services,.benefit-list,.listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+    .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .service img{aspect-ratio:2.4}
+    .benefit-item{border-top:2px solid #5988a4}
+    .listing{display:flex;flex-direction:column;padding:1.35rem;background:#1a2631;border-radius:.65rem;color:white;text-decoration:none;border:1px solid var(--line)}
+    .listing:hover{border-color:var(--blue)}
+    .listing h3{font-size:1.32rem}
+    .listing strong{margin-top:auto;padding-top:1.4rem;font-size:1.25rem}
+    .listing span{color:var(--blue);margin-top:.7rem;text-decoration:underline}
+    .all{display:inline-block;margin-top:1.5rem}
+    .contact{align-items:start}
+    .contact p{margin-bottom:1rem}
+    .contact a{overflow-wrap:anywhere}
+    form{display:grid;gap:.45rem;min-width:0}
+    input,textarea{width:100%;padding:.68rem;border:1px solid #748797;border-radius:.4rem;background:#17232e;color:white;font:inherit;margin-bottom:.4rem}
+    textarea{resize:vertical}
+    details{margin:.75rem 0;font-size:.95rem;color:var(--soft)}
+    details p{margin:.75rem 0}
+    summary{color:var(--blue);cursor:pointer;padding:.4rem 0}
+    footer{align-items:start;justify-content:space-between;font-size:.95rem;padding:2rem 0 3rem}
+    footer p{max-width:40rem}
+    @media(max-width:760px){
+      .hero,.contact,.services,.benefit-list,.listings{grid-template-columns:1fr;gap:1.4rem}
+      .hero img,.service img{aspect-ratio:2}
+      nav{gap:.85rem;font-size:.94rem;justify-content:space-between}
+      .brand{display:none}
+      nav a{padding:.35rem 0}
+      .lead{font-size:1rem}
+      .actions{gap:1rem}
+      .actions a{font-size:.95rem}
     }
   </style>
 </head>
-<body>
-
+<body id="top">
+<a class="skip" href="#obsah">Přejít na obsah</a>
 <header>
-  <h1>Marek Zbořil</h1>
-  <h2>Finanční & Realitní poradenství | Manažer | Swiss Life Select</h2>
+  <nav aria-label="Hlavní navigace">
+    <a class="brand" href="#top">MZ</a>
+    <a href="#sluzby">Služby</a>
+    <a href="#properties">Nemovitosti</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
 </header>
-
-<div class="intro">
-  <p>Každý klient je jiný. Má své plány, potřeby a představy. Mým prvním cílem je pochopit vaši situaci. Společně ji probereme a na základě toho najdu to nejlepší možné řešení, ať už jde o nastavení úvěru, smysluplné investice, pojištění, které dává smysl, nebo know-how v oblasti nemovitostí. Nejde mi o šablonové nabídky, ale o skutečnou pomoc na míru. Tak, aby to dávalo smysl právě vám a má práce pro vás měla opravdový přínos.</p>
-</div>
-
-<section>
-  <h2>Služby</h2>
-  <div class="services">
-    <div class="service">
-      <img src="images/pojisteni.jpg" alt="Pojištění">
-      <h3>Pojištění</h3>
-      <p>Pojistka má člověku pomoci, ne ho zatížit složitostmi. Společně projdeme, co má ve vašem životě smysl chránit. Vysvětlím možnosti, nastavíme smlouvy tak, aby dávaly hlavu a patu, a hlavně aby opravdu fungovaly, když bude potřeba.</p>
+<main id="obsah">
+  <div class="hero">
+    <div>
+      <p class="kicker">Hradec Králové · Manažer Swiss Life Select</p>
+      <h1>Marek Zbořil</h1>
+      <p style="font-size:1.18rem;margin-top:.7rem;color:white">Realitní makléř a finanční konzultant</p>
+      <p class="lead">Prodáváte nemovitost, vybíráte hypotéku nebo přemýšlíte, kam investovat? Probereme vaše plány a společně vybereme další krok.</p>
+      <div class="actions">
+        <a class="cta" href="tel:+420730667124">Zavolat 730 667 124</a>
+        <a href="#kontakt">Domluvit konzultaci</a>
+      </div>
     </div>
-    <div class="service">
-      <img src="images/uver.jpg" alt="Úvěry">
-      <h3>Úvěry</h3>
-      <p>Dobře nastavený úvěr začíná dlouho před podpisem smlouvy. Pomohu vám zorientovat se v možnostech, spočítat, co je udržitelné i z dlouhodobého hlediska, a naplánovat celý proces tak, aby pro vás úvěr pracoval a ne vás omezoval.</p>
-    </div>
-    <div class="service">
-      <img src="images/investice.jpg" alt="Investice">
-      <h3>Investice</h3>
-      <p>Investování může být srozumitelné, klidné a promyšlené. Vysvětlím vám vše lidsky, bez složitých termínů. Společně sestavíme plán, který odpovídá vašim cílům, časovým možnostem i vztahu k riziku.</p>
-    </div>
-    <div class="service">
-      <img src="images/reality.jpg" alt="Realitní služby">
-      <h3>Realitní služby</h3>
-      <p>Kvalitní prezentace nemovitosti je základ úspěchu. Zajistím profesionální fotografie, popis i cílenou propagaci, která přivede vážné zájemce. Mým cílem je pro vás vždy vyjednat nejlepší možnou cenu a bezpečný průběh celého obchodu.</p>
-    </div>
-    <div class="service">
-      <img src="images/konzultace.jpg" alt="Konzultace zdarma">
-      <h3>Konzultace zdarma</h3>
-      <p>Máte otázky ohledně pojistné události, nastavení stávající smlouvy, koupě nebo prodeje nemovitosti? Konzultace nabízím zdarma. Vysvětlím, doporučím a pomohu vám zorientovat se v situaci. Bez závazků, ale s maximální snahou pomoct.</p>
-    </div>
+    <img src="images/reality.webp" width="880" height="587" fetchpriority="high" alt="Ilustrační pohled na dům u vody">
   </div>
-</section>
-
-<section id="benefits">
+  <section id="sluzby">
+    <h2>S čím vám pomohu</h2>
+    <div class="services">
+      <div class="service">
+        <img src="images/konzultace.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
+        <h3>Realitní služby</h3>
+        <p>Kvalitní prezentace nemovitosti je základ úspěchu. Zajistím profesionální fotografie, popis i cílenou propagaci, která přivede vážné zájemce. Mým cílem je pro vás vždy vyjednat nejlepší možnou cenu a bezpečný průběh celého obchodu.</p>
+      </div>
+      <div class="service">
+        <img src="images/uver.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
+        <h3>Úvěry a hypotéky</h3>
+        <p>Dobře nastavený úvěr začíná dlouho před podpisem smlouvy. Pomohu vám zorientovat se v možnostech, spočítat, co je udržitelné i z dlouhodobého hlediska, a naplánovat celý proces tak, aby pro vás úvěr pracoval a ne vás omezoval.</p>
+      </div>
+      <div class="service">
+        <img src="images/pojisteni.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
+        <h3>Pojištění</h3>
+        <p>Pojistka má člověku pomoci, ne ho zatížit složitostmi. Společně projdeme, co má ve vašem životě smysl chránit. Vysvětlím možnosti, nastavíme smlouvy tak, aby dávaly hlavu a patu, a hlavně aby opravdu fungovaly, když bude potřeba.</p>
+      </div>
+      <div class="service">
+        <img src="images/investice.webp" width="880" height="587" loading="lazy" decoding="async" alt="">
+        <h3>Investice</h3>
+        <p>Investování může být srozumitelné, klidné a promyšlené. Vysvětlím vám vše lidsky, bez složitých termínů. Společně sestavíme plán, který odpovídá vašim cílům, časovým možnostem i vztahu k riziku.</p>
+      </div>
+    </div>
+  </section>
+  <section id="properties">
+    <h2>Aktuální nabídka nemovitostí</h2>
+    <div class="listings">
+      <a class="listing" href="https://swisslife-reality.cz/reality/marek.zboril/prodej-bytu-5-kk-163-m2-podhajek%2c-veseli-nad-luzni-25728">
+        <p class="kicker">Prodej · 25728</p>
+        <h3>Veselí nad Lužnicí</h3>
+        <p>Byt 5+kk · 163 m²</p>
+        <p>Podhájek · PENB D</p>
+        <strong>5&nbsp;950&nbsp;000&nbsp;Kč</strong>
+        <span>Detail a fotografie →</span>
+      </a>
+      <a class="listing" href="https://swisslife-reality.cz/reality/marek.zboril/prodej-stavebniho-pozemku-3537-m2%2c-vyrava-25640">
+        <p class="kicker">Prodej · 25640</p>
+        <h3>Výrava</h3>
+        <p>Stavební pozemek · 3 537 m²</p>
+        <p>1 500 Kč/m²</p>
+        <strong>5&nbsp;305&nbsp;500&nbsp;Kč</strong>
+        <span>Detail a fotografie →</span>
+      </a>
+      <a class="listing" href="https://swisslife-reality.cz/reality/marek.zboril/prodej-stavebniho-pozemku-2577-m2%2c-osecnice-25629">
+        <p class="kicker">Prodej · 25629</p>
+        <h3>Osečnice</h3>
+        <p>Stavební pozemek · 2 577 m²</p>
+        <p>650 Kč/m²</p>
+        <strong>1&nbsp;675&nbsp;050&nbsp;Kč</strong>
+        <span>Detail a fotografie →</span>
+      </a>
+    </div>
+    <a class="all" href="https://swisslife-reality.cz/reality/makler/marek.zboril">Všechny moje nabídky na Swiss Life Select Reality →</a>
+  </section>
+  <section id="benefits">
   <h2>Proč si vybrat právě mě</h2>
   <div class="benefit-list">
     <div class="benefit-item">
-      <span>🧠</span>
+
       <h3>Analytické schopnosti</h3>
       <p>
         Dokážu se rychle zorientovat i ve složitějších situacích a najít řešení, která jsou promyšlená a fungují v praxi. Moje analytické schopnosti dokazuje i členství v Mense ČR.
       </p>
     </div>
     <div class="benefit-item">
-      <span>💼</span>
+
       <h3>Komplexní služby</h3>
       <p>
         Postarám se o vše od investic a pojištění až po reality a úvěry. Veškeré služby propojím tak, aby pro vás dávaly smysl a přinesly skutečný užitek.
       </p>
     </div>
     <div class="benefit-item">
-      <span>🤝</span>
+
       <h3>Individuální přístup</h3>
       <p>
         Vždy hledám řešení na míru vašim potřebám a cílům. S každým klientem jednám s respektem a navrhuji to nejlepší pro jeho situaci.
@@ -382,96 +208,49 @@
     </div>
   </div>
 </section>
-
-<section id="properties">
-  <h2>Aktuální nabídka nemovitostí</h2>
-  <!-- Dvě nemovitosti vedle sebe -->
-  <div class="property-list">
-    <!-- Byt 3+1, Hradec Králové -->
-    <div class="property-item">
-      <img src="images/byt1.jpg" alt="Prodej dvojdomku, Na Hrázce, Hradec Králové">
-      <h3>Prodej dvojdomku, Na Hrázce, Hradec Králové</h3>
-      <ul>
-        <li><strong>Dispozice:</strong> Přední dům 5+kk </li>
-        <li><strong>Dispozice:</strong> Zadní dům 4+kk </li>
-        <li><strong>Cena:</strong> 25 000 000 Kč</li>
-      </ul>
-      <a href="https://swisslife-reality.cz/reality/prodej-vicegeneracniho-domu-300-m2-na-hrazce,-hrad-24528" target="_blank" class="detail-link">Více informací &rarr;</a>
-    </div>
-    <!-- Dům 4+kk, Teplice nad Metují -->
-    <div class="property-item">
-      <img src="images/dum1.jpg" alt="Prodej rodinného domu 138 m², Přelouč">
-      <h3>Prodej rodinného domu 138 m², Přelouč</h3>
-      <ul>
-        <li><strong>Dispozice:</strong> 4+1, 138 m²</li>
-        <li><strong>Cena:</strong> 4 300 000 Kč</li>
-      </ul>
-      <a href="https://swisslife-reality.cz/reality/prodej-rodinneho-domu-138-m2-husova,-prelouc-24756" target="_blank" class="detail-link">Více informací &rarr;</a>
-    </div>
-  </div>
-  <!-- Třetí nemovitost vycentrovaně -->
-  <div class="property-list property-list-single">
-    <div class="property-item">
-      <img src="images/pozemek1.jpg" alt="Prodej komerčního pozemku 5049 m², Teplice nad Metují">
-      <h3>Prodej komerčního pozemku 5049 m², Teplice nad Metují</h3>
-      <ul>
-        <li><strong>Plocha:</strong> 5049 m²</li>
-        <li><strong>Cena:</strong> 200 Kč/m²</li>
-      </ul>
-      <a href="https://swisslife-reality.cz/reality/prodej-komercniho-pozemku-5049-m2,-teplice-nad-met-24143" target="_blank" class="detail-link">Více informací &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Kontakt</h2>
-  
-  <div class="contact-info-box">
-    <div style="margin-bottom: 1em;">
-      <strong>Telefon:</strong>
-      <a href="tel:730667124">730 667 124</a>
-    </div>
-    <div style="margin-bottom: 1em;">
-      <strong>E-mail:</strong>
-      <a href="mailto:marek.zboril@sls.cz">marek.zboril@sls.cz</a>
-    </div>
+  <section id="kontakt" class="contact">
     <div>
-      <strong>Sídlo kanceláře:</strong>
-      <div>Kollárova 1257/7<br>500 02 Hradec Králové</div>
+      <h2>Domluvit konzultaci</h2>
+      <p>Konzultace je zdarma a bez závazků. Zavolejte mi nebo napište, co potřebujete vyřešit.</p>
+      <p><a href="tel:+420730667124">+420 730 667 124</a><br><a href="mailto:marek.zboril@sls.cz">marek.zboril@sls.cz</a></p>
+      <p>Hradec Králové · místo schůzky po domluvě</p>
+      <a href="https://swisslife-reality.cz/marek.zboril">Profil u Swiss Life Select Reality →</a>
     </div>
-  </div>
-
-  <!-- Nový nadpis před formulářem -->
-  <h3 style="text-align:center; margin-bottom:1.5rem; margin-top:0.5rem; font-size:1.5rem; color:#46a6e4;">
-    Ozvěte se mi
-  </h3>
-
-  <form name="kontakt" method="POST" netlify netlify-honeypot="bot-field" class="contact-form">
+    <form name="kontakt" method="POST" netlify netlify-honeypot="bot-field" class="contact-form">
     <input type="hidden" name="form-name" value="kontakt" />
     <p hidden>
       <label>Nechejte prázdné: <input name="bot-field" /></label>
     </p>
     <label for="jmeno">Jméno</label>
-    <input type="text" id="jmeno" name="jmeno" required />
+    <input type="text" id="jmeno" autocomplete="name" name="jmeno" required />
 
     <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" required />
+    <input type="email" id="email" autocomplete="email" name="email" required />
 
     <label for="telefon">Telefonní číslo</label>
-    <input type="tel" id="telefon" name="telefon" required />
+    <input type="tel" id="telefon" autocomplete="tel" name="telefon" required />
 
     <label for="zprava">Zpráva</label>
     <textarea id="zprava" name="zprava" rows="5" required></textarea>
 
-    <button type="submit">Odeslat</button>
-  </form>
-</section>
 
+    <small>Údaje slouží k vyřízení vaší poptávky. Do zprávy nevkládejte rodná čísla, zdravotní údaje ani čísla smluv.</small>
+    <details id="soukromi">
+      <summary>Jak se zpracují vaše údaje</summary>
+      <p>Jsem Marek Zbořil, IČO 17311519. Pro příjem jména, e-mailu, telefonu a zprávy používám službu Netlify Forms. Všechna čtyři pole jsou pro odeslání povinná. Pokud formulář nechcete použít, můžete přímo zavolat nebo napsat e-mail.</p>
+      <p>Zprávu použiji k odpovědi a domluvě dalšího postupu. Pokud mě požádáte o kroky před uzavřením smlouvy se mnou, zpracování nezbytné pro tyto kroky vychází z čl. 6 odst. 1 písm. b) GDPR. Na konkrétní dobu uchování a příjemce údajů k vaší poptávce se můžete zeptat přímo mě.</p>
+      <p>Pro přístup, opravu, výmaz, omezení zpracování, přenositelnost nebo námitku proti zpracování na základě oprávněného zájmu mi napište na <a href="mailto:marek.zboril@sls.cz">marek.zboril@sls.cz</a>. Práva se uplatní podle podmínek GDPR. Stížnost můžete podat u <a href="https://uoou.gov.cz/">Úřadu pro ochranu osobních údajů</a>.</p>
+      <p><a href="https://www.netlify.com/privacy/">Informace o ochraně údajů u Netlify</a> · <a href="https://www.swisslifeselect.cz/cs/home/infoservis.html">Informační memoranda Swiss Life Select</a></p>
+    </details>
+    <button type="submit">Odeslat zprávu</button>
+    </form>
+  </section>
+</main>
 <footer>
-  Marek Zbořil · IČO 17311519
+  <p><strong>Marek Zbořil · IČO 17311519</strong><br>
+  Sídlo podnikatele · Marie Pujmanové 224/31, Třebeš, 500 11 Hradec Králové<br>
+  Zapsán v živnostenském rejstříku · <a href="https://ares.gov.cz/ekonomicke-subjekty?ico=17311519">Výpis v ARES</a></p>
+  <p><a href="https://www.swisslifeselect.cz/cs/home/infoservis.html">Reklamační řád a informace Swiss Life Select</a><br><a href="#top">Zpět nahoru ↑</a></p>
 </footer>
 </body>
 </html>
-
-
-
