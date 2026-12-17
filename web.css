@@ -30,7 +30,7 @@ button,.cta{cursor:pointer;background:var(--red);color:white;border:0;border-rad
 button:hover,.cta:hover{background:var(--wine);color:white}
 img{display:block;width:100%;height:auto;object-fit:cover}
 .hero img{aspect-ratio:1.22;box-shadow:12px 12px var(--paper)}
-#o-mne,#properties,.contact{background:var(--paper)}
+#properties,.contact{background:var(--paper)}
 #o-mne{grid-template-columns:1fr 2fr;padding-block:3rem}
 #o-mne h2{margin-bottom:0}
 #o-mne p+p{margin-top:.7rem}
@@ -115,3 +115,22 @@ nav [aria-current]{color:var(--wine);text-decoration:underline;text-decoration-t
 .faq summary{padding:1rem 0;font-weight:bold}
 .faq details p{margin:0 0 1.25rem}
 .faq .source{margin-top:2rem}
+
+nav a[href$="#kontakt"]{color:var(--wine);font-weight:bold}
+#sluzby{padding-block:2rem}
+#sluzby h3 a,#nastroje a{text-decoration:none}
+#sluzby h3 a:hover,#nastroje a:hover{text-decoration:underline}
+#nastroje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;padding-block:0 clamp(2rem,4vw,4rem)}
+#nastroje a{border-left:3px solid var(--red);background:#faf5f5;padding:1.2rem;font-weight:bold}
+#nastroje span{display:block;color:var(--ink);font-weight:normal;font-size:.95rem}
+
+#benefits{background:var(--paper)}
+.resources a{display:block;padding:.6rem 0}
+@media(max-width:850px){
+  #sluzby .services>div{display:grid;grid-template-columns:1fr 32%;align-items:center}
+  #sluzby picture{grid-column:2;grid-row:1}
+  #sluzby h3{grid-column:1;grid-row:1;margin:0}
+  #sluzby p{grid-column:1/-1;margin-top:.5rem}
+  #nastroje{grid-template-columns:1fr;gap:.8rem}
+  #nastroje a{padding:.8rem 1rem}
+}
