@@ -45,10 +45,10 @@
 <header>
   <nav aria-label="Hlavní navigace">
     <a class="brand" href="#top"><span aria-hidden="true">MZ</span>Marek Zbořil</a>
-    <a href="/o-mne/">O mně</a>
     <a href="/reality/">Reality</a>
-    <a href="/finance/">Finance</a>
     <a href="#properties">Nabídky</a>
+    <a href="/finance/">Finance</a>
+    <a href="/o-mne/">O mně</a>
     <a href="/clanky/">Články</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
@@ -59,7 +59,7 @@
       <p class="kicker">Hradec Králové</p>
       <h1>Marek Zbořil</h1>
       <p class="role">Realitní makléř a finanční konzultant</p>
-      <p class="lead">Pomohu vám prodat nemovitost, naplánovat koupi nového bydlení i vybrat hypotéku, která se vejde do vašeho rozpočtu.</p>
+      <p class="lead">Pomohu vám s prodejem nemovitosti, koupí bydlení i hypotékou.</p>
       <div class="actions">
         <a class="cta" href="#kontakt">Domluvit konzultaci →</a>
         <a href="tel:+420730667124">730 667 124</a>
@@ -70,13 +70,6 @@
       <img src="images/mesto.svg" width="980" height="804" fetchpriority="high" alt="Ilustrace města s věžemi a mostem přes řeku">
     </picture>
   </div>
-  <section id="o-mne">
-    <h2>O mně</h2>
-    <div>
-      <p>Jmenuji se Marek Zbořil. V Hradci Králové se věnuji realitám a finančnímu poradenství. S klienty řeším třeba to, jak sladit prodej bytu s koupí domu.</p>
-      <p><a href="/o-mne/">Jak s klienty pracuji →</a></p>
-    </div>
-  </section>
   <section id="sluzby">
     <h2>S čím vám pomohu</h2>
     <div class="services">
@@ -85,22 +78,22 @@
           <source media="(prefers-reduced-motion: no-preference)" srcset="images/bydleni-motion.svg">
           <img src="images/bydleni.svg" width="980" height="400" loading="lazy" decoding="async" alt="">
         </picture>
-        <h3>Reality</h3>
-        <p>Prodáváte byt, dům nebo pozemek? Pomohu vám stanovit nabídkovou cenu, zajistím profesionální fotografie a připravím inzerát pro zájemce.</p>
-        <a class="all" href="/reality/">Jak probíhá prodej →</a><br>
-        <a class="all" href="/reality/odhad-ceny/">Odhad ceny zdarma →</a>
+        <h3><a href="/reality/">Reality →</a></h3>
+        <p>Od stanovení nabídkové ceny přes prohlídky až po předání nemovitosti.</p>
       </div>
       <div>
         <picture>
           <source media="(prefers-reduced-motion: no-preference)" srcset="images/rozpocet-motion.svg">
           <img src="images/rozpocet.svg" width="980" height="400" loading="lazy" decoding="async" alt="">
         </picture>
-        <h3>Finance</h3>
-        <p>Spočítáme dostupnou splátku hypotéky i rezervu na nečekané výdaje. Projdeme vaše pojištění a podle vašich plánů a vztahu k riziku probereme možnosti investování.</p>
-        <a class="all" href="/finance/">Hypotéky, pojištění a investice →</a><br>
-        <a class="all" href="/finance/hypotecni-kalkulacka/">Hypoteční kalkulačka →</a>
+        <h3><a href="/finance/">Finance →</a></h3>
+        <p>Hypotéky, pojištění a investice s ohledem na váš rozpočet a plány.</p>
       </div>
     </div>
+  </section>
+  <section id="nastroje" aria-label="Odhad ceny a kalkulačka">
+    <a href="/reality/odhad-ceny/">Odhad ceny zdarma →<span>Požádejte o orientační odhad prodejní ceny.</span></a>
+    <a href="/finance/hypotecni-kalkulacka/">Hypoteční kalkulačka →<span>Spočítejte si měsíční splátku hypotéky.</span></a>
   </section>
   <section id="properties">
     <h2>Aktuální nabídka nemovitostí</h2>
@@ -132,6 +125,13 @@
     </div>
     <a class="all" href="https://swisslife-reality.cz/reality/makler/marek.zboril">Všechny moje nabídky na Swiss Life Select Reality →</a>
   </section>
+  <section id="o-mne">
+    <h2>O mně</h2>
+    <div>
+      <p>Jmenuji se Marek Zbořil. V Hradci Králové se věnuji realitám a finančnímu poradenství. S klienty řeším třeba to, jak sladit prodej bytu s koupí domu.</p>
+      <p><a href="/o-mne/">Jak s klienty pracuji →</a></p>
+    </div>
+  </section>
   <section id="benefits">
     <h2>Jak spolu budeme pracovat</h2>
     <div class="benefit-list">
@@ -149,9 +149,20 @@
       </div>
     </div>
   </section>
-  <aside class="reading actions"><a href="/clanky/">Přečíst články o bydlení a financích →</a>
-    <a href="/caste-otazky/">Časté otázky →</a>
-  </aside>
+  <section class="services resources">
+    <div>
+      <h2>Časté otázky</h2>
+      <a href="/caste-otazky/#reality">Prodej a koupě nemovitosti</a>
+      <a href="/caste-otazky/#finance">Hypotéky a rozpočet</a>
+      <a href="/caste-otazky/#schuzka">První schůzka</a>
+    </div>
+    <div>
+      <h2>Odborné články</h2>
+      <a href="/clanky/prohlidka-bytu/">Na co se zeptat při prohlídce bytu?</a>
+      <a href="/clanky/porovnani-hypotek/">Je nižší splátka hypotéky vždy levnější?</a>
+      <a href="/clanky/">Všechny články →</a>
+    </div>
+  </section>
   <section id="kontakt" class="contact">
     <div>
       <h2>Domluvit konzultaci</h2>
