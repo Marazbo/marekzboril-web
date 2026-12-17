@@ -29,3 +29,7 @@ Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klie
 ## Osobní představení
 
 Na /o-mne/ a v úvodu psát střídmě v první osobě. Přístup ke klientům vysvětlovat na běžných situacích, bez sebechvály a výčtu úspěchů.
+
+## Pohyb ilustrací
+
+Při úpravách synchronizovat statické SVG a jejich varianty -motion.svg. Animace je jednorázová. Prvek picture vybírá pohyb pouze při prefers-reduced-motion: no-preference. Výchozí obrázek zůstává statický.

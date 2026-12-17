@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .sun { animation: rise 1.8s ease-out; }
+  @keyframes rise { from { transform: translateY(22px); } to { transform: translateY(0); } }
+}
+</style>
+<rect x="0" y="0" width="980" height="400" fill="#f4f1eb"/>
+<circle class="sun" cx="672" cy="169" r="123" fill="#d82034"/>
+<path d="M0 260L260 132L650 290L980 140V400H0Z" fill="#d4dcda"/>
+<path d="M96 113l43.89 231h-87.78Z" fill="#303942"/>
+<path d="M142 67l52.63 277h-105.26Z" fill="#303942"/>
+<path d="M202 167l33.63 177h-67.26Z" fill="#303942"/>
+<path d="M727 122l42.18 222h-84.36Z" fill="#303942"/>
+<path d="M788 61l53.77 283h-107.54Z" fill="#303942"/>
+<path d="M842 167l33.63 177h-67.26Z" fill="#303942"/>
+<g transform="translate(222 344)">
+<rect x="0" y="-151" width="330" height="151" fill="#fffcf5"/>
+<rect x="230.99999999999997" y="-151" width="99" height="151" fill="#9baaaa"/>
+<path d="M0 -151l115.49999999999999 -85.8h99l115.49999999999999 85.8Z" fill="#941b37"/>
+<path d="M0 -151l115.49999999999999 -85.8l115.49999999999999 85.8Z" fill="#fffcf5"/>
+<circle cx="115.49999999999999" cy="-179.05" r="10.56" fill="#303942"/>
+<rect x="33" y="-135.145" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="102.3" y="-135.145" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="171.6" y="-135.145" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="267.3" y="-135.145" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="33" y="-59.644999999999996" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="102.3" y="-59.644999999999996" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="171.6" y="-59.644999999999996" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="267.3" y="-59.644999999999996" width="26.400000000000002" height="38.505" fill="#303942"/>
+<rect x="102.3" y="-59.645" width="26.400000000000002" height="59.645" fill="#303942"/>
+</g>
+<g transform="translate(500 344)">
+<rect x="0" y="-122" width="216" height="122" fill="#fffcf5"/>
+<rect x="151.2" y="-122" width="64.8" height="122" fill="#9baaaa"/>
+<path d="M0 -122l75.6 -56.160000000000004h64.8l75.6 56.160000000000004Z" fill="#d82034"/>
+<path d="M0 -122l75.6 -56.160000000000004l75.6 56.160000000000004Z" fill="#fffcf5"/>
+<circle cx="75.6" cy="-140.36" r="6.912" fill="#303942"/>
+<rect x="21.6" y="-96.38" width="17.28" height="62.22" fill="#303942"/>
+<rect x="66.96" y="-96.38" width="17.28" height="62.22" fill="#303942"/>
+<rect x="112.32000000000001" y="-96.38" width="17.28" height="62.22" fill="#303942"/>
+<rect x="174.96" y="-96.38" width="17.28" height="62.22" fill="#303942"/>
+<rect x="66.96" y="-96.38000000000001" width="17.28" height="96.38000000000001" fill="#303942"/>
+</g>
+<rect x="0" y="344" width="980" height="56" fill="#9baaaa"/>
+<path d="M567 344H586L670 400H520Z" fill="#f4f1eb"/>
+</svg>
