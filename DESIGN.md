@@ -17,3 +17,7 @@ Soubory mesto.svg, bydleni.svg a rozpocet.svg vznikly pro tento web kresbou z ge
 ## Články
 
 Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klienta a ukázat konkrétní příklad. Modelové částky označit. Při publikaci aktualizovat přehled /clanky/, odkaz u příslušné služby a sitemap.xml.
+
+## Bezplatný odhad
+
+/reality/odhad-ceny/ nabízí osobní orientační odhad pro prodej. Formulář používá stejná pole a příjem přes Netlify jako kontakt na úvodu. Při úpravě formuláře nebo informací o soukromí zkontrolovat obě stránky.
