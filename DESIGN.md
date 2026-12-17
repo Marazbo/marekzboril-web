@@ -3,3 +3,9 @@
 Hlavní značkou je Marek Zbořil. Návaznost na [Swiss Life Select](https://www.swisslifeselect.cz/) vyjadřuje paleta z českého webu. Červená #d82034 zvýrazňuje hlavní akci, vínová #a11c36 odkazy, antracitová #353535 text a patičku. Bílé a světle šedé (#f4f4f4) plochy oddělují témata.
 
 Úvod vede ke konzultaci a telefonu. Osobní představení propojuje dva pilíře nabídky, reality a finance. Následují nemovitosti, průběh spolupráce a kontakt. Při rozšíření zařadit před kontakt ověřené reference a odborné články. Portrét a snímky nabídek použít po ověření práv a přiřazení ke konkrétní osobě či nemovitosti.
+
+## Původ obrázků
+
+Pro web používat vlastní ilustrace nebo bezplatné snímky s doloženou licencí pro komerční web. U každé převzaté fotografie zaznamenat autora, zdroj, datum, licenci a podmínky uvedení autora. U nabídek použít výhradně ověřené fotografie dané nemovitosti.
+
+Soubory mesto.svg, bydleni.svg a rozpocet.svg vznikly pro tento web kresbou z geometrických tvarů bez převzatých obrázků, fontů či externích knihoven. Sdílecí obrázek sdileni.png je výřez z mesto.svg. Panorama je stylizované. U starších JPG a WebP z revize cb45f9b nebyla v historii ani metadatech doložena licence, proto je bez dalšího ověření nevracet.
