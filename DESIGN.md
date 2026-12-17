@@ -25,3 +25,7 @@ Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klie
 ## Hypoteční kalkulačka
 
 /finance/hypotecni-kalkulacka/ počítá anuitní splátky lokálně, bez přenosu vstupů. Sazba je modelová, pevná po celou splatnost. Bez poplatků a pojištění. Kontrolní příklad pro 3 miliony Kč při 5 % na 30 let vychází na 16 105 Kč měsíčně.
+
+## Osobní představení
+
+Na /o-mne/ a v úvodu psát střídmě v první osobě. Přístup ke klientům vysvětlovat na běžných situacích, bez sebechvály a výčtu úspěchů.
