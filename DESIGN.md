@@ -16,6 +16,8 @@ Soubory mesto.svg, bydleni.svg a rozpocet.svg vznikly pro tento web kresbou z ge
 
 ## Články
 
+V přehledu zobrazovat pouze rubriku, v záhlaví článku měsíc a rok vydání. Přesné datum ponechat v datetime a datePublished. U zdrojů zachovat den ověření.
+
 Psát česky a jednoduše. Každý text má odpovědět na běžnou otázku klienta a ukázat konkrétní příklad. Modelové částky označit. Při publikaci aktualizovat přehled /clanky/, odkaz u příslušné služby a sitemap.xml.
 
 ## Bezplatný odhad
