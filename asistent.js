@@ -71,7 +71,61 @@
       return ['LTV vyjadřuje poměr úvěru k hodnotě nemovitosti v zástavě. Při úvěru 4 miliony a odhadu 5 milionů vychází LTV na 80 %. Jde o příklad výpočtu.', 'LTV na Banky.cz', 'https://www.banky.cz/slovnik/ltv/'];
     return null;
   }
+  // Jen pro výslovnou zmínku v aktuální zprávě. Každé téma má vlastní pořadí.
+  const galaxy = [
+    [/hypote|uver|splat|fixac|urok|bonit/, [
+      'Banka mi uznala příjem z celé galaxie. Teď chce překlad výplatní pásky z droidštiny.',
+      'Třicet let splácet budete. Polohu dětského pokoje proto dobře promyslete.',
+      'Pilot zvládne skok do hyperprostoru. Skok ve splátce po fixaci si raději spočítá předem.',
+      'Banka se ptala na další závazky. Počítá se i záchrana galaxie?',
+      'Schválení hypotéky urychlit Silou nelze. Chybí ještě druhá strana potvrzení o příjmu.',
+      'Dva měsíce na obloze, jedna splátka měsíčně. To jsme si raději nechali potvrdit písemně.'
+    ]],
+    [/invest|sporeni|sporit|rezerv|akci|fond|duchod/, [
+      'Strach cestou k ukvapeným rozhodnutím je.',
+      'Celé úspory do jedné vesmírné stanice? Ještě bych se podíval na plány ventilace.',
+      'Dlouhý investiční horizont mám. Moje planeta oběhne slunce jednou za osmdesát let.',
+      'Rezerva na horší časy se hodí. Zvlášť když vám v neděli odejde hyperpohon.',
+      'Droid mi spočítal výdaje za kávu na cestách. Teď ho raději nezapínám.',
+      'Na důchod si přeji malý měsíc. Zatím mám našetřeno na jeho odvrácenou stranu.'
+    ]],
+    [/pojist|skod|kryti|spoluucast/, [
+      'Ve smlouvě stojí pád stromu. O přistání křižníku na střeše se tam nepíše.',
+      'Laserový meč do domácnosti patří. Propálená sedačka už je otázka na likvidátora.',
+      'Pojistit celou flotilu šlo rychle. Pak přišla otázka, kdo všechno ji řídí.',
+      'Droid uklidil byt i s příčkou. Teď hledáme jeho pojistku odpovědnosti.',
+      'Po zásahu asteroidem vyplňte místo škody. Souřadnice kráteru postačí.',
+      'U pojištění vesmírné pěchoty mě překvapila výluka na práci ve vesmíru.'
+    ]],
+    [/\bbyt\w*|dum|domu|bydlen|pozem|realit|nemovit|prode|koup|najem|odhad/, [
+      'I v předaleké galaxii záleží na lokalitě.',
+      'Dvě slunce, jižní orientace. Na prohlídku si vezměte brýle a zeptejte se na klimatizaci.',
+      'Výhled na hvězdy ze všech pokojů. Střechu bude potřeba dodělat.',
+      'Byt je po kompletní rekonstrukci. Původní zůstal jen duch bývalého mistra.',
+      'Pozemek je rovinatý, sítě na hranici. Nejbližší soused je tři světelné roky daleko.',
+      'Parkovací stání je v ceně. Křídla stíhačky ale budete muset sklopit.'
+    ]],
+    [/./, [
+      'Mistr mě poslal hledat rovnováhu. Začal jsem příjmy a výdaji.',
+      'Na temnou stranu jsem přešel včera. V pracovně mi přestala svítit žárovka.',
+      'Droid tvrdí, že mluví šesti miliony jazyků. Katastrální vyhlášku jsem mu musel vysvětlit já.',
+      'V radě mistrů zavládlo ticho. Někdo se zeptal, kdo sepíše zápis ze schůze.',
+      'Světelný meč jsem na podpis smlouvy už podruhé nevzal. Propiska je přesnější.',
+      'V hyperprostoru jsme byli za vteřinu. Zbytek cesty jsme hledali místo k zaparkování.'
+    ]]
+  ];
+  const nextLine = new Map();
+  function galaxyReply(q) {
+    if (!/\b(star *wars|hvezdn(?:e valky|ych valek|ych valkach|ymi valkami|ym valkam))\b/.test(q)) return null;
+    const [,lines] = galaxy.find(([pattern]) => pattern.test(q));
+    const i = nextLine.get(lines) ?? Math.floor(Math.random() * lines.length);
+    nextLine.set(lines, (i + 1) % lines.length);
+    return [lines[i], '', ''];
+  }
+
   function directReply(q, previous) {
+    const joke = galaxyReply(q);
+    if (joke) return joke;
     if (/\bdino[sz]aur\w*\b/.test(q) &&
         /\b(nej)?obliben\w*\b|\b(nejradsi|nejradeji|oblibujes|preferujes)\b/.test(q) &&
         !/\b(muj|mojeho|u deti|mezi detmi|na svete)\b/.test(q))
