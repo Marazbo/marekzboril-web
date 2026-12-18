@@ -51,6 +51,26 @@
   const profile = ['Marek Zbořil je realitní makléř a finanční konzultant ve Swiss Life Select v Hradci Králové. Pomáhá s prodejem nemovitostí i financováním bydlení.', 'O Markovi', '/o-mne/'];
   const build = ['U stavby domu začněte rozpočtem včetně přípojek a rezervy. Banka obvykle uvolňuje peníze postupně podle průběhu stavby. Máte už pozemek, nebo chcete financovat i jeho koupi?', 'Financování stavby', '/finance/hypoteky/'];
   const cover = ['Ano. Chcete chránit samotnou stavbu, vybavení domácnosti, nebo třeba příjem při delší nemoci? Podle toho se liší rozsah krytí i výluky, které stojí za to zkontrolovat.', 'Pojištění', '/finance/pojisteni/'];
+  // Udržujeme pouze stručné téma, nikoliv předchozí zprávy.
+  function financeReply(q, previous) {
+    const rpsn = /\brpsn\b/.test(q);
+    const ltv = /\bltv\b/.test(q);
+    const comparison = /rozdil|lisi|porovnat|versus|\bvs\b|jaky je vztah/.test(q);
+    const mortgage = /hypote|uver na bydleni/.test(q) ||
+      /hypoték|financování stavby|ltv|vlastní zdroje/i.test(previous);
+    if ((rpsn || previous === 'RPSN') && /urok|sazb/.test(q) &&
+        (comparison || /^a (co |jak )?urok/.test(q)) && !/aktual|dnes|repo/.test(q))
+      return ['Úroková sazba říká, kolik platíte za půjčené peníze. RPSN navíc zahrnuje i další povinné náklady, třeba poplatek za sjednání. Dvě půjčky se stejným úrokem proto mohou mít různé RPSN.', 'RPSN na Banky.cz', 'https://www.banky.cz/slovnik/rpsn/'];
+    if (previous === 'RPSN' && /priklad|ukaz mi|v praxi/.test(q))
+      return ['Představte si dvě stejně vysoké půjčky se stejnou dobou splácení a úrokem. U jedné navíc zaplatíte povinný poplatek za sjednání. Při jinak stejných podmínkách bude mít vyšší RPSN.', 'RPSN na Banky.cz', 'https://www.banky.cz/slovnik/rpsn/'];
+    if ((mortgage || /koup\w* (byt|dum|domu|nemovit)/.test(q)) &&
+        /vlastni\w* (penez|zdroj|uspor|prostredk|vklad)|nasetren|nasetrit|ze sveho/.test(q))
+      return ['Od kupní ceny odečtěte částku, kterou vám banka půjčí. Například při ceně 5 milionů a úvěru 4 miliony potřebujete vlastní milion plus rezervu na další výdaje. Banka při posouzení vychází i z odhadní hodnoty zástavy.', 'Vlastní zdroje a hypotéka', '/finance/hypoteky/'];
+    if ((ltv && /co je|znamena|vypoc|funguje|priklad|^ltv$/.test(q)) ||
+        (previous === 'LTV' && /priklad|vypoc|v praxi/.test(q)))
+      return ['LTV vyjadřuje poměr úvěru k hodnotě nemovitosti v zástavě. Při úvěru 4 miliony a odhadu 5 milionů vychází LTV na 80 %. Jde o příklad výpočtu.', 'LTV na Banky.cz', 'https://www.banky.cz/slovnik/ltv/'];
+    return null;
+  }
   function directReply(q, previous) {
     const named = /\bzboril\w*\b|\b(marek|marka|markovi|markem)(?:$| (?:je|pracuje|dela|resi|pomaha|nabizi|umi|s|v|ve|z|na)\b)/.test(q);
     const about = named || previous === profile[1] || /\b(jeho|ten makler|ten poradce|o nem)\b/.test(q);
@@ -82,6 +102,8 @@
   }
   function answer(question) {
     const q = normalize(question);
+    if (/\brpsn\b/.test(q))
+      return ['RPSN je roční procentní sazba nákladů. Vedle úroku zahrnuje i další povinné náklady úvěru.', 'RPSN na Banky.cz', 'https://www.banky.cz/slovnik/rpsn/'];
     if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
         (/\bcnb\b|cesk\w+ narodni bank/.test(q) && /sazb/.test(q)))
       return ['Aktuální sazby včetně data platnosti najdete v tabulce ČNB.', 'Sazby ČNB', cnb];
@@ -194,10 +216,17 @@
   async function ask(question, typed = false) {
     if (!question.trim()) return;
     cancel();
-    const direct = directReply(normalize(question), topic);
+    const q = normalize(question);
+    const direct = directReply(q, topic) || financeReply(q, topic);
     const [reply, label, href] = direct || answer(question);
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
-    if (label !== 'Napsat Markovi') topic = href === indexUrl ? 'Hypotéky' : label;
+    const followUp = /^(a jak |a co |a proc |proc |co dal|a dal|co to |muzes to |ukaz|dej mi priklad|priklad|jak se to |jak to |cim se |a cim se )/.test(q);
+    const term = q.match(/\b(rpsn|ltv|dsti|dti|iban|swift)\b/);
+    if (direct) topic = label.split(' na Banky.cz')[0];
+    else if (term) topic = term[1].toUpperCase();
+    else if (label !== 'Napsat Markovi' && (!followUp || !topic || label !== 'Domluvit konzultaci'))
+      topic = href === indexUrl ? 'Hypotéky' : label;
+    else if (!followUp && label === 'Napsat Markovi') topic = '';
     const currentTopic = topic;
     if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
@@ -294,12 +323,16 @@
         if (!['https://www.banky.cz','https://www.swisslifeselect.cz','https://swisslife-reality.cz','https://www.cnb.cz'].includes(url.origin)) throw new Error();
         message.textContent = data.reply;
         response.replaceChildren(message);
+        if (url.hostname === 'www.banky.cz' && url.pathname.startsWith('/slovnik/')) {
+          const termName = url.pathname.split('/')[2].replaceAll('-', ' ');
+          if (/^[a-z ]{2,45}$/.test(termName)) topic = termName.toUpperCase();
+        }
         const citation = document.createElement('a');
         citation.href = url.href;
         citation.rel = 'noreferrer';
         citation.textContent = data.source.name + ' →';
         response.append(citation);
-        if (href && href.startsWith('/') && label !== 'Napsat Markovi' && href !== contact) response.append(link);
+        if (href && href.startsWith('/') && href !== contact && url.hostname !== 'www.banky.cz') response.append(link);
         return;
       }
       if (data.source === 'inflation' && data.reply) {
