@@ -46,11 +46,24 @@ with sync_playwright() as pw:
         if local and width == 390:
             paths += sorted(set('/'+str(f.parent)+'/' for f in Path('.').glob('*/**/index.html')
                                 if f.parts[0] not in ['node_modules','.git'])-set(paths))
+        p.emulate_media(color_scheme='light')
         for path in paths:
             response = p.goto(base+path)
             assert response.ok, path
             for key, value in headers.items():
                 assert response.header_value(key) == value, (key,path)
+            toggle = p.locator('.theme-toggle')
+            assert toggle.is_visible(), path
+            if path == '/':
+                assert p.locator('html').get_attribute('data-theme') == 'light'
+                p.emulate_media(color_scheme='dark')
+                p.wait_for_selector('html[data-theme=dark]')
+                toggle.click()
+                assert p.locator('html').get_attribute('data-theme') == 'light'
+                p.emulate_media(color_scheme='light')
+                toggle.press('Enter')
+            assert p.locator('html').get_attribute('data-theme') == 'dark', path
+            assert toggle.get_attribute('aria-label') == 'Přepnout na světlý režim'
             if path in paths[:2]:
                 form = p.locator('.contact-form')
                 assert form.locator('[name=bot-field]').is_hidden()
