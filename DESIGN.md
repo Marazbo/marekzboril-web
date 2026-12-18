@@ -45,3 +45,7 @@ Statistiky udržovat neveřejné. Žádné skutečné počty v repozitáři ani 
 ## Ochrana osobních údajů
 
 Informace o formulářích a měření udržovat společně na /ochrana-osobnich-udaju/. Odkaz patří do patičky a ke krátkému upozornění před odesláním každého formuláře. Samotnou informační stránku ponechat bez měření.
+
+## Asistent MZ
+
+Na stránkách služeb a obsahu používat místní klasifikaci českých dotazů v asistent.js bez placeného API. Odpovědi a vzorové dotazy aktualizovat spolu se službami. Na úvodní stránce čerpat nabídky přímo z karet. Konverzaci neukládat ani neposílat do statistik. Osobní doporučení přenechat Markovi.

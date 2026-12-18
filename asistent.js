@@ -1,0 +1,146 @@
+(() => {
+  // Každý řádek obsahuje vzorové dotazy, odpověď a její zdroj.
+  const contact = '/#kontakt';
+  const topics = [
+    ['odhad|cena nemovitosti|kolik stojí můj byt|hodnota domu|ocenění pozemku|za kolik prodám byt|odhadnout cenu',
+      'Pro první odhad pomůže lokalita, plocha a stav nemovitosti. O odhad můžete požádat, i když zatím prodej jen zvažujete.', 'Odhad ceny', '/reality/odhad-ceny/'],
+    ['prodej|prodat byt|prodávám dům|prodat nemovitost|prodat pozemek|jak prodat|prodejem',
+      'Nejdřív si ujasněte, kdy potřebujete peníze a kdy můžete nemovitost předat. S Markem pak můžete probrat cenu a postup prodeje.', 'Prodej nemovitosti', '/reality/'],
+    ['nabídky|nabídka|nemovitosti na prodej|hledám byt|koupit dům|koupě bytu|pronájem|pozemky|máte byty|inzeráty',
+      'V přehledu nabídek najdete cenu a odkaz na fotografie. Aktuální dostupnost vám potvrdí Marek.', 'Zobrazit nabídky', '/#properties'],
+    ['prohlídka|prohlídce bytu|na co dát pozor při koupi|prohlídku',
+      'Kromě bytu si projděte i společné prostory. Zeptejte se na měsíční náklady a plánované opravy domu.', 'Na co se ptát', '/clanky/prohlidka-bytu/'],
+    ['hypotéka|hypotéku|hypotéky|financování bydlení|úvěr|půjčka|dosáhnu na hypotéku',
+      'Začněte cenou bydlení a vlastními úsporami. Nechte si rezervu na stěhování a opravy. Možnosti úvěru závisí i na příjmech a dalších závazcích.', 'Jak řešit hypotéku', '/finance/hypoteky/'],
+    ['splátka|spočítat splátku|výpočet hypotéky|měsíční splátky|kalkulačka|kolik budu splácet|splátku úvěru',
+      'Do kalkulačky zadejte jen částku, kterou si půjčujete, roční sazbu a dobu splácení. Výsledek je orientační.', 'Spočítat splátku', '/finance/hypotecni-kalkulacka/'],
+    ['fixace|končí fixace|refinancování|refinancovat hypotéku|konec fixace',
+      'Zjistěte datum konce fixace a zbývající dluh. Novou nabídku banky porovnejte s dalšími při stejné zbývající době splácení.', 'Konec fixace', '/clanky/konec-fixace/'],
+    ['porovnat hypotéky|porovnání hypoték|nižší splátka|porovnat nabídky bank',
+      'Nižší splátka může znamenat delší splácení. Porovnejte také poplatky, podmínky slev a celkovou částku.', 'Porovnání hypoték', '/clanky/porovnani-hypotek/'],
+    ['pojištění|pojistit|pojistka|pojistku|pojistné',
+      'Ujasněte si, jakou škodu by váš rozpočet těžko unesl. Ve smlouvě pak zkontrolujte limity, výluky a spoluúčast.', 'Pojištění', '/finance/pojisteni/'],
+    ['investice|investovat|investování|spoření|investicemi',
+      'Před investováním si určete, kdy peníze využijete a jaký pokles byste zvládli. Hodnota investic může i klesnout.', 'Investice', '/finance/investice/'],
+    ['rezerva|rezervu|finanční rezervy',
+      'Sečtěte nutné měsíční výdaje a zvažte, jak dlouho byste mohli být bez příjmu. Rezervu potřebujete mít rychle dostupnou.', 'Rezerva a investice', '/clanky/rezerva-a-investice/'],
+    ['články|čtení|blog|rady',
+      'Marek píše třeba o prohlídce bytu, konci fixace a finanční rezervě.', 'Přečíst články', '/clanky/'],
+    ['kontakt|telefon|zavolat|email|schůzka|konzultace|spojit|napsat|schůzku|kolik stojí konzultace|zdarma',
+      'První konzultace je zdarma a bez závazků. Markovi můžete zavolat nebo stručně napsat, co řešíte. Smlouvy předem posílat nemusíte.', 'Kontaktovat Marka', contact],
+    ['kdo je marek|marek zbořil|o markovi|makléř|poradce',
+      'Marek Zbořil propojuje realitní a finanční služby. Můžete s ním řešit prodej i financování dalšího bydlení.', 'O Markovi', '/o-mne/']
+  ];
+
+  // Klasifikace nejbližším sousedem podle kosinové podobnosti trojic znaků.
+  const normalize = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+    .replace(/[^a-z0-9]+/g,' ').trim();
+  function features(s) {
+    const grams = new Set();
+    for (const word of normalize(s).split(' ')) {
+      if (word.length < 3 || /^(jak|mam|chci|potrebuji|muzete|dobry|den|prosim|chtel|bych|kde|kolik|stoji|mate)$/.test(word)) continue;
+      const w = '^' + word + '$';
+      for (let i=0; i<w.length-2; i++) grams.add(w.slice(i,i+3));
+    }
+    return grams;
+  }
+  const samples = topics.flatMap(t => t[0].split('|').map(s => [features(s), t]));
+  function answer(question) {
+    const q = normalize(question);
+    if (/sazb|urok|garanc|garant|vynos|doporuc|nejlepsi|proviz|kam invest|schvali|kolik dostanu/.test(q))
+      return ['Konkrétní podmínky ani osobní doporučení tu neurčím. Proberte svou situaci přímo s Markem.', 'Domluvit konzultaci', contact];
+    for (const card of document.querySelectorAll('#properties a.listing')) {
+      const city = card.querySelector('h3')?.textContent.trim();
+      const id = card.querySelector('.kicker')?.textContent.match(/\d{4,}/)?.[0];
+      if (!city || card.origin !== 'https://swisslife-reality.cz') continue;
+      const place = normalize(city).split(' ')[0];
+      if ((id && q.split(' ').includes(id)) || (place.length >= 4 && q.split(' ').includes(place))) {
+        const detail = [...card.querySelectorAll('h3,p:not(.kicker),strong')].map(n => n.textContent.trim());
+        return [detail.join(' · ') + '. Dostupnost ověřte u Marka.', 'Detail nabídky', card.href];
+      }
+    }
+    const input = features(q);
+    let best = .46, match;
+    for (const [sample, topic] of samples) {
+      let common = 0;
+      for (const gram of sample) if (input.has(gram)) common++;
+      const score = common / Math.sqrt(sample.size * input.size);
+      if (common >= 3 && score > best) {
+        best = score;
+        match = topic;
+      }
+    }
+    return match ? match.slice(1) : ['Tady si nejsem jistý. Zkuste třeba „odhad bytu“ nebo „konec fixace“. S dalšími otázkami vám pomůže Marek.', 'Napsat Markovi', contact];
+  }
+
+  const host = document.createElement('div');
+  const root = host.attachShadow({mode:'open'});
+  root.innerHTML = `
+    <style>
+      :host{font:16px/1.45 system-ui,sans-serif;color:#353535}
+      *{box-sizing:border-box}
+      button,input{font:inherit;border:1px solid #aaa;border-radius:8px;background:white;color:inherit;padding:9px}
+      button,a{cursor:pointer;color:#961931;font-weight:600}
+      button:hover{background:#f9eeee}
+      :focus-visible{outline:3px solid #353535;outline-offset:2px}
+      #open,button[type=submit]{background:#c71930;color:white;border:0}
+      #open{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px #0003}
+      dialog{color:inherit;background:white;width:min(390px,94vw);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:18px;margin:auto 3vw 4vh auto}
+      dialog::backdrop{background:#25252540}
+      header,form,nav{display:flex;align-items:center;gap:8px}
+      header{justify-content:space-between;font-size:19px}
+      header button{border:0;font-size:24px;padding:2px 12px}
+      nav{flex-wrap:wrap;font-size:14px}
+      nav button{border-color:#dfbcc2}
+      small{display:block;color:#575757;margin:10px 0}
+      input{min-width:0;flex:1}
+      #log{max-height:32dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
+      #log div{padding:10px;background:#f4f4f4;border-radius:9px;margin-bottom:6px}
+      #log div:nth-child(odd){text-align:right;background:#fceff1}
+      a{display:block;margin-top:6px}
+    </style>
+    <button id="open" aria-label="Otevřít asistenta MZ" aria-haspopup="dialog" title="Asistent MZ">
+      <svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="display:block;margin:auto"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/></svg>
+    </button>
+    <dialog aria-label="Asistent MZ">
+      <header><strong>Asistent MZ</strong><button autofocus aria-label="Zavřít asistenta">×</button></header>
+      <p>S čím vám pomůžu? Podle dotazu vyberu odpověď z webu.</p>
+      <nav aria-label="Rychlé dotazy"><button>Odhad ceny</button><button>Nabídky</button><button>Hypotéka</button><button>Kontakt</button></nav>
+      <div id="log" role="log" aria-label="Konverzace"></div>
+      <small>Dotazy zůstávají v prohlížeči. Nezadávejte osobní údaje. Zavřením se chat smaže.</small>
+      <form autocomplete="off"><input required maxlength="250" spellcheck="false" aria-label="Váš dotaz" placeholder="Napište dotaz…"><button type="submit">Odeslat</button></form>
+    </dialog>`;
+  const get = selector => root.querySelector(selector);
+  const dialog = get('dialog'), log = get('#log'), input = get('input');
+  get('#open').onclick = () => dialog.showModal();
+  get('header button').onclick = () => dialog.close();
+  dialog.onclose = () => { log.replaceChildren(); input.value = ''; };
+  function ask(question) {
+    if (!question.trim()) return;
+    const [reply, label, href] = answer(question);
+    const line = document.createElement('div'), response = document.createElement('div');
+    line.textContent = question;
+    response.textContent = reply;
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label + ' →';
+    link.onclick = () => dialog.close();
+    response.append(link);
+    if (href === '/#properties') {
+      for (const card of document.querySelectorAll('#properties a.listing')) {
+        const city = card.querySelector('h3')?.textContent;
+        if (!city || card.origin !== 'https://swisslife-reality.cz') continue;
+        const item = link.cloneNode();
+        item.href = card.href;
+        item.textContent = city + ' · ' + card.querySelector('p:not(.kicker)')?.textContent;
+        response.append(item);
+      }
+    }
+    log.append(line,response);
+    log.scrollTop = log.scrollHeight;
+    input.value = '';
+  }
+  get('form').onsubmit = e => { e.preventDefault(); ask(input.value); input.blur(); };
+  for (const button of root.querySelectorAll('nav button')) button.onclick = () => ask(button.textContent);
+  document.body.append(host);
+})();
