@@ -51,6 +51,10 @@
     if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
         (/\bcnb\b|cesk\w+ narodni bank/.test(q) && /sazb/.test(q)))
       return ['Aktuální sazby včetně data platnosti najdete v tabulce ČNB.', 'Sazby ČNB', cnb];
+    const housing = /\b(?:nemovitost\w*|byt(?:u|y|em|e)?|dum|domu|domy|bydleni|rodinny domek)\b/.test(q);
+    const choosing = /\b(?:vybrat|vybir\w*|vyber\w*|volit|zvolit|porovnat|rozhodnout|kriteri\w*)\b/.test(q);
+    if (housing && choosing && !/proda|prodej|hypotek|pojist|uver|makler|invest|sazb/.test(q))
+      return ['Začněte rozpočtem včetně oprav a měsíčních nákladů. Porovnejte dojíždění, dispozici a technický stav. Okolí si projděte i večer, kdy lépe posoudíte hluk a parkování.', 'Na co se ptát při prohlídce', '/clanky/prohlidka-bytu/'];
     if (/sazb|urok|garanc|garant|vynos|doporuc|nejlepsi|proviz|kam invest|schvali|kolik dostanu/.test(q))
       return ['Konkrétní podmínky ani osobní doporučení tu neurčím. Proberte svou situaci přímo s Markem.', 'Domluvit konzultaci', contact];
     for (const card of document.querySelectorAll('#properties a.listing')) {
@@ -104,7 +108,18 @@
       #ai{flex:none;width:20px;height:20px;accent-color:#a11c36}
       small a{display:inline}
       form button{font-size:14px}
-      #log{max-height:32dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
+      dialog[open]{display:flex;flex-direction:column;box-sizing:border-box}
+      dialog > :not(#log){flex-shrink:0}
+      #log{max-height:52dvh;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;margin:12px 0}
+      #log:not(:empty){min-height:110px}
+      @media(max-width:520px){
+        dialog{padding:12px;margin:auto 3vw max(2dvh,env(safe-area-inset-bottom)) auto;max-height:96dvh}
+        nav{gap:5px}
+        nav button{padding:6px}
+        small{font-size:13px;line-height:1.35;margin:6px 0}
+        #log{margin:8px 0}
+      }
+      @media(max-width:350px){#log div:nth-child(n){padding:6px;line-height:1.35}}
       #log div{padding:10px;background:#f4f4f4;border-radius:9px;margin-bottom:6px}
       #log div:nth-child(odd){text-align:right;background:#fceff1}
       a{display:block;margin-top:6px}
@@ -168,7 +183,12 @@
       }
     }
     log.append(line,response);
-    log.scrollTop = log.scrollHeight;
+    function revealReply() {
+      if (!response.isConnected || response !== log.lastElementChild) return;
+      const top = response.getBoundingClientRect().top - log.getBoundingClientRect().top;
+      log.scrollTop = Math.min(log.scrollHeight - log.clientHeight, log.scrollTop + top);
+    }
+    requestAnimationFrame(revealReply);
     input.value = '';
     if (!useAI) return;
     const controller = new AbortController();
@@ -240,7 +260,7 @@
     } finally {
       clearTimeout(timeout);
       if (pending === controller) cancel();
-      log.scrollTop = log.scrollHeight;
+      requestAnimationFrame(revealReply);
     }
   }
   get('form').onsubmit = e => { e.preventDefault(); ask(input.value, true); input.blur(); };
