@@ -72,6 +72,10 @@
     return null;
   }
   function directReply(q, previous) {
+    if (/\bdino[sz]aur\w*\b/.test(q) &&
+        /\b(nej)?obliben\w*\b|\b(nejradsi|nejradeji|oblibujes|preferujes)\b/.test(q) &&
+        !/\b(muj|mojeho|u deti|mezi detmi|na svete)\b/.test(q))
+      return ['Dlouho se mě nikdo nezeptal, jakej je můj oblíbenej dinosaur. Nezeptal. Dlouho se mě nikdo nezeptal. Je to stegosaur, je to stegosaur', '', ''];
     const named = /\bzboril\w*\b|\b(marek|marka|markovi|markem)(?:$| (?:je|pracuje|dela|resi|pomaha|nabizi|umi|s|v|ve|z|na)\b)/.test(q);
     const about = named || previous === profile[1] || /\b(jeho|ten makler|ten poradce|o nem)\b/.test(q);
     if (/\b(kuloar\w*|drb[yu]?|pomluv\w*|penis\w*|pero|sexual\w*|intimn\w*)\b/.test(q) ||
