@@ -28,6 +28,30 @@ with sync_playwright() as pw:
         const text=el('#log').lastElementChild.textContent;
         if (!text.includes(expected)) throw Error(q+' => '+text+' (čekáno '+expected+')');
       }
+      async function space() {
+        const before=calls.length;
+        const answers=new Set();
+        for (let i=0;i<2;i++) {
+          await check('Kolik parseků je fakt rychle na zařízení hypotéky?', 'měří vzdálenost');
+          const line=el('#log').lastElementChild;
+          if (!line.textContent.includes('týdn') || line.querySelector('a')?.getAttribute('href')!=='/finance/hypoteky/')
+            throw Error('Chybí čas nebo odkaz na hypotéky');
+          answers.add(line.textContent);
+          await check('A co si mám připravit?', 'Doklady sem neposílejte');
+        }
+        if (answers.size!==2) throw Error('Nestřídají se odpovědi');
+        for (const q of ['parsek','parsec','parsecs','12parseků','parseky','parsecích','parsekem','parsekům','parseků','kolik je parseku','Co je parsec?'])
+          await check(q,'3,26');
+        for (const q of ['Kessel Run','Kesselská trasa','Kesselu']) await check(q,'Kessel');
+        for (const q of ['Millennium Falcon','Millenium Falcon','hyperpohon']) await check(q,'Falcon');
+        for (const q of ['Grogu','Baby Yoda','Din Djarin','Beskar','Razor Crest','Darksaber','Hoth','X-wing','TIE fighter','AT-AT','Jedi','Ewok','Obi-Wan','Tatooine','Order 66','Chewie','R2-D2','Bespin','Darth Vader','Klónové války','Coruscant','Ahsoka','Lothal','Thrawn','První řád','Hello there!','Já jsem tvůj otec','This is the way','It’s a trap!','To není měsíc','There is no try','Ať vás provází Síla','May the Force be with you']) {
+          await check(q,'');
+          const line=el('#log').lastElementChild;
+          if (line.querySelector('a') || line.textContent.includes('Co konkrétně') || !line.textContent) throw Error(q);
+        }
+        if (calls.length!==before) throw Error('Vesmírné hlášky mají fungovat místně');
+      }
+      await space();
       const concepts=[
         ['hypotéka','zajištěný'],['hipotéka','zajištěný'],['hypotkea','zajištěný'],
         ['fixace','garantuje'],['fixace hypotéky','garantuje'],['fixace úrokové sazby','garantuje'],
@@ -65,7 +89,7 @@ with sync_playwright() as pw:
       ]) await check(q,expected);
       if(calls.length) throw Error('Síť bez souhlasu');
       el('#ai').click();
-      await check('Příklad','téma');
+      await check('Příklad','téma');\n      await space();
       reply={general:true,reply:'The answer is not available.'};
       await check('Kdo byl Koperník?','upřesnit');
       reply={general:true,reply:'Tato vzdálenost se používá pro střelbu.',wiki:1,title:'Střelba'};
