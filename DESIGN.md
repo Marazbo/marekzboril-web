@@ -59,3 +59,5 @@ U obecných dotazů se souhlasem s AI může Worker vyhledat stručné heslo na 
 Průměrnou nabídkovou sazbu načítá v obou režimech funkce hypoindex z měsíční řady Swiss Life Hypoindex. Zachovat označení, měsíc a aktivní odkaz na Hypoindex.cz. Text dotazu se při tomto vyhledání nikam neposílá.
 
 U dotazů na Marka Zbořila má přednost profesní profil z /o-mne/. Nevyhledávat jmenovce na Wikipedii. Osobní spekulace neověřovat. U navazujících odpovědí v chatu držet jen téma, bez ukládání historie mimo prohlížeč.
+
+Odborné zdroje chatu (18. 12. 2026). Banky.cz poskytují slovník přes SitemapDictionary a veřejná hesla. ČNB doplňuje doporučení k refinancování. U Swiss Life Select průběžně ověřovat 14 vlastních shrnutí v cloudflare/asistent.mjs podle odkazů, protože přímé načítání z Workeru bylo odmítnuto. Nabídky čte netlify/functions/nabidky.mjs z veřejného profilu marek.zboril na Swiss Life Select Reality podle ID a jména. Při chybě odkázat na profil. Těmto webům neposílat konverzaci.
