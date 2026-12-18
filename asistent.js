@@ -47,6 +47,39 @@
   const samples = topics.flatMap(t => t[0].split('|').map(s => [features(s), t]));
   const cnb = 'https://www.cnb.cz/cs/menova-politika/mp-nastroje/';
   const indexUrl = 'https://www.hypoindex.cz/';
+  // Vlastní profil má přednost před vyhledáváním jmenovců.
+  const profile = ['Marek Zbořil je realitní makléř a finanční konzultant ve Swiss Life Select v Hradci Králové. Pomáhá s prodejem nemovitostí i financováním bydlení.', 'O Markovi', '/o-mne/'];
+  const build = ['U stavby domu začněte rozpočtem včetně přípojek a rezervy. Banka obvykle uvolňuje peníze postupně podle průběhu stavby. Máte už pozemek, nebo chcete financovat i jeho koupi?', 'Financování stavby', '/finance/hypoteky/'];
+  const cover = ['Ano. Chcete chránit samotnou stavbu, vybavení domácnosti, nebo třeba příjem při delší nemoci? Podle toho se liší rozsah krytí i výluky, které stojí za to zkontrolovat.', 'Pojištění', '/finance/pojisteni/'];
+  function directReply(q, previous) {
+    const named = /\bzboril\w*\b|\b(marek|marka|markovi|markem)(?:$| (?:je|pracuje|dela|resi|pomaha|nabizi|umi|s|v|ve|z|na)\b)/.test(q);
+    const about = named || previous === profile[1] || /\b(jeho|ten makler|ten poradce|o nem)\b/.test(q);
+    if (/\b(kuloar\w*|drb[yu]?|pomluv\w*|penis\w*|pero|sexual\w*|intimn\w*)\b/.test(q) ||
+        (about && /\b(otec|otce|matka|rodic\w*|manzel\w*|pritelkyn\w*|puvod\w*|narodnost\w*|rasy|rasa|afrikan\w*|soukrom\w*|prej|pry|rika se|bydli)\b/.test(q)))
+      return ['Soukromí ani neověřené informace o lidech nekomentuji. Rád vám pomůžu s bydlením nebo financemi.', '', ''];
+    if (named && /kontakt|zavolat|telefon|napsat|schuzk|e mail/.test(q))
+      return ['Markovi můžete zavolat nebo napsat přes kontaktní formulář. První konzultace je zdarma a nezávazná.', 'Kontaktovat Marka', contact];
+    if (/\b(stavet|postavit|vystavb\w*|stavb\w* domu|rozestaven\w*)\b/.test(q) &&
+        !/pojist|stavebni povoleni|danov|zakon/.test(q)) return build;
+    if (previous === build[1] && /pozem|^ano$|^ne$|parcel/.test(q)) {
+      if (/nemam|^ne$|teprve|koupit|hledam/.test(q))
+        return ['Před koupí ověřte, zda na pozemku můžete stavět, jak je zajištěný přístup a kolik budou stát přípojky. S bankou proberte financování pozemku i následné stavby.', ...build.slice(1)];
+      if (/mam|vlastni|vlastnim/.test(q))
+        return ['Hodnota vlastního pozemku může pomoci se zajištěním úvěru. Připravte si rozpočet stavby a plán jednotlivých etap a ověřte s bankou, kdy uvolní peníze.', ...build.slice(1)];
+    }
+    if (/pojist/.test(q) && /porad|pom[oau]|resite|umis|muzete/.test(q) &&
+        !/domacnost|stavb|zivot|aut[oam]|vyluk|skod|odpovednost|nemovit|prij[em]|uraz/.test(q)) return cover;
+    if (previous === cover[1] && /stavbu|nemovitost|samotny dum/.test(q))
+      return ['U pojištění stavby porovnejte náklady na její obnovu s pojistnou částkou. Zkontrolujte také, zda smlouva zahrnuje vedlejší stavby a rizika typická pro danou lokalitu.', ...cover.slice(1)];
+    if (previous === cover[1] && /prijem|prijmu|nemoc/.test(q))
+      return ['Spočítejte, jaké výdaje byste při delší nemoci museli dál hradit a jak dlouho by stačila rezerva. U pojištění pracovní neschopnosti si ověřte, od kterého dne vzniká nárok na plnění.', ...cover.slice(1)];
+    if (previous === cover[1] && /vybaveni|domacnost/.test(q))
+      return ['Pojištění domácnosti se týká například nábytku a elektroniky. Sečtěte, kolik by stálo pořídit vybavení znovu, a ověřte limity na dražší věci.', ...cover.slice(1)];
+    if (named || /kdo je (?:ten )?(?:makler|poradce)|kdo stoji za (?:timto )?webem/.test(q) ||
+        /\b(nedela|dela|pracuje|zabyva se)\b.*(nemovitost|realit|financ)/.test(q) ||
+        (previous === profile[1] && /\b(kdo|kde pracuje|cim|co dela|zameruje|je to|je on)\b/.test(q))) return profile;
+    return null;
+  }
   function answer(question) {
     const q = normalize(question);
     if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
@@ -161,8 +194,9 @@
   async function ask(question, typed = false) {
     if (!question.trim()) return;
     cancel();
-    const [reply, label, href] = answer(question);
-    const useAI = typed && ai.checked && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
+    const direct = directReply(normalize(question), topic);
+    const [reply, label, href] = direct || answer(question);
+    const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
     if (label !== 'Napsat Markovi') topic = href === indexUrl ? 'Hypotéky' : label;
     const currentTopic = topic;
     if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
@@ -175,7 +209,7 @@
     link.href = href;
     link.textContent = label + ' →';
     link.onclick = () => dialog.close();
-    if (label !== 'Napsat Markovi') response.append(link);
+    if (href && label !== 'Napsat Markovi') response.append(link);
     if (href === '/#properties') {
       for (const card of document.querySelectorAll('#properties a.listing')) {
         const city = card.querySelector('h3')?.textContent;
@@ -256,6 +290,8 @@
         }
         return;
       }
+      if (typeof data.reply === 'string' && /\b(i['’]?m sorry|i (can['’]?t|cannot)|as an ai|i apologize|i am sorry)\b/i.test(data.reply))
+        throw new Error();
       if (data.useWeb) {
         message.textContent = reply;
         return;

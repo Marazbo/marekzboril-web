@@ -57,3 +57,5 @@ Při zapnuté AI směrovat psané dotazy po kontrole citlivých vzorů přes Clo
 U obecných dotazů se souhlasem s AI může Worker vyhledat stručné heslo na české Wikipedii. Odkazy vytvářet jen z ověřených identifikátorů zdroje, nikdy z adres navržených modelem. Kurzy, inflaci a základní sazby čerpat z ČNB včetně data nebo období. Bez zdroje neslibovat aktuálnost. Plošné hledání na internetu není součástí tohoto bezplatného režimu.
 
 Průměrnou nabídkovou sazbu načítá v obou režimech funkce hypoindex z měsíční řady Swiss Life Hypoindex. Zachovat označení, měsíc a aktivní odkaz na Hypoindex.cz. Text dotazu se při tomto vyhledání nikam neposílá.
+
+U dotazů na Marka Zbořila má přednost profesní profil z /o-mne/. Nevyhledávat jmenovce na Wikipedii. Osobní spekulace neověřovat. U navazujících odpovědí v chatu držet jen téma, bez ukládání historie mimo prohlížeč.
