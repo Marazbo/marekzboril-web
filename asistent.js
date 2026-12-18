@@ -76,8 +76,8 @@
     /\b(star *wars|hvezdn(?:e valky|ych valek|ych valkach|ymi valkami|ym valkam))\b/,
     /\b(vesmir\w*|kosmos|kosmu|kosmick\w*|galaxi\w*|galaktick\w*|planet[a-z]*|souhvezdi|mlecna draha|slunecni soustav\w*|cern\w* dir[ayue]|supernov\w*|asteroid\w*|hyperprostor\w*|astronaut\w*|kosmonaut\w*)\b/,
     /\b(merkuru?|venus[ei]|mars|marsu|martan\w*|jupiter[ua]?|saturnu?|neptunu?|pluto|plutu|na uranu|na mesici|mesic a slunce|na slunci a mesici|mesicni zakladn\w*)\b/,
-    /\b(tatooin\w*|naboo|coruscant\w*|alderaan\w*|hothu?|endoru?|dagobah\w*|mustafar\w*|kamino|kashyyyk\w*|jakku|geonosis|mandalore|bespin|yavin|mos eisley)\b/,
-    /\b(darth\w*|vader\w*|skywalker\w*|anakin\w*|obi *wan\w*|kenobi\w*|yoda|yodu|yody|yodou|grogu|chewbacc\w*|zvejkal\w*|han solo|hana sola|leia|leiu|padme|ahsok\w*|palpatin\w*|kylo ren|boba fett\w*|jabba|jar jar|mandalorian\w*|qui gon|dooku|mace windu|lando calrissian)\b/,
+    /\b(tatooin\w*|naboo|coruscant\w*|alderaan\w*|hothu?|endoru?|dagobah\w*|kamino|kashyyyk\w*|jakku|geonosis|mandalore|bespin|yavin|mos eisley)\b/,
+    /\b(darth\w*|vader\w*|skywalker\w*|obi *wan\w*|kenobi\w*|yoda|yodu|yody|yodou|grogu|chewbacc\w*|zvejkal\w*|leia|leiu|padme|ahsok\w*|palpatin\w*|kylo ren|boba fett\w*|jabba|mandalorian\w*|qui gon|dooku|mace windu|lando calrissian)\b/,
     /\b(jedi(?:ove|e|u|um|y|sky|ska|ske|skeho)?|sith|sithove|sithu|sithsky|padawan\w*|ewok\w*|wookie\w*|stormtrooper\w*|droid\w*|r2 *d2|c *3 *po|bb *8|sveteln\w* mec\w*|lightsaber\w*|hvezd\w* smrti|death star|millennium falcon|millenium falcon|sokol tisicileti|tisicilety sokol|x *wing\w*|tie fighter\w*|temn\w* stran\w* sily|at (?:te|vas) (?:provazi|doprovazi) sila|klonov\w* valk\w*|rozkaz 66)\b/,
     /^(luke|rey|finn|vader|uran|slunce|mesic|imperium|rebelove|kometa)$/
   ];
@@ -130,9 +130,28 @@
       'V hyperprostoru jsme byli za vteřinu. Zbytek cesty jsme hledali místo k zaparkování.'
     ]]
   ];
+  const references = [
+    [/\b(jar *jar\w*|binks(?:e|ovi|i|em)?)\b/, [
+      'Jar Jar Binks chtěl byt v přízemí. Až na prohlídce upřesnil, že myslí dno jezera na Naboo.',
+      'Jar Jar Binks zakopl na prohlídce o koberec. Aspoň teď víme, že pod ním jsou parkety.'
+    ]],
+    [/\bmustafar\w*\b/, [
+      'Na Mustafaru je podlahové topení v ceně. Vypínač zatím nikdo nenašel.',
+      'Pozemek na Mustafaru má jednu zvláštnost. Po každé erupci se musí znovu zaměřit.'
+    ]],
+    [/\banakin\w*\b/, [
+      'Anakin měl při výběru bytu jedinou podmínku. Co nejdál od pískoviště.',
+      'Anakin odmítl krásný dům u moře. Všechno bylo v pořádku, dokud jsem nezmínil písečnou pláž.'
+    ]],
+    [/\b(han solo|hana sola|hane solo|hanem solem|hanu solovi|han strilel prvni)\b/, [
+      'Jestli Han Solo vystřelil první, záleží na verzi filmu. Nabídku na byt ale podal první. Mám na to časové razítko.',
+      'Han Solo byl na prohlídce první. Ještě teď ale hledá místo, kam zaparkovat Falcon.'
+    ]]
+  ];
   const nextLine = new Map();
   function galaxyReply(q) {
-    if (!galaxyMention(q)) {
+    const reference = references.find(([pattern]) => pattern.test(q));
+    if (!reference && !galaxyMention(q)) {
       const goal = /^(a )?((ten )?cil je|je (ten )?cil|je to k cili) (uz |jeste |moc |hodne )?(daleko|blizko|vzdalen(y)?)$/.test(q);
       const short = /^(a )?(jak daleko( je (to|cil|ten cil))?|je to (jeste )?daleko|za jak dlouho|jak dlouho( to potrva)?|kdy tam (budu|budeme)|co dal|jak na to|proc|opravdu)$/.test(q);
       if (lastGalaxy && (goal || short)) {
@@ -144,10 +163,10 @@
       if (goal) return ['Jaký cíl máte na mysli?', '', ''];
       return null;
     }
-    const [clue,lines] = galaxy.find(([pattern]) => pattern.test(q));
+    const [clue,lines] = reference || galaxy.find(([pattern]) => pattern.test(q));
     const i = nextLine.get(lines) ?? Math.floor(Math.random() * lines.length);
     nextLine.set(lines, (i + 1) % lines.length);
-    return [lines[i], '', '', clue];
+    return [lines[i], '', '', reference && investmentClue.test(q) ? investmentClue : clue];
   }
 
   function directReply(q, previous) {
