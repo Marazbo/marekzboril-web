@@ -70,6 +70,7 @@ async function generate(env, instructions, input) {
   if (typeof reply !== 'string' || !reply.trim() || reply.length>750 ||
       /[<>@]|https?:|www\.|garantuji|zaručuji/i.test(reply) ||
       result.choices?.[0]?.finish_reason === 'length') return '';
+  if (/\b(i['’]?m sorry|i (can['’]?t|cannot)|as an ai|i apologize|i am sorry)\b/i.test(reply)) return '';
   return reply.trim();
 }
 
@@ -105,13 +106,14 @@ async function research(env, question, topic) {
     return {reply:reply || unavailable, general:true};
   }
   if (!route || route==='DNES') return {reply:unavailable,general:true};
+  if (/zbo[rř][ií]l/i.test(route)) return {reply:unavailable,general:true};
   const pages = await lookup(route).catch(()=>[]);
   if (pages.length) {
     const result = await generate(env,grounded,JSON.stringify({question,topic,
       sources:pages.map((p,i)=>[i+1,p.title,p.text])}));
     const m = result.match(/^([123])\s*\|\s*([\s\S]+)$/);
     const page = m && pages[Number(m[1])-1];
-    if (page && !/NEVIM/i.test(m[2]) && (m[2].match(/\d+/g)||[]).every(n=>page.text.includes(n))) {
+    if (page && !/NEVIM|zbo[rř][ií]l/i.test(m[2]) && (m[2].match(/\d+/g)||[]).every(n=>page.text.includes(n))) {
       const record = question.match(/nej(?:větší|delší|vyšší|těžší|starší|rychlejší)/iu);
       const uncertain = record && (!page.text.toLowerCase().includes(record[0].toLowerCase()) ||
         /odhadu|odhadů|pravděpodobně|jedním z|patří mezi|možná|zřejmě/i.test(page.text));
@@ -140,6 +142,11 @@ export default {
       const key = req.headers.get('CF-Connecting-IP');
       if (!key || !(await env.LIMIT.limit({key})).success) return fail(429);
       const q = question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+      if (/\b(kuloar\w*|pomluv\w*|penis\w*|pero|sexual\w*|intimn\w*)\b/.test(q) ||
+          (/\b(zboril\w*|marek|marka|jeho)\b/.test(q) && /otec|matka|puvod|narodnost|soukrom/.test(q)))
+        return Response.json({general:true,reply:'Soukromí ani neověřené informace o lidech nekomentuji.'},{headers});
+      if (/\bzboril\w*\b|\bkdo je (?:to )?(?:ten )?marek\b/.test(q))
+        return Response.json({general:true,reply:'Marek Zbořil je realitní makléř a finanční konzultant ve Swiss Life Select v Hradci Králové.'},{headers});
       if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
           (/\bcnb\b|cesk\w+ narodni bank/.test(q) && /sazb/.test(q))) {
         return Response.json({reply:await cnbRates(q), source:'cnb'}, {headers});
