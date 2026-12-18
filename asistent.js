@@ -71,7 +71,22 @@
       return ['LTV vyjadřuje poměr úvěru k hodnotě nemovitosti v zástavě. Při úvěru 4 miliony a odhadu 5 milionů vychází LTV na 80 %. Jde o příklad výpočtu.', 'LTV na Banky.cz', 'https://www.banky.cz/slovnik/ltv/'];
     return null;
   }
-  // Jen pro výslovnou zmínku v aktuální zprávě. Každé téma má vlastní pořadí.
+  // Vyhodnocuje se pouze aktuální zpráva bez diakritiky.
+  const galaxyClues = [
+    /\b(star *wars|hvezdn(?:e valky|ych valek|ych valkach|ymi valkami|ym valkam))\b/,
+    /\b(vesmir\w*|kosmos|kosmu|kosmick\w*|galaxi\w*|galaktick\w*|planet[a-z]*|souhvezdi|mlecna draha|slunecni soustav\w*|cern\w* dir[ayue]|supernov\w*|asteroid\w*|hyperprostor\w*|astronaut\w*|kosmonaut\w*)\b/,
+    /\b(merkuru?|venus[ei]|mars|marsu|martan\w*|jupiter[ua]?|saturnu?|neptunu?|pluto|plutu|na uranu|na mesici|mesic a slunce|na slunci a mesici|mesicni zakladn\w*)\b/,
+    /\b(tatooin\w*|naboo|coruscant\w*|alderaan\w*|hothu?|endoru?|dagobah\w*|mustafar\w*|kamino|kashyyyk\w*|jakku|geonosis|mandalore|bespin|yavin|mos eisley)\b/,
+    /\b(darth\w*|vader\w*|skywalker\w*|anakin\w*|obi *wan\w*|kenobi\w*|yoda|yodu|yody|yodou|grogu|chewbacc\w*|zvejkal\w*|han solo|hana sola|leia|leiu|padme|ahsok\w*|palpatin\w*|kylo ren|boba fett\w*|jabba|jar jar|mandalorian\w*|qui gon|dooku|mace windu|lando calrissian)\b/,
+    /\b(jedi(?:ove|e|u|um|y|sky|ska|ske|skeho)?|sith|sithove|sithu|sithsky|padawan\w*|ewok\w*|wookie\w*|stormtrooper\w*|droid\w*|r2 *d2|c *3 *po|bb *8|sveteln\w* mec\w*|lightsaber\w*|hvezd\w* smrti|death star|millennium falcon|millenium falcon|sokol tisicileti|tisicilety sokol|x *wing\w*|tie fighter\w*|temn\w* stran\w* sily|at (?:te|vas) (?:provazi|doprovazi) sila|klonov\w* valk\w*|rozkaz 66)\b/,
+    /^(luke|rey|finn|vader|uran|slunce|mesic|imperium|rebelove|kometa)$/
+  ];
+  function galaxyMention(q) {
+    if (galaxyClues.some(pattern => pattern.test(q))) return true;
+    // Hvězdy mohou označovat i hodnocení, celebrity nebo adresu.
+    return /\b(hvezd[ayue]|hvezdami|hvezdach|hvezd|hvezdn\w* obloh\w*)\b/.test(q) &&
+      !/\b(hodnoceni|recenz\w*|hotel\w*|ulic\w*|namesti|film\w*|sportovn\w*|popov\w*|u hvezdy|[1-5]|pet|ctyri|tri|dve|jedna)\b/.test(q);
+  }
   const galaxy = [
     [/hypote|uver|splat|fixac|urok|bonit/, [
       'Banka mi uznala příjem z celé galaxie. Teď chce překlad výplatní pásky z droidštiny.',
@@ -116,7 +131,7 @@
   ];
   const nextLine = new Map();
   function galaxyReply(q) {
-    if (!/\b(star *wars|hvezdn(?:e valky|ych valek|ych valkach|ymi valkami|ym valkam))\b/.test(q)) return null;
+    if (!galaxyMention(q)) return null;
     const [,lines] = galaxy.find(([pattern]) => pattern.test(q));
     const i = nextLine.get(lines) ?? Math.floor(Math.random() * lines.length);
     nextLine.set(lines, (i + 1) % lines.length);
