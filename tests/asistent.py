@@ -52,6 +52,12 @@ with sync_playwright() as pw:
         if (calls.length!==before) throw Error('Vesmírné hlášky mají fungovat místně');
       }
       await space();
+      await check('Jak spočítat rezervu?', 'Finanční rezerva');
+      await check('Vyplatí se změna banky?', 'Refinancování');
+      await check('Na jakou hypotéku dosáhnu?', 'Dostupnost hypotéky');
+      await check('Jak spočítat investici?', 'Pravidelná investice');
+      await check('Co je rezerva?', 'dostupné');
+      await check('Kde to spočítám?', 'Finanční rezerva');
       const concepts=[
         ['hypotéka','zajištěný'],['hipotéka','zajištěný'],['hypotkea','zajištěný'],
         ['fixace','garantuje'],['fixace hypotéky','garantuje'],['fixace úrokové sazby','garantuje'],

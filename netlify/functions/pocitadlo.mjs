@@ -1,6 +1,8 @@
 import { getStore } from '@netlify/blobs';
 
 const paths = new Set([
+  '/clanky/rezerva-na-bydleni/',
+  '/finance/kalkulacky/',
   '/', '/o-mne/', '/finance/', '/reality/', '/reality/odhad-ceny/',
   '/finance/hypotecni-kalkulacka/', '/finance/hypoteky/', '/finance/investice/',
   '/finance/pojisteni/', '/caste-otazky/', '/clanky/', '/clanky/prohlidka-bytu/',

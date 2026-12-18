@@ -64,3 +64,8 @@ Odborné zdroje chatu (18. 12. 2026). Banky.cz poskytují slovník přes Sitemap
 
 ## Světlý a tmavý režim
 Vzhled na všech stránkách vychází z nastavení zařízení. Ruční volbu ukládá vzhled.js pouze v prohlížeči pod klíčem mz-vzhled. V navigaci ponechat přepínač vpravo nahoře. Při změnách barev ověřit také formuláře, kalkulačku a chat v obou režimech.
+
+## Rozvoj webu od 18. 12. 2026
+Výpočty na /finance/kalkulacky/ probíhají v prohlížeči. Do URL smí pouze typ výpočtu. Hypoindex načíst na žádost bez hodnot uživatele. U nových článků vytvořit také náhled příkazem python .github/sdileni.py cesta/index.html. Před publikací spustit python tests/web.py a testy z GitHub Actions.
+Denní kontrola inzerce porovnává profil i detaily. Spustit python tests/nabidky.py a aktualizovat společně HTML a ItemList. Výpadek nebo chybějící nabídku ověřit ručně u zdroje. Nic neoznačovat za prodané bez potvrzení. Pro týdenní údržbu použít python tests/provoz.py nad aktuálním main a znovu prověřit případné pomalé odezvy.
+V pondělí v 05:15 UTC se plánovaná funkce prehled pokusí sestavit neveřejný týdenní přehled z denních součtů za minulý týden v Praze. V Netlify Blobs přepíše jen mz-soucty/prehled.json. Nezveřejňovat ani neodesílat počty. Pokus o odeslání nepotvrzuje doručení.

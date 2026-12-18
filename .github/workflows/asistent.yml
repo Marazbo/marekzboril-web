@@ -1,7 +1,7 @@
-name: Asistent MZ
+name: Kontrola webu MZ
 on:
   pull_request:
-    paths: ['**.js', '**.mjs', '**.html', '_headers', 'package*.json', 'tests/**', '.github/workflows/asistent.yml']
+    paths: ['**.js', '**.mjs', '**.html', 'web.css', 'sitemap.xml', 'images/**', '_headers', 'package*.json', 'tests/**', '.github/workflows/asistent.yml']
 permissions:
   contents: read
 jobs:
@@ -13,8 +13,9 @@ jobs:
         with:
           persist-credentials: false
       - run: npm audit --ignore-scripts --audit-level=high
-      - run: node --test tests/worker.mjs
+      - run: node --test tests/worker.mjs tests/souhrn.mjs
       - run: |
           python -m pip install playwright==1.51.0
           python tests/asistent.py
           python tests/security.py
+          python tests/web.py
