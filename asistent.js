@@ -118,7 +118,7 @@
       <nav aria-label="Rychlé dotazy"><button>Odhad ceny</button><button>Nabídky</button><button>Hypotéka</button><button>Kontakt</button></nav>
       <div id="log" role="log" aria-label="Konverzace"></div>
       <label><input id="ai" type="checkbox" autocomplete="off" aria-describedby="notice">Zapnout odpovědi AI</label>
-      <small id="notice">Se zapnutou AI souhlasíte s předáním dotazu a tématu službě Cloudflare. AI se může mýlit. Bez AI chat zůstává v zařízení. Osobní údaje neuvádějte. <a href="/ochrana-osobnich-udaju/#asistent">Podrobnosti</a></small>
+      <small id="notice">Se zapnutou AI souhlasíte s předáním dotazu a tématu službě Cloudflare a hledaných výrazů Wikipedii. AI se může mýlit. Bez AI chat zůstává v zařízení. Osobní údaje neuvádějte. <a href="/ochrana-osobnich-udaju/#asistent">Podrobnosti</a></small>
       <form autocomplete="off"><input required maxlength="250" spellcheck="false" aria-label="Váš dotaz" placeholder="Napište dotaz…"><button type="submit">Odeslat</button></form>
     </dialog>`;
   const get = selector => root.querySelector(selector);
@@ -174,11 +174,11 @@
     const controller = new AbortController();
     pending = controller;
     get('button[type=submit]').disabled = true;
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), 24000);
     try {
       const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question,topic:currentTopic}), signal:controller.signal,
+        body:JSON.stringify({question,topic:currentTopic,search:true}), signal:controller.signal,
         credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
       });
       if (!result.ok) {
@@ -189,6 +189,35 @@
         throw new Error();
       }
       const data = await result.json();
+      if (controller.signal.aborted) throw new Error();
+      if (data.source === 'inflation' && data.reply) {
+        message.textContent = data.reply;
+        link.href = 'https://www.cnb.cz/cs/';
+        link.textContent = 'Inflace na webu ČNB →';
+        response.append(link);
+        topic = '';
+        return;
+      }
+      if (data.source === 'exchange' && data.reply) {
+        message.textContent = data.reply;
+        link.href = 'https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/';
+        link.textContent = 'Kurzovní lístek ČNB →';
+        response.append(link);
+        topic = '';
+        return;
+      }
+      if (data.general && data.reply) {
+        response.replaceChildren(message);
+        message.textContent = 'AI · ' + data.reply;
+        topic = '';
+        if (Number.isSafeInteger(data.wiki) && data.wiki > 0) {
+          link.href = 'https://cs.wikipedia.org/?curid=' + data.wiki;
+          link.textContent = 'Wikipedie · ' + data.title + ' →';
+          response.append(link);
+          if (/^[\p{L} ]{1,45}$/u.test(data.title)) topic = data.title;
+        }
+        return;
+      }
       if (data.useWeb) {
         message.textContent = reply;
         return;
