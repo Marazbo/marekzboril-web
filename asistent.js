@@ -46,11 +46,15 @@
   }
   const samples = topics.flatMap(t => t[0].split('|').map(s => [features(s), t]));
   const cnb = 'https://www.cnb.cz/cs/menova-politika/mp-nastroje/';
+  const indexUrl = 'https://www.hypoindex.cz/';
   function answer(question) {
     const q = normalize(question);
     if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
         (/\bcnb\b|cesk\w+ narodni bank/.test(q) && /sazb/.test(q)))
       return ['Aktuální sazby včetně data platnosti najdete v tabulce ČNB.', 'Sazby ČNB', cnb];
+    if (/hypoindex/.test(q) || (/hypot[eé]|hypo\b|uver\w* na bydleni/.test(q) &&
+        /urok|sazb/.test(q) && !/histor|loni|predpov|budou|vypoc|spocit|spl[aá]tk|20\d\d/.test(q)))
+      return ['Průměrnou nabídkovou sazbu se nepodařilo ověřit. Aktuální Swiss Life Hypoindex najdete u zdroje.', 'Hypoindex.cz', indexUrl];
     const housing = /\b(?:nemovitost\w*|byt(?:u|y|em|e)?|dum|domu|domy|bydleni|rodinny domek)\b/.test(q);
     const choosing = /\b(?:vybrat|vybir\w*|vyber\w*|volit|zvolit|porovnat|rozhodnout|kriteri\w*)\b/.test(q);
     if (housing && choosing && !/proda|prodej|hypotek|pojist|uver|makler|invest|sazb/.test(q))
@@ -159,7 +163,7 @@
     cancel();
     const [reply, label, href] = answer(question);
     const useAI = typed && ai.checked && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
-    if (label !== 'Napsat Markovi') topic = label;
+    if (label !== 'Napsat Markovi') topic = href === indexUrl ? 'Hypotéky' : label;
     const currentTopic = topic;
     if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
@@ -190,12 +194,26 @@
     }
     requestAnimationFrame(revealReply);
     input.value = '';
-    if (!useAI) return;
+    if (!useAI && href !== indexUrl) return;
     const controller = new AbortController();
     pending = controller;
     get('button[type=submit]').disabled = true;
     const timeout = setTimeout(() => controller.abort(), 24000);
     try {
+      if (href === indexUrl) {
+        message.textContent = 'Ověřuji Swiss Life Hypoindex…';
+        const index = await fetch('/.netlify/functions/hypoindex', {
+          signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'
+        });
+        if (!index.ok) throw new Error();
+        const {year,month,rate} = await index.json();
+        if (!Number.isInteger(year) || !Number.isInteger(month) || month<1 || month>12 ||
+            !Number.isFinite(rate) || rate<=0 || controller.signal.aborted) throw new Error();
+        const period = new Date(year,month-1,1).toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+        const percent = rate.toLocaleString('cs-CZ',{minimumFractionDigits:2});
+        message.textContent = 'Swiss Life Hypoindex za '+period+' uvádí průměrnou nabídkovou sazbu hypoték '+percent+' % ročně. Konkrétní nabídka banky závisí mimo jiné na délce fixace a podílu vlastních peněz.';
+        return;
+      }
       const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({question,topic:currentTopic,search:true}), signal:controller.signal,
