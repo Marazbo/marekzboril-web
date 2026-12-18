@@ -111,8 +111,15 @@ async function research(env, question, topic) {
       sources:pages.map((p,i)=>[i+1,p.title,p.text])}));
     const m = result.match(/^([123])\s*\|\s*([\s\S]+)$/);
     const page = m && pages[Number(m[1])-1];
-    if (page && !/NEVIM/i.test(m[2]) && (m[2].match(/\d+/g)||[]).every(n=>page.text.includes(n)))
-      return {reply:m[2],wiki:page.id,title:page.title,general:true};
+    if (page && !/NEVIM/i.test(m[2]) && (m[2].match(/\d+/g)||[]).every(n=>page.text.includes(n))) {
+      const record = question.match(/nej(?:větší|delší|vyšší|těžší|starší|rychlejší)/iu);
+      const uncertain = record && (!page.text.toLowerCase().includes(record[0].toLowerCase()) ||
+        /odhadu|odhadů|pravděpodobně|jedním z|patří mezi|možná|zřejmě/i.test(page.text));
+      const reply = uncertain
+        ? 'Přesné prvenství se mi nepodařilo ověřit. K tématu jsem našel článek „'+page.title+'“.'
+        : m[2];
+      return {reply,wiki:page.id,title:page.title,general:true};
+    }
   }
   return {reply:unavailable,general:true};
 }
