@@ -174,7 +174,13 @@
         body:JSON.stringify({question,topic}), signal:controller.signal,
         credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
       });
-      if (!result.ok) throw new Error();
+      if (!result.ok) {
+        if (pending === controller && [429,503].includes(result.status)) {
+          ai.checked = false;
+          topic = '';
+        }
+        throw new Error();
+      }
       const data = await result.json();
       if (!data.reply || controller.signal.aborted) throw new Error();
       message.textContent = 'AI · ' + data.reply;
