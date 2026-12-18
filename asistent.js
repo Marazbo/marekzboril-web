@@ -53,6 +53,10 @@
   const cover = ['Ano. Chcete chránit samotnou stavbu, vybavení domácnosti, nebo třeba příjem při delší nemoci? Podle toho se liší rozsah krytí i výluky, které stojí za to zkontrolovat.', 'Pojištění', '/finance/pojisteni/'];
   // Udržujeme pouze stručné téma, nikoliv předchozí zprávy.
   function financeReply(q, previous) {
+    if (/^(co je |co znamena |jak funguje |co je to )?(fixace( urokove sazby)?( u hypoteky| hypoteky| na hypotece)?|hypoteka fixace)$/.test(q))
+      return ['Fixace je období, po které vám banka garantuje stejnou úrokovou sazbu. Při tříleté fixaci se tedy sazba tři roky nemění. Po jejím skončení se může změnit i měsíční splátka.', 'Co si zjistit před koncem fixace', '/clanky/konec-fixace/'];
+    if (/^(konec fixace|konci (mi )?fixace)( (u )?hypoteky)?$/.test(q))
+      return ['Zjistěte si datum konce fixace a zůstatek úvěru. Požádejte banku o novou sazbu a splátku. Nabídky porovnejte při stejné délce fixace a zbývající splatnosti včetně poplatků.', 'Konec fixace', '/clanky/konec-fixace/'];
     const rpsn = /\brpsn\b/.test(q);
     const ltv = /\bltv\b/.test(q);
     const comparison = /rozdil|lisi|porovnat|versus|\bvs\b|jaky je vztah/.test(q);
@@ -172,6 +176,12 @@
   function directReply(q, previous) {
     const joke = galaxyReply(q);
     if (joke) return joke;
+    if (/^(kdo (je|byl) (to )?)?petr pavel$/.test(q))
+      return ['Petr Pavel je český generál ve výslužbě. V roce 2023 se stal prezidentem České republiky.', '', ''];
+    if (/^(kdo (je|byl) (to )?)?adolf hitler$/.test(q))
+      return ['Adolf Hitler byl diktátor nacistického Německa v letech 1933 až 1945. Jeho režim rozpoutal druhou světovou válku v Evropě a spáchal holokaust.', '', ''];
+    if (/^(co je (to )?)?al?mdudler$/.test(q))
+      return [(q.endsWith('amdudler') ? 'Myslíte Almdudler? Je to' : 'Almdudler je') + ' rakouská perlivá limonáda s výtažky z alpských bylin.', '', ''];
     if (/\bdino[sz]aur\w*\b/.test(q) &&
         /\b(nej)?obliben\w*\b|\b(nejradsi|nejradeji|oblibujes|preferujes)\b/.test(q) &&
         !/\b(muj|mojeho|u deti|mezi detmi|na svete)\b/.test(q))
@@ -241,7 +251,7 @@
         match = topic;
       }
     }
-    return match ? match.slice(1) : ['Pomůžu vám s realitami a financemi. Zkuste třeba „odhad bytu“ nebo „konec fixace“.', 'Napsat Markovi', contact];
+    return match ? match.slice(1) : ['Co konkrétně vás zajímá? Bez AI se zaměřuji na reality a finance. Zkuste dotaz rozvést do celé věty.', 'Napsat Markovi', contact];
   }
 
   const host = document.createElement('div');
