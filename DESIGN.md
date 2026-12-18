@@ -55,3 +55,5 @@ Volitelná AI po souhlasu v chatu používá Worker mz-asistent pouze na tarifu 
 Při zapnuté AI směrovat psané dotazy po kontrole citlivých vzorů přes Cloudflare. Rychlá tlačítka zůstávají místní. U kontaktu a inzerce Worker vrací pokyn zobrazit údaje webu. Základní sazby načítá z pevné adresy ČNB bez předání dotazu, při výpadku ukázat odkaz bez odhadu hodnoty.
 
 U obecných dotazů se souhlasem s AI může Worker vyhledat stručné heslo na české Wikipedii. Odkazy vytvářet jen z ověřených identifikátorů zdroje, nikdy z adres navržených modelem. Kurzy, inflaci a základní sazby čerpat z ČNB včetně data nebo období. Bez zdroje neslibovat aktuálnost. Plošné hledání na internetu není součástí tohoto bezplatného režimu.
+
+Průměrnou nabídkovou sazbu načítá v obou režimech funkce hypoindex z měsíční řady Swiss Life Hypoindex. Zachovat označení, měsíc a aktivní odkaz na Hypoindex.cz. Text dotazu se při tomto vyhledání nikam neposílá.
