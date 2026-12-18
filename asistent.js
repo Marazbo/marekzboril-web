@@ -94,7 +94,11 @@
       nav button{border-color:#dfbcc2}
       small{display:block;color:#575757;margin:10px 0}
       input{min-width:0;flex:1}
-      #log{max-height:32dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
+      label{display:flex;align-items:center;font-weight:600;gap:8px;cursor:pointer}
+      #ai{flex:none;width:20px;height:20px;accent-color:#a11c36}
+      small a{display:inline}
+      form button{font-size:14px}
+      #log{max-height:26dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
       #log div{padding:10px;background:#f4f4f4;border-radius:9px;margin-bottom:6px}
       #log div:nth-child(odd){text-align:right;background:#fceff1}
       a{display:block;margin-top:6px}
@@ -104,23 +108,43 @@
     </button>
     <dialog aria-label="Asistent MZ">
       <header><strong>Asistent MZ</strong><button autofocus aria-label="Zavřít asistenta">×</button></header>
-      <p>S čím vám pomůžu? Podle dotazu vyberu odpověď z webu.</p>
+      <p>S čím vám pomůžu?</p>
       <nav aria-label="Rychlé dotazy"><button>Odhad ceny</button><button>Nabídky</button><button>Hypotéka</button><button>Kontakt</button></nav>
       <div id="log" role="log" aria-label="Konverzace"></div>
-      <small>Dotazy zůstávají v prohlížeči. Nezadávejte osobní údaje. Zavřením se chat smaže.</small>
+      <label><input id="ai" type="checkbox" autocomplete="off" aria-describedby="notice">Zapnout odpovědi AI</label>
+      <small id="notice">Se zapnutou AI souhlasíte s předáním dotazu a tématu službě Cloudflare. AI se může mýlit. Bez AI chat zůstává v zařízení. Osobní údaje neuvádějte. <a href="/ochrana-osobnich-udaju/#asistent">Podrobnosti</a></small>
       <form autocomplete="off"><input required maxlength="250" spellcheck="false" aria-label="Váš dotaz" placeholder="Napište dotaz…"><button type="submit">Odeslat</button></form>
     </dialog>`;
   const get = selector => root.querySelector(selector);
-  const dialog = get('dialog'), log = get('#log'), input = get('input');
+  const dialog = get('dialog'), log = get('#log'), input = get('form input'), ai = get('#ai');
   get('#open').onclick = () => dialog.showModal();
   get('header button').onclick = () => dialog.close();
-  dialog.onclose = () => { log.replaceChildren(); input.value = ''; };
-  function ask(question) {
+  let pending, topic = '';
+  function cancel() {
+    pending?.abort();
+    pending = null;
+    get('button[type=submit]').disabled = false;
+  }
+  ai.onchange = () => { cancel(); topic = ''; };
+  dialog.onclose = () => {
+    cancel();
+    ai.checked = false;
+    topic = '';
+    log.replaceChildren();
+    input.value = '';
+  };
+  async function ask(question, typed = false) {
     if (!question.trim()) return;
+    cancel();
     const [reply, label, href] = answer(question);
+    const localOnly = ['Detail nabídky','Zobrazit nabídky','Domluvit konzultaci','Kontaktovat Marka'].includes(label);
+    const useAI = typed && ai.checked && !localOnly && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
+    if (label !== 'Napsat Markovi') topic = localOnly ? '' : label;
     const line = document.createElement('div'), response = document.createElement('div');
     line.textContent = question;
-    response.textContent = reply;
+    const message = document.createElement('span');
+    message.textContent = useAI ? 'AI připravuje odpověď…' : reply;
+    response.append(message);
     const link = document.createElement('a');
     link.href = href;
     link.textContent = label + ' →';
@@ -139,8 +163,36 @@
     log.append(line,response);
     log.scrollTop = log.scrollHeight;
     input.value = '';
+    if (!useAI) return;
+    const controller = new AbortController();
+    pending = controller;
+    get('button[type=submit]').disabled = true;
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question,topic}), signal:controller.signal,
+        credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
+      });
+      if (!result.ok) {
+        if (pending === controller && [429,503].includes(result.status)) {
+          ai.checked = false;
+          topic = '';
+        }
+        throw new Error();
+      }
+      const data = await result.json();
+      if (!data.reply || controller.signal.aborted) throw new Error();
+      message.textContent = 'AI · ' + data.reply;
+    } catch {
+      message.textContent = 'Odpověď z webu · ' + reply;
+    } finally {
+      clearTimeout(timeout);
+      if (pending === controller) cancel();
+      log.scrollTop = log.scrollHeight;
+    }
   }
-  get('form').onsubmit = e => { e.preventDefault(); ask(input.value); input.blur(); };
+  get('form').onsubmit = e => { e.preventDefault(); ask(input.value, true); input.blur(); };
   for (const button of root.querySelectorAll('nav button')) button.onclick = () => ask(button.textContent);
   document.body.append(host);
 })();
