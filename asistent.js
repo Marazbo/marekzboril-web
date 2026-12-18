@@ -70,7 +70,7 @@
         match = topic;
       }
     }
-    return match ? match.slice(1) : ['Tady si nejsem jistý. Zkuste třeba „odhad bytu“ nebo „konec fixace“. S dalšími otázkami vám pomůže Marek.', 'Napsat Markovi', contact];
+    return match ? match.slice(1) : ['Pomůžu vám s realitami a financemi. Zkuste třeba „odhad bytu“ nebo „konec fixace“.', 'Napsat Markovi', contact];
   }
 
   const host = document.createElement('div');
@@ -86,11 +86,13 @@
       #open,button[type=submit]{background:#c71930;color:white;border:0}
       #open{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px #0003}
       dialog{color:inherit;background:white;width:min(390px,94vw);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:18px;margin:auto 3vw 4vh auto}
+      #open:has(+ dialog[open]){visibility:hidden}
+      dialog:has(#log:not(:empty)) > p{display:none}
       dialog::backdrop{background:#25252540}
       header,form,nav{display:flex;align-items:center;gap:8px}
       header{justify-content:space-between;font-size:19px}
       header button{border:0;font-size:24px;padding:2px 12px}
-      nav{flex-wrap:wrap;font-size:14px}
+      nav{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
       nav button{border-color:#dfbcc2}
       small{display:block;color:#575757;margin:10px 0}
       input{min-width:0;flex:1}
@@ -98,7 +100,7 @@
       #ai{flex:none;width:20px;height:20px;accent-color:#a11c36}
       small a{display:inline}
       form button{font-size:14px}
-      #log{max-height:26dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
+      #log{max-height:32dvh;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
       #log div{padding:10px;background:#f4f4f4;border-radius:9px;margin-bottom:6px}
       #log div:nth-child(odd){text-align:right;background:#fceff1}
       a{display:block;margin-top:6px}
@@ -149,7 +151,7 @@
     link.href = href;
     link.textContent = label + ' →';
     link.onclick = () => dialog.close();
-    response.append(link);
+    if (label !== 'Napsat Markovi') response.append(link);
     if (href === '/#properties') {
       for (const card of document.querySelectorAll('#properties a.listing')) {
         const city = card.querySelector('h3')?.textContent;
@@ -183,6 +185,10 @@
       }
       const data = await result.json();
       if (!data.reply || controller.signal.aborted) throw new Error();
+      if (data.outside) {
+        link.remove();
+        topic = '';
+      }
       message.textContent = 'AI · ' + data.reply;
     } catch {
       message.textContent = 'Odpověď z webu · ' + reply;
