@@ -251,7 +251,88 @@
         match = topic;
       }
     }
+    if (match && match[3] === '/o-mne/' && !/marek|markov|zboril|makler|poradce/.test(q)) match = null;
     return match ? match.slice(1) : ['Co konkrétně vás zajímá? Bez AI se zaměřuji na reality a finance. Zkuste dotaz rozvést do celé věty.', 'Napsat Markovi', contact];
+  }
+
+  // Opravujeme jen jednoznačné odchylky od známých delších slov.
+  const vocabulary = ('hypoteka hypoteky hypoteku refinancovani refinancovat fixace ' +
+    'pojisteni investice investovat sporeni rezervu rezerva kalkulacka splatka ' +
+    'nemovitost nemovitosti prohlidka nabidky konzultace kontakt inflace reposazba ' +
+    'hypoindex urokova konsolidace kontokorent domacnosti penzijni').split(' ');
+  function closeWord(a,b) {
+    if (Math.abs(a.length-b.length)>1) return false;
+    if (a.length>b.length) return closeWord(b,a);
+    let i=0;
+    while (i<a.length && a[i]===b[i]) i++;
+    if (a.length<b.length) return a.slice(i)===b.slice(i+1);
+    return a.slice(i+1)===b.slice(i+1) ||
+      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+  }
+  function correct(question) {
+    const words = question.split(/([^\p{L}]+)/u);
+    return words.map((word,i)=>{
+      if (!/^\p{L}+$/u.test(word)) return word;
+      const key = normalize(word);
+      if (words[i+2] && /^\s+$/.test(words[i+1]) && /^\p{L}+$/u.test(words[i+2])) {
+        const joined = key+normalize(words[i+2]);
+        const found = vocabulary.filter(v=>v.length>=9 && closeWord(joined,v));
+        if (found.length===1 && !vocabulary.includes(key) && !vocabulary.includes(normalize(words[i+2]))) {
+          words[i+1]=words[i+2]='';
+          return found[0];
+        }
+      }
+      if (/^(fixaci|investici|nabidka|splatky|inflaci|kontaktu|kontaktni)$/.test(key) || key.length<5 || vocabulary.includes(key)) return word;
+      const matches = vocabulary.filter(v=>v.slice(0,-1)!==key.slice(0,-1) && closeWord(key,v));
+      return matches.length===1 ? matches[0] : word;
+    }).join('');
+  }
+
+  const recent = [];
+  function contextFor(q, previous) {
+    const history = [previous,...recent];
+    if (/^(a )?(uz )?(pozemek|parcelu) (uz )?(mam|nemam)$/.test(q) && history.includes(build[1])) return build[1];
+    if (/^(a )?(vybaveni|domacnost|prijem|samotnou stavbu)$/.test(q) && history.includes(cover[1])) return cover[1];
+    if (/^(a )?(priklad|ukaz mi priklad|dej mi priklad|jak se to pocita)$/.test(q))
+      return history.find(t=>['LTV','RPSN','Konec fixace','Fixace hypotéky'].includes(t)) || previous;
+    return previous;
+  }
+  const definitions = [
+    [/^hypoteka$/, 'Hypotéka je úvěr zajištěný nemovitostí. Obvykle slouží ke koupi, stavbě nebo rekonstrukci bydlení.', 'Hypotéka','/finance/hypoteky/'],
+    [/^refinancovani( hypoteky)?$/, 'Při refinancování splatíte původní úvěr novým. Porovnejte úrok, poplatky i celkovou částku při stejné splatnosti.', 'Konec fixace','/clanky/konec-fixace/'],
+    [/^(financni )?rezerva$/, 'Finanční rezerva jsou rychle dostupné peníze na nečekané výdaje nebo výpadek příjmu.', ...topics.find(t=>t[0].startsWith('rezerva|')).slice(2)],
+    [/^pojisteni$/, 'Pojištění pomáhá pokrýt finanční dopady sjednaných rizik. Ve smlouvě rozhodují limity, výluky a spoluúčast.', ...cover.slice(1)],
+    [/^investovani$|^investice$/, 'Při investování vkládáte peníze do aktiv s očekáváním výnosu. Jejich hodnota může i klesnout.', ...topics.find(t=>t[0].startsWith('investice|')).slice(2)]
+  ];
+  function intent(q,previous) {
+    const concept=q.replace(/^(co je to|co je|co znamena|jak funguje|vysvetli mi|vysvetlete mi|definice) /,'');
+    if (concept!==q && /fixace/.test(concept)) return financeReply(concept,previous);
+    if (concept!==q || /^refinancovani/.test(q)) {
+      const match=definitions.find(([pattern])=>pattern.test(concept));
+      if (match) return match.slice(1);
+    }
+    if (/^(a )?(priklad|ukaz mi priklad|dej mi priklad)$/.test(q) && /fixace/i.test(previous))
+      return ['Například u tříleté fixace platíte sjednanou sazbu tři roky, i když hypotéku splácíte dvacet let. Poté si s bankou domluvíte novou sazbu.', 'Fixace hypotéky','/clanky/konec-fixace/'];
+    if (/^(a )?(co dal|co ted|co mam delat|co potom)$/.test(q) && /fixace/i.test(previous))
+      return financeReply('konec fixace',previous);
+    if (/^(a )?(jake jsou |kolik jsou )?(aktualni |dnesni )?(sazby|uroky)( dnes| ted)?$/.test(q) && !/hypot/i.test(previous))
+      return ['Zajímají vás sazby hypoték, sazby ČNB, nebo úroky na spořicích účtech?', '', ''];
+    if (/^(a )?(jak to funguje|proc|co dal|co ted|priklad|jak dlouho|kolik)$/.test(q) && !previous)
+      return ['Které téma máte na mysli? Stačí doplnit pár slov.', '', ''];
+    return null;
+  }
+
+  function credible(data,q,context) {
+    const s=data.reply;
+    if (typeof s!=='string' || !s.trim() || s.length>700 || /https?:|www\.|[<>]|i['’]m sorry|i can['’]t|\b(the|your|please|cannot|sorry|you|should)\b/i.test(s)) return false;
+    if (!/[áčďéěíňóřšťúůýž]/i.test(s) && !/\b(je|pro|se|na|do|nebo|jak|co|jsou|ano)\b/i.test(s)) return false;
+    const evidence=normalize(s+' '+(data.title || ''));
+    if (/strel|naboj|zbran|puska/.test(evidence) && !/strel|naboj|zbran|puska/.test(q)) return false;
+    if (data.wiki) {
+      const keys=normalize(q+' '+context).split(' ').filter(w=>w.length>=4 && !/^(ktery|ktera|jaky|jaka|jsou|znamena|funguje|prosim|rekni|vysvetli)$/.test(w));
+      if (keys.length && !keys.some(w=>evidence.includes(w.slice(0,5)))) return false;
+    }
+    return true;
   }
 
   const host = document.createElement('div');
@@ -319,10 +400,11 @@
     pending = null;
     get('button[type=submit]').disabled = false;
   }
-  ai.onchange = () => { cancel(); lastGalaxy = undefined; topic = ''; };
+  ai.onchange = () => { cancel(); recent.length=0; lastGalaxy = undefined; topic = ''; };
   dialog.onclose = () => {
     cancel();
     ai.checked = false;
+    recent.length=0;
     lastGalaxy = undefined;
     topic = '';
     log.replaceChildren();
@@ -331,19 +413,27 @@
   async function ask(question, typed = false) {
     if (!question.trim()) return;
     cancel();
-    const q = normalize(question);
-    const direct = directReply(q, topic) || financeReply(q, topic);
-    const [reply, label, href, galaxyClue] = direct || answer(question);
+    let query = correct(question);
+    let q = normalize(query);
+    const previous = contextFor(q,topic);
+    if (topic) recent.unshift(topic);
+    recent.length = Math.min(recent.length,2);
+    if (/hypot/i.test(previous) && /^(a )?(jake jsou )?(aktualni )?(sazby|uroky)( dnes| ted)?$/.test(q)) {
+      query = 'Aktuální sazby hypoték';
+      q = normalize(query);
+    }
+    const direct = directReply(q, previous) || financeReply(q, previous) || intent(q,previous);
+    const [reply, label, href, galaxyClue] = direct || answer(query);
     lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
     const followUp = /^(a jak |a co |a proc |proc |co dal|a dal|co to |muzes to |ukaz|dej mi priklad|priklad|jak se to |jak to |cim se |a cim se )/.test(q);
     const term = q.match(/\b(rpsn|ltv|dsti|dti|iban|swift)\b/);
-    if (direct) topic = label.split(' na Banky.cz')[0];
+    if (direct) topic = href === '/clanky/konec-fixace/' && label.startsWith('Co si') ? 'Fixace hypotéky' : label.split(' na Banky.cz')[0];
     else if (term) topic = term[1].toUpperCase();
     else if (label !== 'Napsat Markovi' && (!followUp || !topic || label !== 'Domluvit konzultaci'))
       topic = href === indexUrl ? 'Hypotéky' : label;
     else if (!followUp && label === 'Napsat Markovi') topic = '';
-    const currentTopic = topic;
+    const currentTopic = /^[\p{L} ]{1,45}$/u.test(topic) ? topic : '';
     if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
     line.textContent = question;
@@ -395,11 +485,12 @@
       }
       const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question,topic:currentTopic,search:true}), signal:controller.signal,
+        body:JSON.stringify({question:query,topic:currentTopic,search:true}), signal:controller.signal,
         credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
       });
       if (!result.ok) {
         if (pending === controller && [429,503].includes(result.status)) {
+          recent.length=0;
           ai.checked = false;
           topic = '';
         }
@@ -407,6 +498,14 @@
       }
       const data = await result.json();
       if (controller.signal.aborted) throw new Error();
+      if (!data.useWeb && !credible(data,q,currentTopic)) {
+        response.replaceChildren(message);
+        message.textContent = label === 'Napsat Markovi'
+          ? 'Odpověď se mi nepodařilo spolehlivě ověřit. Můžete prosím upřesnit otázku?'
+          : reply;
+        if (href && label !== 'Napsat Markovi') response.append(link);
+        return;
+      }
       if (data.expert && data.listings) {
         const profileUrl = 'https://swisslife-reality.cz/marek.zboril';
         const all = document.createElement('a');
