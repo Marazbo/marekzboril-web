@@ -262,6 +262,46 @@
       }
       const data = await result.json();
       if (controller.signal.aborted) throw new Error();
+      if (data.expert && data.listings) {
+        const profileUrl = 'https://swisslife-reality.cz/marek.zboril';
+        const all = document.createElement('a');
+        all.href = profileUrl;
+        all.rel = 'noreferrer';
+        all.textContent = 'Swiss Life Select Reality →';
+        response.replaceChildren(message,all);
+        message.textContent = 'Načítám nabídky z Markova profilu…';
+        try {
+          const res = await fetch('/.netlify/functions/nabidky',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+          if (!res.ok) throw new Error();
+          const items = await res.json();
+          if (!items.length) throw new Error();
+          message.textContent = 'Výběr z Markova profilu. Dostupnost ověřte v detailu.';
+          for (const item of items) {
+            if (!/^\d+$/.test(item.id)) continue;
+            const a = document.createElement('a');
+            a.href = 'https://swisslife-reality.cz/bo/'+item.id+'?agent_urlName=marek.zboril';
+            a.rel = 'noreferrer';
+            a.textContent = item.title;
+            all.before(a);
+          }
+        } catch {
+          message.textContent = 'Aktuální nabídky ověřte přímo na Markově profilu.';
+        }
+        return;
+      }
+      if (data.expert && data.reply) {
+        const url = new URL(data.source.url);
+        if (!['https://www.banky.cz','https://www.swisslifeselect.cz','https://swisslife-reality.cz','https://www.cnb.cz'].includes(url.origin)) throw new Error();
+        message.textContent = data.reply;
+        response.replaceChildren(message);
+        const citation = document.createElement('a');
+        citation.href = url.href;
+        citation.rel = 'noreferrer';
+        citation.textContent = data.source.name + ' →';
+        response.append(citation);
+        if (href && href.startsWith('/') && label !== 'Napsat Markovi' && href !== contact) response.append(link);
+        return;
+      }
       if (data.source === 'inflation' && data.reply) {
         message.textContent = data.reply;
         link.href = 'https://www.cnb.cz/cs/';
