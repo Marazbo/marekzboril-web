@@ -41,3 +41,7 @@ V sekci Finance jsou samostatné stránky hypoték, pojištění a investic. Kal
 Při publikaci přidat stránku do sitemap.xml, odkaz ze související stránky, kanonickou URL, strukturovaná data a cestu v seznamu povolených stránek počítadla. Na úvodu ponechat dva nejnovější články. Hradec Králové uvádět tam, kde to dává smysl. Neuvádět sídlo jako místo pro návštěvy bez domluvy.
 
 Statistiky udržovat neveřejné. Žádné skutečné počty v repozitáři ani veřejné rozhraní pro čtení. Souhrny případně odesílat jen majiteli. Nesbírat identifikátory, obsah formulářů ani hodnoty kalkulačky. Rozlišovat zobrazení, kliknutí, pokusy o odeslání a přijaté poptávky. Přijaté poptávky ověřovat v Netlify Forms, doručení v poště.
+
+## Ochrana osobních údajů
+
+Informace o formulářích a měření udržovat společně na /ochrana-osobnich-udaju/. Odkaz patří do patičky a ke krátkému upozornění před odesláním každého formuláře. Samotnou informační stránku ponechat bez měření.
