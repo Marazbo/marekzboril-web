@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#d82034"/><text x="32" y="43" font-family="Arial,sans-serif" font-size="32" text-anchor="middle" font-weight="700" fill="#ffffff">MZ</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#d82034"/>
+  <path fill="#fff" d="M12 42V22h6l5 14 5-14h6v20h-4V28l-5 14h-4l-5-14v14zM36 22h16v4L41 38h11v4H36v-4l11-12H36z"/>
+</svg>
