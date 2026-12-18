@@ -43,6 +43,7 @@
   }
   </script>
   <link rel="stylesheet" href="/web.css">
+  <script defer src="/kontakt.js"></script>
   <script defer src="/pocitadlo.js"></script>
   <script defer src="/asistent.js?v=tema1"></script>
 </head>
@@ -180,7 +181,7 @@
     <form name="kontakt" method="POST" netlify netlify-honeypot="bot-field" class="contact-form">
     <input type="hidden" name="form-name" value="kontakt" />
     <p hidden>
-      <label>Nechejte prázdné: <input name="bot-field" /></label>
+      <label>Nechejte prázdné: <input name="bot-field" autocomplete="off" tabindex="-1" /></label>
     </p>
     <small>Všechna čtyři pole jsou povinná.</small>
     <label for="jmeno">Jméno</label>

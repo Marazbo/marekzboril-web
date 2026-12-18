@@ -1,7 +1,7 @@
 name: Asistent MZ
 on:
   pull_request:
-    paths: ['asistent.js', 'cloudflare/asistent.mjs', 'tests/**', '.github/workflows/asistent.yml']
+    paths: ['**.js', '**.mjs', '**.html', '_headers', 'package*.json', 'tests/**', '.github/workflows/asistent.yml']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: npm audit --ignore-scripts --audit-level=high
       - run: node --test tests/worker.mjs
       - run: |
           python -m pip install playwright==1.51.0
           python tests/asistent.py
+          python tests/security.py
