@@ -87,6 +87,7 @@
     return /\b(hvezd[ayue]|hvezdami|hvezdach|hvezd|hvezdn\w* obloh\w*)\b/.test(q) &&
       !/\b(hodnoceni|recenz\w*|hotel\w*|ulic\w*|namesti|film\w*|sportovn\w*|popov\w*|u hvezdy|[1-5]|pet|ctyri|tri|dve|jedna)\b/.test(q);
   }
+  const investmentClue = /invest|sporeni|sporit|rezerv|akci|fond|duchod/;
   const galaxy = [
     [/hypote|uver|splat|fixac|urok|bonit/, [
       'Banka mi uznala příjem z celé galaxie. Teď chce překlad výplatní pásky z droidštiny.',
@@ -96,7 +97,7 @@
       'Schválení hypotéky urychlit Silou nelze. Chybí ještě druhá strana potvrzení o příjmu.',
       'Dva měsíce na obloze, jedna splátka měsíčně. To jsme si raději nechali potvrdit písemně.'
     ]],
-    [/invest|sporeni|sporit|rezerv|akci|fond|duchod/, [
+    [investmentClue, [
       'Strach cestou k ukvapeným rozhodnutím je.',
       'Celé úspory do jedné vesmírné stanice? Ještě bych se podíval na plány ventilace.',
       'Dlouhý investiční horizont mám. Moje planeta oběhne slunce jednou za osmdesát let.',
@@ -131,11 +132,22 @@
   ];
   const nextLine = new Map();
   function galaxyReply(q) {
-    if (!galaxyMention(q)) return null;
-    const [,lines] = galaxy.find(([pattern]) => pattern.test(q));
+    if (!galaxyMention(q)) {
+      const goal = /^(a )?((ten )?cil je|je (ten )?cil|je to k cili) (uz |jeste |moc |hodne )?(daleko|blizko|vzdalen(y)?)$/.test(q);
+      const short = /^(a )?(jak daleko( je (to|cil|ten cil))?|je to (jeste )?daleko|za jak dlouho|jak dlouho( to potrva)?|kdy tam (budu|budeme)|co dal|jak na to|proc|opravdu)$/.test(q);
+      if (lastGalaxy && (goal || short)) {
+        const reply = lastGalaxy === investmentClue
+          ? 'Vzdálenost k cíli tu měříme v letech. Kolik chcete naspořit a kolik můžete každý měsíc odkládat?'
+          : 'Myslíte cestu ke hvězdám, nebo chcete probrat konkrétní finanční cíl?';
+        return [reply, '', ''];
+      }
+      if (goal) return ['Jaký cíl máte na mysli?', '', ''];
+      return null;
+    }
+    const [clue,lines] = galaxy.find(([pattern]) => pattern.test(q));
     const i = nextLine.get(lines) ?? Math.floor(Math.random() * lines.length);
     nextLine.set(lines, (i + 1) % lines.length);
-    return [lines[i], '', ''];
+    return [lines[i], '', '', clue];
   }
 
   function directReply(q, previous) {
@@ -272,16 +284,17 @@
   const dialog = get('dialog'), log = get('#log'), input = get('form input'), ai = get('#ai');
   get('#open').onclick = () => dialog.showModal();
   get('header button').onclick = () => dialog.close();
-  let pending, topic = '';
+  let pending, lastGalaxy, topic = '';
   function cancel() {
     pending?.abort();
     pending = null;
     get('button[type=submit]').disabled = false;
   }
-  ai.onchange = () => { cancel(); topic = ''; };
+  ai.onchange = () => { cancel(); lastGalaxy = undefined; topic = ''; };
   dialog.onclose = () => {
     cancel();
     ai.checked = false;
+    lastGalaxy = undefined;
     topic = '';
     log.replaceChildren();
     input.value = '';
@@ -291,7 +304,8 @@
     cancel();
     const q = normalize(question);
     const direct = directReply(q, topic) || financeReply(q, topic);
-    const [reply, label, href] = direct || answer(question);
+    const [reply, label, href, galaxyClue] = direct || answer(question);
+    lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
     const followUp = /^(a jak |a co |a proc |proc |co dal|a dal|co to |muzes to |ukaz|dej mi priklad|priklad|jak se to |jak to |cim se |a cim se )/.test(q);
     const term = q.match(/\b(rpsn|ltv|dsti|dti|iban|swift)\b/);
