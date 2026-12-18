@@ -441,15 +441,15 @@
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
     <style>
-      :host{font:16px/1.45 system-ui,sans-serif;color:#353535}
+      :host{font:16px/1.45 system-ui,sans-serif;color:var(--ink,#353535)}
       *{box-sizing:border-box}
-      button,input{font:inherit;border:1px solid #aaa;border-radius:8px;background:white;color:inherit;padding:9px}
-      button,a{cursor:pointer;color:#961931;font-weight:600}
-      button:hover{background:#f9eeee}
-      :focus-visible{outline:3px solid #353535;outline-offset:2px}
+      button,input{font:inherit;border:1px solid #aaa;border-radius:8px;background:var(--surface,white);color:inherit;padding:9px}
+      button,a{cursor:pointer;color:var(--wine,#961931);font-weight:600}
+      button:hover{background:var(--tint,#f9eeee)}
+      :focus-visible{outline:3px solid var(--ink,#353535);outline-offset:2px}
       #open,button[type=submit]{background:#c71930;color:white;border:0}
       #open{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px #0003}
-      dialog{color:inherit;background:white;width:min(390px,94vw);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:18px;margin:auto 3vw 4vh auto}
+      dialog{color:inherit;background:var(--surface,white);width:min(390px,94vw);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:18px;margin:auto 3vw 4vh auto}
       #open:has(+ dialog[open]){visibility:hidden}
       dialog:has(#log:not(:empty)) > p{display:none}
       dialog::backdrop{background:#25252540}
@@ -457,8 +457,8 @@
       header{justify-content:space-between;font-size:19px}
       header button{border:0;font-size:24px;padding:2px 12px}
       nav{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
-      nav button{border-color:#dfbcc2}
-      small{display:block;color:#575757;margin:10px 0}
+      nav button{border-color:var(--line,#dfbcc2)}
+      small{display:block;color:var(--muted,#575757);margin:10px 0}
       input{min-width:0;flex:1}
       label{display:flex;align-items:center;font-weight:600;gap:8px;cursor:pointer}
       #ai{flex:none;width:20px;height:20px;accent-color:#a11c36}
@@ -476,8 +476,8 @@
         #log{margin:8px 0}
       }
       @media(max-width:350px){#log div:nth-child(n){padding:6px;line-height:1.35}}
-      #log div{padding:10px;background:#f4f4f4;border-radius:9px;margin-bottom:6px}
-      #log div:nth-child(odd){text-align:right;background:#fceff1}
+      #log div{padding:10px;background:var(--card,#f4f4f4);border-radius:9px;margin-bottom:6px}
+      #log div:nth-child(odd){text-align:right;background:var(--tint,#fceff1)}
       a{display:block;margin-top:6px}
     </style>
     <button id="open" aria-label="Otevřít asistenta MZ" aria-haspopup="dialog" title="Asistent MZ">
