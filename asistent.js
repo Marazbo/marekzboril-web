@@ -405,6 +405,33 @@
     [/^pojisteni$/, 'Pojištění pomáhá pokrýt finanční dopady sjednaných rizik. Ve smlouvě rozhodují limity, výluky a spoluúčast.', ...cover.slice(1)],
     [/^investovani$|^investice$/, 'Při investování vkládáte peníze do aktiv s očekáváním výnosu. Jejich hodnota může i klesnout.', ...topics.find(t=>t[0].startsWith('investice|')).slice(2)]
   ];
+  // Výpočty probíhají jen na zařízení. Do odkazu patří pouze typ výpočtu.
+  const tools = [
+    ['rezerva', /rezerv\w*|financni polstar/, 'Finanční rezerva', 'Sečtěte nutné měsíční výdaje včetně bydlení. V kalkulačce uvidíte, kolik ještě chybí po započtení dostupných úspor.'],
+    ['refinancovani', /refinanc\w*|zmen\w* bank\w*|konec fixace|konci mi fixace/, 'Refinancování', 'Porovnejte obě nabídky při stejném zůstatku a splatnosti. Započítejte i jednorázové náklady změny banky.'],
+    ['investice', /invest\w*|pravideln\w* vklad\w*/, 'Pravidelná investice', 'Zkuste vedle očekávaného výnosu také nulu a pokles. Kalkulačka oddělí vaše vklady od výsledné hodnoty.'],
+    ['dostupnost', /hypot\w*|uver\w*|pujcit|pujci/, 'Dostupnost hypotéky', 'Vyjděte z měsíční splátky, kterou unesete i s rezervou. Výpočet ukáže orientační částku a dopad vyšší sazby. Schválení záleží na bance.']
+  ];
+  function planning(q,previous) {
+    if (/^(a )?(jake jsou |kolik jsou )?(aktualni )?(sazby|uroky)( dnes| ted)?$/.test(q) && /fixace|refinanc/i.test(previous))
+      return answer('aktualni sazby hypotek');
+    if (/^(a )?(jak dlouho (to )?trva|za jak dlouho|co potrebuji)( vyrizeni hypoteky)?$/.test(q) &&
+        (/hypot/i.test(previous) || /hypoteky/.test(q)))
+      return ['Vyřízení hypotéky může zabrat několik týdnů. Připravte podklady k příjmům a nemovitosti a před podpisem rezervace si u banky ověřte termín čerpání.', 'Jak řešit hypotéku','/finance/hypoteky/'];
+    const follow = /^(a )?(kde (to )?|jak (to )?)?(spocitat|spocitam|spocitejte|spocitej|spocitat si|vypocitat|kalkulacka)( mi)?( to)?( prosim)?$/.test(q);
+    const wants = /spocit|vypoc|kalkulac|kolik (si )?(muzu|mohu|potrebuji|nasporim|odkladat)|na jakou hypoteku|vyplati se|dostupnost hypotek|kolik mi banka/.test(q);
+    if (!follow && !wants) return null;
+    if (/^(kalkulacka|spocitat splatku)$/.test(q) && !previous) return null;
+    if (/splatk/.test(q) && !/refinanc|zmen\w* bank/.test(q))
+      return topics.find(t=>t[0].startsWith('splátka|')).slice(1);
+    const key = follow ? normalize(previous) : q;
+    const tool = tools.find(([,pattern])=>pattern.test(key));
+    if (tool) return [tool[3],tool[2],'/finance/kalkulacky/#'+tool[0]];
+    if (/^(financni kalkulacky|dalsi kalkulacky|jake mate kalkulacky)$/.test(q))
+      return ['Můžete porovnat refinancování nebo si spočítat rezervu, investici a dostupnost hypotéky.','Finanční kalkulačky','/finance/kalkulacky/'];
+    return null;
+  }
+
   function intent(q,previous) {
     const concept=q.replace(/^(co je to|co je|co znamena|jak funguje|vysvetli mi|vysvetlete mi|definice) /,'');
     if (concept!==q && /fixace/.test(concept)) return financeReply(concept,previous);
@@ -524,7 +551,7 @@
       query = 'Aktuální sazby hypoték';
       q = normalize(query);
     }
-    const direct = directReply(q, previous) || financeReply(q, previous) || intent(q,previous);
+    const direct = directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
     const [reply, label, href, galaxyClue] = direct || answer(query);
     lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);

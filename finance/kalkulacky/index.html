@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanční kalkulačky | Marek Zbořil</title>
+  <meta name="description" content="Porovnejte refinancování, odhadněte dostupnou hypotéku, investici nebo rezervu. Bez registrace a bez odesílání čísel.">
+  <link rel="canonical" href="https://marekzboril.cz/finance/kalkulacky/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/mz-red-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=mz-red">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=mz-red">
+  <script src="/vzhled.js"></script>
+  <link rel="stylesheet" href="/web.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Finanční kalkulačky | Marek Zbořil">
+  <meta property="og:description" content="Porovnejte refinancování, odhadněte dostupnou hypotéku, investici nebo rezervu. Bez registrace a bez odesílání čísel.">
+  <meta property="og:url" content="https://marekzboril.cz/finance/kalkulacky/">
+  <meta property="og:image" content="https://marekzboril.cz/images/sdileni/finance-kalkulacky.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marek Zbořil", "item": "https://marekzboril.cz/"}, {"@type": "ListItem", "position": 2, "name": "Finance", "item": "https://marekzboril.cz/finance/"}, {"@type": "ListItem", "position": 3, "name": "Finanční kalkulačky", "item": "https://marekzboril.cz/finance/kalkulacky/"}]}</script>
+  <script defer src="/pocitadlo.js"></script>
+  <script defer src="/asistent.js?v=tema1"></script>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marek Zbořil · Finanční kalkulačky">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body id="top">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header>
+  <nav aria-label="Hlavní navigace">
+    <a class="brand" href="/"><span aria-hidden="true">MZ</span>Marek Zbořil</a>
+    <a href="/reality/">Reality</a>
+    <a href="/#properties">Nabídky</a>
+    <a href="/finance/" aria-current="location">Finance</a>
+    <a href="/o-mne/">O mně</a>
+    <a href="/clanky/">Články</a>
+    <a href="/#kontakt">Kontakt</a>
+  </nav>
+</header>
+<main id="obsah" class="detail">
+  <section class="mortgage">
+    <p class="kicker"><a href="/finance/">Finance</a> · Plánování</p>
+    <h1>Finanční kalkulačky</h1>
+    <p>Vyberte si výpočet a přepište vzorové hodnoty. Zadané částky zůstanou v tomto prohlížeči.</p>
+    <label for="plan">Co si chcete spočítat?</label>
+    <select id="plan">
+      <option value="dostupnost">Dostupnost hypotéky</option>
+      <option value="refinancovani">Refinancování</option>
+      <option value="investice">Pravidelná investice</option>
+      <option value="rezerva">Finanční rezerva</option>
+    </select>
+    <noscript>Pro výpočet zapněte JavaScript.</noscript>
+    <div class="calculator">
+      <div id="fields"></div>
+      <div class="summary">
+        <h2 id="plan-title"></h2>
+        <dl id="results" aria-live="polite" aria-atomic="true"></dl>
+        <p id="note"></p>
+        <a id="more" href="/finance/">Finance →</a>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="cta" href="/#kontakt">Probrat výsledek zdarma →</a>
+      <a href="/finance/hypotecni-kalkulacka/">Spočítat měsíční splátku →</a>
+    </div>
+  </section>
+</main>
+<script src="./plan.js"></script>
+<footer>
+  <p><strong>Marek Zbořil · IČO 17311519</strong><br>
+  Sídlo podnikatele · Marie Pujmanové 224/31, Třebeš, 500 11 Hradec Králové<br>
+  Zapsán v živnostenském rejstříku · <a href="https://ares.gov.cz/ekonomicke-subjekty?ico=17311519">Výpis v ARES</a></p>
+  <p><a href="https://www.swisslifeselect.cz/cs/home/infoservis.html">Reklamační řád a informace Swiss Life Select</a><br><a href="#top">Zpět nahoru ↑</a><br><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></p>
+</footer>
+</body>
+</html>

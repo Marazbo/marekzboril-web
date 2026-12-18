@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         p.route('**/*', route_request)
         p.add_init_script("""window.violations=[];
           document.addEventListener('securitypolicyviolation',e=>violations.push(e.effectiveDirective))""")
-        paths = ['/', '/reality/odhad-ceny/', '/finance/hypotecni-kalkulacka/']
+        paths = ['/', '/reality/odhad-ceny/', '/finance/hypotecni-kalkulacka/', '/finance/kalkulacky/']
         if local and width == 390:
             paths += sorted(set('/'+str(f.parent)+'/' for f in Path('.').glob('*/**/index.html')
                                 if f.parts[0] not in ['node_modules','.git'])-set(paths))
@@ -90,6 +90,29 @@ with sync_playwright() as pw:
                 before = p.locator('#monthly').inner_text()
                 p.locator('#rate').fill('0')
                 assert before and p.locator('#monthly').inner_text() != before
+            if path == '/finance/kalkulacky/':
+                def total():
+                    return ''.join(p.locator('#results dd').first.inner_text().split())
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                p.locator('#fields input').nth(1).fill('0')
+                assert total()=='5760000Kč'
+                for key,label in [('refinancovani','Vyplatí'),('investice','Jak může'),('rezerva','Jak velkou')]:
+                    p.select_option('#plan',key)
+                    p.locator('#plan-title').filter(has_text=label).wait_for()
+                    inputs=p.locator('#fields input')
+                    last=p.locator('#results dd').last
+                    if key=='refinancovani':
+                        inputs.nth(3).fill('5')
+                        assert '6000' in ''.join(last.inner_text().split()) and '-' in last.inner_text()
+                    elif key=='investice':
+                        inputs.nth(2).fill('0')
+                        assert total()==''.join(last.inner_text().split())=='360000Kč'
+                        inputs.nth(2).fill('-2,5')
+                        assert int(''.join(c for c in last.inner_text() if c.isdigit()))<360000
+                    else:
+                        assert total()=='100000Kč' and ''.join(last.inner_text().split())=='40000Kč'
+                        inputs.first.fill('')
+                        assert inputs.first.get_attribute('aria-invalid')=='true'
             assert not p.evaluate('violations'), (path,p.evaluate('violations'))
         print(width,len(paths),'OK')
         p.close()
