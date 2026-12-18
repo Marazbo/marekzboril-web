@@ -134,7 +134,99 @@
       'V hyperprostoru jsme byli za vteřinu. Zbytek cesty jsme hledali místo k zaparkování.'
     ]]
   ];
+  const parsecs = /\b(?:\d+ *)?parse(?:[ck](?:u|um|em|y|ama|s|ach|ov\w*)?|cich)\b/;
+  const kessel = /\b(kessel\w*|kesselsky prelet|kesselska trasa)\b/;
+  const flight = /\b(millen+ium falcon\w*|tisicilet\w* sokol\w*|sokol tisicileti|falcon|hyperpohon\w*|hyperprostor\w*)\b/;
+  const mortgageTime = [
+    'Han Solo by to vzal zkratkou přes Kessel. Parseky ale měří vzdálenost. Vyřízení hypotéky obvykle zabere několik týdnů. Nejvíc pomůže mít připravené doklady k příjmům a nemovitosti.',
+    'Ani Falcon neobejde odhad nemovitosti. Parseky měří vzdálenost, u hypotéky počítejte spíš s týdny. Banky se liší rychlostí schválení a před čerpáním ještě musíte splnit podmínky úvěru.'
+  ];
+  // Krátké filmové repliky v českém podání jsou v uvozovkách. Dovětek je vlastní.
   const references = [
+    [/\b(rebels|rebelove|povstalecka aliance|odboj proti imperiu|prvni rad|galaktick\w* imperi\w*|nova republika|thrawn\w*|ezra bridger\w*|sabine wren|kanan jarrus|hera syndulla|starkiller|imperium vraci uder|navrat jediho|skryta hrozba|pomsta sithu|sila se probouzi|vzestup skywalkera|nova nadeje star wars)\b/, [
+      'Povstalci hledají tajnou základnu. Trvají na diskrétním prodeji a dobrém spojení s okrajem galaxie.',
+      'Impérium má na každou žádost formulář. Povstalci mají zase trochu problém doložit adresu trvalého pobytu.'
+    ]],
+    [/^(hello there|general kenobi|generale kenobi|zdravim generale kenobi)$/, [
+      '„Generále Kenobi!“ Takhle vřele mě na prohlídce naposledy vítal majitel čtyř světelných mečů.',
+      '„Hello there!“ Obi-Wan si na prohlídku odskočil rovnou ze stropu. Světlou výšku si tím ověřil osobně.'
+    ]],
+    [parsecs, [
+      'Jeden parsek je asi 3,26 světelného roku. Han Solo se chlubil, že Kesselskou trasu zvládl za méně než dvanáct parseků. Zkrátil si cestu.',
+      'Parsek měří vzdálenost. Jeden odpovídá asi 3,26 světelného roku. Když je byt jeden parsek od centra, ani Han Solo by to nenazval pěší dostupností.'
+    ]],
+    [kessel, [
+      'Kesselskou trasu prý Han Solo zvládl za méně než dvanáct parseků. Zkratku přes sousedův pozemek bych ale nejdřív ověřil v katastru.',
+      'Na Kesselské trase se vzdálenost měří v parsecích. U bytu mám radši minuty pěšky na zastávku.'
+    ]],
+    [flight, [
+      '„Mám z toho špatný pocit.“ Falcon má zase porouchaný hyperpohon a prohlídka začíná za pět minut.',
+      'Millennium Falcon má výbornou polohu. Každé ráno si ji můžete vybrat znovu.'
+    ]],
+    [/\b(do or do not|there is no try|udelej nebo neudelej|(?<!baby )yod[auy]|yodou|dagobah\w*)\b/, [
+      '„Udělej, nebo neudělej. Žádné zkoušení.“ U hypotéky bych si přesto nejdřív zkusil pár měsíců odkládat budoucí splátku.',
+      'Yoda prý hledá bydlení v zeleni. Na Dagobahu už má zelené i stěny.'
+    ]],
+    [/\b(ja jsem tvuj otec|i am your father|vader\w*|luke|luk[ae] skywalker\w*)\b/, [
+      '„Ne. Já jsem tvůj otec.“ Takovou odpověď Luke na otázku po ručiteli nečekal.',
+      'Darth Vader chtěl byt s výhledem do vnitrobloku. Hlavně aby tam byl klid na dýchání.'
+    ]],
+    [/\b(obi *wan\w*|kenobi\w*|these aren t the droids|tohle nejsou ti droidi|mos eisley|stormtrooper\w*)\b/, [
+      '„Tohle nejsou ti droidi, které hledáte.“ Obi-Wan by se hodil na každou prohlídku, kde majitel zapomněl uklidit.',
+      'Obi-Wan si z celé nabídky vybral nejvyšší patro. Na výškovou převahu si potrpí.'
+    ]],
+    [/\b(this is the way|takova je cesta|grogu|baby yoda|din djarin\w*|mandalor\w*|beskar\w*|razor crest|darksaber|temny mec|bo katan\w*)\b/, [
+      '„Taková je cesta.“ Mandalorian mi právě vysvětlil, kudy se chodí k domu. Věcné břemeno ještě prověřím.',
+      'Grogu si na prohlídce vybral byt s jezírkem. Žáby už tak nadšené nebyly.'
+    ]],
+    [/\b(leia|leiu|leiy|alderaan\w*|r2 *d2|artoo|c *3 *po|threepio|bb *8|droid\w*)\b/, [
+      '„Pomozte mi, Obi-Wane Kenobi. Jste má jediná naděje.“ Leia tu zprávu svěřila R2-D2. Dnes by stačil kontaktní formulář.',
+      'R2-D2 projel celý byt bez jediného pípnutí. U schodů do sklepa už měl připomínky.'
+    ]],
+    [/\b(tatooin\w*|mos espa|jawa|jawove|tusken\w*|jabba|sarlacc\w*|podrac\w*)\b/, [
+      'Na Tatooinu má byt dva západy slunce denně. Na venkovních žaluziích bych nešetřil.',
+      'Na Tatooinu je voda nad zlato. V inzerátu mě proto nejvíc zajímá, co přesně zahrnují zálohy.'
+    ]],
+    [/\b(hothu?|tauntaun\w*|wampa|echo base|at at|at st|snowspeeder\w*)\b/, [
+      'Na Hothu jsem se zeptal na energetickou náročnost. Makléř mi beze slova podal druhou bundu.',
+      'Prohlídka na Hothu byla krátká. Rozhodl jsem se už u první okenní tabule, která zamrzla zevnitř.'
+    ]],
+    [/\b(hvezd\w* smrti|death star|to neni mesic|that s no moon|tarkin\w*|scarif\w*|rogue one|jyn erso|cassian andor|andor|galen erso|kyber krystal\w*)\b/, [
+      '„To není měsíc.“ Při technické kontrole Hvězdy smrti bych začal u větrací šachty.',
+      'Na Hvězdě smrti bylo volné celé patro. Trochu mě zarazilo, že pojišťovna odmítla krýt jedinou malou šachtu.'
+    ]],
+    [/\b(it s a trap|its a trap|ackbar\w*|endoru?|ewok\w*|mon calamari|druha hvezda smrti)\b/, [
+      '„Je to past!“ Admirál Ackbar právě objevil poplatek schovaný v poznámce pod čarou.',
+      'Na Endoru je dům v korunách stromů běžná věc. U prohlídky bych začal nosností větví.'
+    ]],
+    [/\b(chewbacc\w*|chewie|zvejkal\w*|wookie\w*|kashyyyk\w*)\b/, [
+      'Chewbacca se při vstupu do bytu narovnal. Teď už víme, že světlá výška v inzerátu neseděla.',
+      'Chewie chtěl prostorný sprchový kout. Po první prohlídce přidal do požadavků i pořádný filtr do odpadu.'
+    ]],
+    [/\b(jedi(?:ove|e|u|um|y|sky|ska|ske|skeho)?|jediho|padawan\w*|qui gon\w*|mace windu|ahsok\w*|sveteln\w* mec\w*|lightsaber\w*|midichlorian\w*|at (te|vas) (provazi|doprovazi) sila|may the force be with you)\b/, [
+      '„Ať vás provází Síla.“ A při koupi staršího domu ideálně i stavební technik.',
+      'Padawan se ptal, jak pozná skrytou vadu. Mistr Jedi mu podal vlhkoměr.'
+    ]],
+    [/\b(sith\w*|palpatin\w*|unlimited power|neomezena moc|sidious\w*|darth maul\w*|dooku\w*|kylo ren\w*|snoke|exegol|temn\w* stran\w* sily|rozkaz 66|order 66)\b/, [
+      '„Neomezená moc!“ Palpatine má očividně jinou představu o úvěrovém limitu než jeho banka.',
+      'Sithové jsou vždycky dva. Jeden čte smlouvu a druhý hledá, kde je háček.'
+    ]],
+    [/\b(x *wing\w*|y *wing\w*|a *wing\w*|b *wing\w*|tie (fighter|interceptor)\w*|star destroyer\w*|hvezdn\w* kriznik\w*|stihack\w* tie|red five|poe dameron\w*|wedge antilles)\b/, [
+      '„Držte kurz!“ Pilot X-wingu to má jednodušší. My u hypotéky hlídáme ještě úrok.',
+      'U X-wingu jsem si šířku garáže ověřil dvakrát. Jednou se složenými křídly a jednou pro jistotu.'
+    ]],
+    [/\b(bespin\w*|lando calrissian\w*|cloud city|oblacne mesto|karbonit\w*|boba fett\w*|jango fett\w*|slave 1|slave one)\b/, [
+      'Lando na Bespinu slibuje bydlení nad mraky. U balkonu bych zkontroloval zábradlí.',
+      'Na Bespinu umějí zmrazit leccos. Han Solo by příště dal přednost úrokové sazbě.'
+    ]],
+    [/\b(klonov\w* valk\w*|clone wars|kamino|geonosis|kapitan rex|velitel cody|bad batch|grievous\w*|501 legi\w*)\b/, [
+      'Na Kaminu mi ukázali tři vzorové byty. U klonů mě asi nemělo překvapit, že jsou úplně stejné.',
+      'Klonová armáda chtěla bydlet pod jednou střechou. Na tak velký půdorys už mi nestačil stůl.'
+    ]],
+    [/\b(coruscant\w*|naboo|padme|jakku|jedha|yavin\w*|ilum|dathomir\w*|lothal\w*|corelli[aeiu]|ahch to|crait|feluci[aei]|malachor|utapau|korriban|takodana)\b/, [
+      'Při koupi bytu na jiné planetě si ověřte délku dne. Osm hodin slunce denně může znamenat něco úplně jiného.',
+      'Výhled na celou planetu zní krásně. Pak vám dojde, že se na prohlídku musíte dostat na oběžnou dráhu.'
+    ]],
     [/\b(jar *jar\w*|binks(?:e|ovi|i|em)?)\b/, [
       'Jar Jar Binks chtěl byt v přízemí. Až na prohlídce upřesnil, že myslí dno jezera na Naboo.',
       'Jar Jar Binks zakopl na prohlídce o koberec. Aspoň teď víme, že pod ním jsou parkety.'
@@ -154,8 +246,16 @@
   ];
   const nextLine = new Map();
   function galaxyReply(q) {
-    const reference = references.find(([pattern]) => pattern.test(q));
+    const distance = parsecs.test(q);
+    const loan = /\b(hypo\w*|hipotek\w*|uver\w*|pujc\w*|financovan\w*)\b/.test(q);
+    const timing = /\b(rychl\w*|dlouho|trva\w*|stih\w*|lhut\w*|kdy|vyriz\w*|zariz\w*)\b/.test(q);
+    const travel = distance || kessel.test(q) || flight.test(q);
+    const reference = travel && loan && (distance || timing)
+      ? [parsecs,mortgageTime]
+      : references.find(([pattern]) => pattern.test(q));
     if (!reference && !galaxyMention(q)) {
+      if (lastGalaxy === mortgageTime && /^(a )?(co (si )?(mam )?(pripravit|potrebuji)|jake (doklady|podklady))$/.test(q))
+        return ['Začněte dokladem totožnosti, podklady k příjmům a informacemi o nemovitosti. Přesný seznam vám dá banka. Doklady sem neposílejte.', 'Jak řešit hypotéku', '/finance/hypoteky/'];
       const goal = /^(a )?((ten )?cil je|je (ten )?cil|je to k cili) (uz |jeste |moc |hodne )?(daleko|blizko|vzdalen(y)?)$/.test(q);
       const short = /^(a )?(jak daleko( je (to|cil|ten cil))?|je to (jeste )?daleko|za jak dlouho|jak dlouho( to potrva)?|kdy tam (budu|budeme)|co dal|jak na to|proc|opravdu)$/.test(q);
       if (lastGalaxy && (goal || short)) {
@@ -170,6 +270,7 @@
     const [clue,lines] = reference || galaxy.find(([pattern]) => pattern.test(q));
     const i = nextLine.get(lines) ?? Math.floor(Math.random() * lines.length);
     nextLine.set(lines, (i + 1) % lines.length);
+    if (lines === mortgageTime) return [lines[i], 'Jak řešit hypotéku', '/finance/hypoteky/', mortgageTime];
     return [lines[i], '', '', reference && investmentClue.test(q) ? investmentClue : clue];
   }
 
