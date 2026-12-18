@@ -45,8 +45,12 @@
     return grams;
   }
   const samples = topics.flatMap(t => t[0].split('|').map(s => [features(s), t]));
+  const cnb = 'https://www.cnb.cz/cs/menova-politika/mp-nastroje/';
   function answer(question) {
     const q = normalize(question);
+    if (/\brepo\b|\breposaz|diskontni sazb|lombardni sazb/.test(q) ||
+        (/\bcnb\b|cesk\w+ narodni bank/.test(q) && /sazb/.test(q)))
+      return ['Aktuální sazby včetně data platnosti najdete v tabulce ČNB.', 'Sazby ČNB', cnb];
     if (/sazb|urok|garanc|garant|vynos|doporuc|nejlepsi|proviz|kam invest|schvali|kolik dostanu/.test(q))
       return ['Konkrétní podmínky ani osobní doporučení tu neurčím. Proberte svou situaci přímo s Markem.', 'Domluvit konzultaci', contact];
     for (const card of document.querySelectorAll('#properties a.listing')) {
@@ -139,9 +143,10 @@
     if (!question.trim()) return;
     cancel();
     const [reply, label, href] = answer(question);
-    const localOnly = ['Detail nabídky','Zobrazit nabídky','Domluvit konzultaci','Kontaktovat Marka'].includes(label);
-    const useAI = typed && ai.checked && !localOnly && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
-    if (label !== 'Napsat Markovi') topic = localOnly ? '' : label;
+    const useAI = typed && ai.checked && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
+    if (label !== 'Napsat Markovi') topic = label;
+    const currentTopic = topic;
+    if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
     line.textContent = question;
     const message = document.createElement('span');
@@ -173,7 +178,7 @@
     try {
       const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question,topic}), signal:controller.signal,
+        body:JSON.stringify({question,topic:currentTopic}), signal:controller.signal,
         credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
       });
       if (!result.ok) {
@@ -184,6 +189,17 @@
         throw new Error();
       }
       const data = await result.json();
+      if (data.useWeb) {
+        message.textContent = reply;
+        return;
+      }
+      if (data.source === 'cnb' && data.reply) {
+        message.textContent = data.reply;
+        link.href = cnb;
+        link.textContent = 'Sazby ČNB →';
+        response.append(link);
+        return;
+      }
       if (!data.reply || controller.signal.aborted) throw new Error();
       if (data.outside) {
         link.remove();
