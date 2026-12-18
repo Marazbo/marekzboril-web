@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 # Dotazy se zadávají do skutečného formuláře chatu. Síť mimo test je zakázaná.
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=which('chromium'))
+    browser = pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
     p = browser.new_page(viewport={'width': 390, 'height': 760})
     p.route('**/*', lambda route: route.abort())
     p.set_content('<body></body>')
