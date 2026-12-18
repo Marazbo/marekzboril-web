@@ -293,8 +293,8 @@
     const history = [previous,...recent];
     if (/^(a )?(uz )?(pozemek|parcelu) (uz )?(mam|nemam)$/.test(q) && history.includes(build[1])) return build[1];
     if (/^(a )?(vybaveni|domacnost|prijem|samotnou stavbu)$/.test(q) && history.includes(cover[1])) return cover[1];
-    if (/^(a )?(priklad|ukaz mi priklad|dej mi priklad|jak se to pocita)$/.test(q))
-      return history.find(t=>['LTV','RPSN','Konec fixace','Fixace hypotéky'].includes(t)) || previous;
+    if (/^(a )?(vratme se k |zpet k )?(ltv|rpsn) (priklad|v praxi)$/.test(q))
+      return q.includes('ltv') ? 'LTV' : 'RPSN';
     return previous;
   }
   const definitions = [
@@ -329,6 +329,7 @@
     const evidence=normalize(s+' '+(data.title || ''));
     if (/strel|naboj|zbran|puska/.test(evidence) && !/strel|naboj|zbran|puska/.test(q)) return false;
     if (data.wiki) {
+      if (!Number.isSafeInteger(data.wiki) || data.wiki<=0 || typeof data.title!=='string') return false;
       const keys=normalize(q+' '+context).split(' ').filter(w=>w.length>=4 && !/^(ktery|ktera|jaky|jaka|jsou|znamena|funguje|prosim|rekni|vysvetli)$/.test(w));
       if (keys.length && !keys.some(w=>evidence.includes(w.slice(0,5)))) return false;
     }
@@ -416,9 +417,9 @@
     let query = correct(question);
     let q = normalize(query);
     const previous = contextFor(q,topic);
-    if (topic) recent.unshift(topic);
+    recent.unshift(topic);
     recent.length = Math.min(recent.length,2);
-    if (/hypot/i.test(previous) && /^(a )?(jake jsou )?(aktualni )?(sazby|uroky)( dnes| ted)?$/.test(q)) {
+    if (/hypot/i.test(previous) && /^(a )?(jake jsou |kolik jsou )?(aktualni |dnesni )?(sazby|uroky)( dnes| ted)?$/.test(q)) {
       query = 'Aktuální sazby hypoték';
       q = normalize(query);
     }
@@ -498,7 +499,7 @@
       }
       const data = await result.json();
       if (controller.signal.aborted) throw new Error();
-      if (!data.useWeb && !credible(data,q,currentTopic)) {
+      if ((!data.useWeb || data.reply) && !credible(data,q,currentTopic)) {
         response.replaceChildren(message);
         message.textContent = label === 'Napsat Markovi'
           ? 'Odpověď se mi nepodařilo spolehlivě ověřit. Můžete prosím upřesnit otázku?'

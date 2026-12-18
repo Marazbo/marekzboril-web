@@ -55,7 +55,7 @@ with sync_playwright() as pw:
         ['Prohlídka','společné'],['Články','Marek'],['Telefon','zdarma'],
         ['Chci stavět','pozemek'],['Fixace','garantuje'],['Pozemek už mám','Hodnota'],
         ['Pojištění','výluky'],['Co je RPSN?','nákladů'],['Vybavení','nábytku'],
-        ['LTV','80 %'],['Petr Pavel','2023'],['Příklad','80 %'],
+        ['LTV','80 %'],['Petr Pavel','2023'],['Příklad','téma'],['Zpět k LTV příklad','80 %'],
         ['Oblíbený dinosaur','stegosaur.'],['Jaký je tvůj oblíbený dinosaurus?','stegosaur.'],
         ['Anakine','Anakin'],['Mustafar','Mustafar'],['Jar Jar Binks','Jar Jar'],
         ['Han Solo střílí vždy první','Han Solo'],['Cíl je vzdálen?','hvězdám'],
@@ -75,6 +75,11 @@ with sync_playwright() as pw:
       await check('Kdo je Karel Čapek?','upřesnit');
       reply={general:true,reply:'Příliš dlouhá odpověď.'.repeat(45)};
       await check('Kdo je Komenský?','upřesnit');
+      reply={general:true,reply:'Dobrý den, co vás zajímá?'};
+      await check('Zdravím','Dobrý den');
+      await check('Co je hypotéka?', 'zajištěný');
+      await check('A co banka?', 'Dobrý den');
+      if(Object.keys(calls.at(-1)).sort().join()!=='question,search,topic') throw Error('Historie v dotazu');
       status=429;
       await check('Hipotéka','úsporami');
       if(el('#ai').checked || calls.at(-1).question!=='hypoteka') throw Error('Limit nebo oprava');
