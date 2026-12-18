@@ -18,6 +18,7 @@
   <meta property="og:image" content="https://marekzboril.cz/images/sdileni.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marek Zbořil", "item": "https://marekzboril.cz/"}, {"@type": "ListItem", "position": 2, "name": "Reality", "item": "https://marekzboril.cz/reality/"}, {"@type": "ListItem", "position": 3, "name": "Odhad ceny nemovitosti zdarma", "item": "https://marekzboril.cz/reality/odhad-ceny/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Odhad ceny nemovitosti zdarma", "url": "https://marekzboril.cz/reality/odhad-ceny/", "provider": {"@id": "https://marekzboril.cz/#podnik"}, "areaServed": {"@type": "City", "name": "Hradec Králové"}}</script>
+  <script defer src="/kontakt.js"></script>
   <script defer src="/pocitadlo.js"></script>
   <script defer src="/asistent.js?v=tema1"></script>
 </head>
@@ -62,10 +63,10 @@
     </div>
     <div>
     <p id="zadost" tabindex="-1">Všechna čtyři pole jsou povinná. Můžete mi také <a href="tel:+420730667124">zavolat</a>.</p>
-    <form name="kontakt" method="POST" action="/" class="contact-form">
+    <form name="kontakt" method="POST" action="/" data-odhad class="contact-form">
     <input type="hidden" name="form-name" value="kontakt" />
     <p hidden>
-      <label>Nechejte prázdné: <input name="bot-field" /></label>
+      <label>Nechejte prázdné: <input name="bot-field" autocomplete="off" tabindex="-1" /></label>
     </p>
     <label for="jmeno">Jméno</label>
     <input type="text" id="jmeno" autocomplete="name" name="jmeno" required />
@@ -87,11 +88,6 @@
     </div>
   </section>
 </main>
-<script>
-  document.querySelector('form').addEventListener('formdata', ({formData}) => {
-    formData.set('zprava', 'Žádost o odhad ceny zdarma\n' + formData.get('zprava'));
-  });
-</script>
 <footer>
   <p><strong>Marek Zbořil · IČO 17311519</strong><br>
   Sídlo podnikatele · Marie Pujmanové 224/31, Třebeš, 500 11 Hradec Králové<br>
