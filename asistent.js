@@ -272,7 +272,159 @@
     return [lines[i], '', '', reference && investmentClue.test(q) ? investmentClue : clue];
   }
 
+  // Všechny podmínky v řádku musí platit. Téma je pevný štítek, nikdy text klienta.
+  const realty='/reality/', loan='/finance/hypoteky/', money='/finance/',
+    invest='/finance/investice/', insurance=cover[2];
+  const guides = [
+    ['Kontrola pojistné ochrany',insurance,[/mezer|chybi|zkontrol|reviz/,/pojistn.*ochran|pojistn.*smlouv|pojistkach/],
+      'Zkuste si představit delší výpadek příjmu nebo velkou škodu na bydlení. U každé situace si napište, kolik byste potřebovali, kolik by pojišťovna skutečně vyplatila a co pokryjí úspory. Zkontrolujte i výluky, čekací doby a případné překryvy smluv.'],
+    ['Kontrola před koupí','/clanky/prohlidka-bytu/',[/prohlid|zkontrol|overit|prover|pozor/,/star\w* d[uoa]m|koupi domu|starsiho domu/],
+      'Všímejte si vlhkosti u podlah, prasklin, stavu střechy a rozvodů. Vyžádejte si účty za energie a dokumentaci úprav. Na druhou prohlídku vezměte stavebního technika a odhadněte náklady oprav.'],
+    ['Skryté vady',realty,[/skryt\w* vad/,/bytu|domu|nemovit|koupi|prodej/],
+      'Vadu a datum zjištění zdokumentujte. Zabraňte dalším škodám a informujte prodávajícího písemně bez odkladu. Uchovejte inzerát i protokol. Příčinu může posoudit technik, postup a lhůty právník.'],
+    ['Předání novostavby',realty,[/novostav|od developer/,/preda|prevz|prebir/],
+      'Vezměte smlouvu, půdorys a seznam sjednaných standardů. Zkontrolujte okna, dveře, povrchy i funkčnost vybavení. Vady vyfoťte a do protokolu zapište, kdo a do kdy je odstraní.'],
+    ['Výnos z pronájmu',invest,[/vynos|navratnost/,/pronaj|najemn|investicniho bytu/,/vypoc|spoc|pocita|zjist/],
+      'Pro hrubý roční výnos vydělte roční nájemné bez záloh kupní cenou a vynásobte stem. Pro přesnější obrázek odečtěte neobsazenost, opravy a další náklady vlastníka. Započítejte i počáteční výdaje na pořízení a úpravy.'],
+    ['Nájem a podnájem',realty,[/podnaje?m/,/rozdil|lisi|versus| nebo /],
+      'Nájem uzavíráte s pronajímatelem, podnájem s nájemcem. U podnájmu prověřte původní nájemní smlouvu, potřebné souhlasy a dobu trvání nájmu. Na jeho skončení je podnájem navázán.'],
+    ['Vlastní zdroje',loan,[/vlastni\w* (zdroj|pen|uspor)|bez uspor/,/hypot|koupi/],
+      'Porovnejte kupní cenu s částkou, kterou banka nabídne podle odhadu a schopnosti splácet. Rozdíl pokryjete z vlastních zdrojů nebo prověříte další zajištění. Rezervu na opravy a stěhování počítejte zvlášť.'],
+    ['Pojištění odpovědnosti',insurance,[/pojist\w* odpovednost|pojistka na blbost/],
+      'Pojištění odpovědnosti může pokrýt škodu, za kterou odpovídáte jiné osobě. Rozlišujte běžný život, zaměstnání a podnikání. Zkontrolujte limit, výluky a zda jsou zahrnuté i vypůjčené věci.'],
+    ['Pracovní neschopnost',insurance,[/pracovni neschopnost|neschopenk/,/pojist|kryt/],
+      'Porovnejte běžné výdaje s příjmem během nemoci. Podle rezervy zvažte, od kterého dne potřebujete plnění. Ověřte čekací dobu, zpětné plnění, výluky a maximální dobu výplaty.'],
+    ['Penzijní spoření',invest,[/penzijni sporeni|penzijko|\bdps\b/,/jak funguje|co je|co znamena|na co si dat pozor/],
+      'U doplňkového penzijního spoření se příspěvky investují podle zvolené strategie. Porovnejte riziko, náklady, možnost příspěvku zaměstnavatele a podmínky výplaty. Předčasné ukončení může znamenat ztrátu podpory.'],
+    ['Podílové fondy',invest,[/podilov\w* fond/,/co je|jak funguj|co znamena/],
+      'Podílový fond sdružuje peníze investorů. Za vklad získáte podílové listy, jejichž hodnota se může měnit. Zjistěte, do čeho fond investuje, jaké má poplatky a kdy lze peníze vybrat.'],
+    ['Stavební spoření',money,[/stavebni sporeni|stavebko/,/co je|jak funguje|pozor/],
+      'U stavebního spoření porovnejte úrok z vkladů, poplatky a podmínky státní podpory. Pokud chcete také úvěr na bydlení, zjistěte potřebnou naspořenou částku a rozdíl mezi řádným a překlenovacím úvěrem.'],
+    ['Daň z prodeje',contact,[/\bdan\w*\b/,/prodej|proda/],
+      'U prodeje nemovitosti záleží mimo jiné na způsobu a datu nabytí, bydlišti a využití peněz. Připravte časovou osu a nabývací dokumenty pro daňového poradce. Bez posouzení okolností nelze potvrdit osvobození.'],
+    ['Prodej s hypotékou',loan,[/proda|prodej/,/hypot|zastav/],
+      'Požádejte banku o vyčíslení dluhu k plánovanému dni splacení a podmínky výmazu zástavy. S kupujícím a právníkem slaďte, kolik půjde přímo bance, kolik do úschovy a kdy dostanete zbytek.',
+      'Připravte úvěrovou smlouvu, list vlastnictví a vyčíslení od banky. Zkontrolujte platnost vyčíslení i případné náklady na předčasné splacení.'],
+    ['Koupě se zástavou',realty,[/koup|kupuji/,/zatizen|zastav|hypotek\w* prodavaj/],
+      'Na listu vlastnictví ověřte, kdo má k nemovitosti zástavní právo. Vyžádejte si podmínky banky pro výmaz. Před podpisem nechte právníka sladit úschovu s úhradou dluhu a uvolněním kupní ceny.'],
+    ['Prodej a koupě',realty,[/proda|prodej/,/koup|kupuji/],
+      'Sepište termíny úhrad a předání obou nemovitostí. Počítejte s tím, že peníze z úschovy mohou přijít až po splatnosti nové koupě. Dřív než zaplatíte rezervaci, ověřte možnost překlenutí u banky.'],
+    ['Odhad ceny','/reality/odhad-ceny/',[/odhad|oceneni/,/priprav|potreb|podklad|doloz/],
+      'Pro první odhad pomůže lokalita, plocha, dispozice, stav a přehled rekonstrukcí. U bytu doplňte patro a výtah, u domu velikost pozemku. Přesnou adresu nemusíte psát do chatu.'],
+    ['Příprava na focení',realty,[/foceni|nafot|fotograf/,/byt|dum|domu|nemovit|prodej/],
+      'Ukliďte plochy, pusťte dovnitř denní světlo a schovejte osobní fotografie a dokumenty. Ukažte návaznost místností. Fotky by měly věrně zachytit i stav vybavení.'],
+    ['Provize makléře',contact,[/proviz/,/makler|realit|prodej/],
+      'Vyžádejte si cenu včetně případné DPH a seznam toho, které služby zahrnuje. Ověřte fotografie, inzerci, právní servis i úschovu. Konkrétní rozsah a odměnu s vámi probere Marek.'],
+    ['Rezervační smlouva',realty,[/rezervacni\w* (smlouv|poplat|zalo)/],
+      'Před podpisem zjistěte, koho rezervace zavazuje, kdy se poplatek vrací a zda se započte do ceny. Nechte si písemně upravit i situaci, kdy banka úvěr neschválí nebo odhad vyjde níž.',
+      'Zkontrolujte lhůtu pro získání úvěru, sankce a přesné označení nemovitosti. Návrh dejte před platbou zkontrolovat nezávislému právníkovi.'],
+    ['Úschova',realty,[/uschov/],
+      'Při úschově drží peníze třetí strana do splnění smluvených podmínek. Prověřte účet nezávisle u poskytovatele, podmínky uvolnění peněz i postup při zamítnutí vkladu do katastru.'],
+    ['Plomba v katastru',realty,[/plomb/,/katastr|byt|nemovit|vlastnictvi/],
+      'Plomba upozorňuje na probíhající změnu v katastru. Podle čísla řízení zjistěte, čeho se týká. Před platbou ověřte, jak může ovlivnit váš převod.'],
+    ['Věcné břemeno',realty,[/vecn\w* bremen|sluzebnost/],
+      'Může jít třeba o právo souseda procházet přes pozemek. Na listu vlastnictví zjistěte, koho se týká. Přesný rozsah ověřte v příslušné listině a případně v geometrickém plánu.'],
+    ['List vlastnictví',realty,[/list\w* vlastnictvi|vypis z katastru/],
+      'V aplikaci Nahlížení do katastru nemovitostí od ČÚZK vyhledejte parcelu nebo jednotku podle obce a čísla. Zkontrolujte vlastníky, podíly, omezení a probíhající řízení.'],
+    ['Stavební pozemek',realty,[/pozem|parcel/,/stavebni|prover|overit|zastavitel|na co si dat pozor/],
+      'Ověřte územní plán a podmínky stavby na úřadě. Prověřte právní přístup z veřejné cesty, kapacitu sítí i cenu připojení. Samotné vedení u hranice nezaručuje možnost napojení.',
+      'Vyžádejte si vyjádření správců sítí, podmínky obce a list vlastnictví. Do rozpočtu přidejte přípojky, terénní úpravy a případnou přístupovou cestu.'],
+    ['Družstevní bydlení',realty,[/druzstevn/,/byt|podil|bydlen/],
+      'Obvykle kupujete družstevní podíl spojený s nájmem bytu. Zkontrolujte stanovy, zbývající anuitu a závazky. Před rezervací si u banky ověřte možnosti zajištění úvěru.'],
+    ['Hospodaření SVJ','/clanky/prohlidka-bytu/',[/\bsvj\b|spolecenstvi vlastniku/],
+      'Před koupí si od prodávajícího vyžádejte zápisy ze schůzí, přehled úvěrů domu a plán oprav. Zjistěte, jak se plánované práce promítnou do měsíčních plateb.'],
+    ['Předání bytu',realty,[/predani|predavaci protokol|prebiram/,/byt|domu|protokol|nemovit|najem/],
+      'Do protokolu zapište datum, stav a čísla měřidel, počet klíčů, vybavení i vady. Vše vyfoťte, dohodněte přepis energií a ponechte každé straně podepsanou kopii.'],
+    ['Neplacení nájmu',contact,[/neplat|dluz|dluzi/,/najem/],
+      'Sepište dlužné částky a splatnosti, ověřte platby a nájemce písemně kontaktujte. Než přistoupíte k výpovědi, ověřte postup s právníkem. Neměňte sami zámky ani neodpojujte energie.'],
+    ['Kauce',realty,[/kauc|jistot\w* u najmu/],
+      'Kauci i podmínky vrácení zachyťte písemně. Při převzetí i vrácení bytu pořiďte fotografie a podepište protokol o stavu vybavení. Při srážkách žádejte položkový rozpis a podklady.'],
+    ['Nájemní smlouva',realty,[/najemni\w* smlouv|smlouv\w* o (pro)?najmu/],
+      'Oddělte nájemné, zálohy na služby a energie. Ujasněte si vyúčtování, kauci, dobu nájmu, změny nájemného a ukončení. Stav bytu s vybavením zachyťte při předání.'],
+    ['Hypotéka pro OSVČ',loan,[/osvc|zivnostnik|podnikatel/,/hypot|uver/],
+      'Připravte daňová přiznání a přehled příjmů a závazků. Banky mohou příjem počítat různě, třeba ze zisku nebo obratu. Před rezervací si ověřte, jak posoudí váš způsob podnikání.',
+      'U paušální daně se zeptejte, za jaké období banka požaduje výpisy z účtu a jak doložit obrat. Doklady do chatu neposílejte.'],
+    ['Čerpání na stavbu',loan,[/cerpa/,/stavb|vystav|stavim/],
+      'Banka může uvolňovat peníze po etapách podle postupu prací a hodnoty zástavy. Porovnejte podmínky čerpání s termíny faktur. Zjistěte, kolik vlastních peněz bude potřeba před první platbou.'],
+    ['Předčasné splacení',money,[/predcasn|mimoradn/,/spla|doplat/],
+      'Požádejte věřitele o vyčíslení k vybranému datu včetně případných nákladů. Porovnejte úsporu úroků s poplatky. U částečné splátky zjistěte, zda se zkrátí splatnost, nebo klesne splátka.'],
+    ['Potíže se splácením',contact,[/nezvlad|prestal jsem zvladat|nemam na|nestih|nemohu|nemuzu|neschopn/,/splac|splatk|splati/],
+      'Kontaktujte věřitele co nejdřív, ideálně před splatností. Sepište nutné výdaje a navrhněte únosnou splátku. Zeptejte se na celkové náklady změny. Pomoci může i bezplatná dluhová poradna.',
+      'Sepište všechny dluhy, termíny, úroky a případné upomínky. Další drahá půjčka může problém prohloubit. Neignorujte úřední dopisy.'],
+    ['Konsolidace',money,[/konsolid|slouc\w* (pujc|uver|dluh)/],
+      'Konsolidace spojuje více závazků do jednoho úvěru. Nižší splátka může znamenat delší splácení. Sečtěte zbývající platby původních úvěrů a porovnejte je s celkovou částkou nové nabídky včetně nákladů na změnu.'],
+    ['Porovnání půjček',money,[/spotrebitelsk\w* uver|pujc(k|e)/,/porovn|vybrat|srovna|pozor/],
+      'U stejné částky a splatnosti porovnejte RPSN i celkovou částku k zaplacení. Ověřte cenu doplňkového pojištění, podmínky předčasného splacení a následky prodlení.'],
+    ['Kontokorent',money,[/kontokorent/],
+      'Kontokorent dovoluje jít na běžném účtu do mínusu až do sjednaného limitu. Příchozí platby dluh snižují. Ověřte úrok z čerpaných peněz, poplatky a termín povinného dorovnání.'],
+    ['Anuitní splátka',loan,[/anuitni splat|\banuita\b/],
+      'Anuitní splátka obsahuje část jistiny i úrok. Při stejné sazbě a nezměněných podmínkách bývá celková splátka stejná, ale postupně klesá podíl úroku a roste splácená část dluhu.'],
+    ['Bonita',loan,[/bonit[ayu]/],
+      'Bonita vyjadřuje schopnost splácet. Banka posuzuje doložitelné příjmy, výdaje, další závazky a platební historii. Zohlednit může i nevyužité úvěrové limity.'],
+    ['Kreditní karta',money,[/kreditni kart|kreditk/],
+      'Kreditní kartou čerpáte úvěr. U nákupů lze často využít bezúročné období, pokud včas splatíte celou požadovanou částku. Minimální splátka obvykle nestačí. Výběry hotovosti mohou mít jiná pravidla.'],
+    ['Rodinný rozpočet','/finance/kalkulacky/#rezerva',[/rodinn\w* rozpoc|osobni rozpoc|sestavit rozpocet/],
+      'Od čistého příjmu odečtěte bydlení, splátky, jídlo a dopravu. Roční a nepravidelné výdaje přepočítejte na měsíc. Ze zbytku oddělte rezervu a peníze na konkrétní cíle.',
+      'Například při čistém příjmu 40 000 Kč, běžných výdajích 30 000 Kč a ročních platbách 24 000 Kč zbývá měsíčně 8 000 Kč.'],
+    ['Spoření',money,[/terminovan\w* vklad|sporic\w* ucet/],
+      'U spořicího účtu bývají peníze rychle dostupné, sazba se může měnit. U termínovaného vkladu ověřte délku vázání a cenu za předčasný výběr. Pohotovostní rezervu potřebujete mít po ruce.'],
+    ['Složené úročení','/finance/kalkulacky/#investice',[/slozen\w* uroc|urok z uroku/],
+      'Při složeném úročení získáváte výnos i z dřívějších výnosů. Například při stálých 5 % ročně vzroste 10 000 Kč za dva roky na 11 025 Kč před daní a poplatky. Jde o modelový příklad.'],
+    ['Diverzifikace',invest,[/diverzifik|rozloz\w* rizik/],
+      'Diverzifikace znamená rozložení peněz mezi různé investice. I několik fondů může držet stejné firmy. Porovnejte složení, obory a regiony. Riziko ztráty tím zcela nezmizí.'],
+    ['Fondy ETF',invest,[/\betf\b/],
+      'ETF je fond obchodovaný na burze. Často sleduje určitý index. Před nákupem zjistěte, co fond drží, jaké má náklady a jak se do výsledku promítá měnové riziko. Hodnota může klesat.',
+      'Například fond sledující široký akciový index může držet stovky firem. Úzce zaměřený fond může být závislý na jediném oboru.'],
+    ['Firemní dluhopisy',invest,[/\bdluhopis(?:y|u|em|um|ech)?\b/],
+      'Koupí dluhopisu půjčujete peníze emitentovi. Ten nemusí zvládnout platit úroky ani vrátit jistinu. Prověřte jeho hospodaření, dluhy, zajištění a možnost prodeje před splatností.'],
+    ['Začátky investování',invest,[/zacit (s )?invest|zacinam invest|prvni investic/],
+      'Nejdřív si nechte dostupnou rezervu. Určete, kdy budete peníze potřebovat a jak velký pokles unesete. U variant porovnejte rozložení rizika, náklady a možnost výběru.'],
+    ['Dlouhodobý investiční produkt',invest,[/\bdip\b|dlouhodoby investicni produkt/,/^(?:dip|co |jak funguje|vysvetl|dlouhodoby)|invest|penzi|duchod/],
+      'DIP je dlouhodobý investiční produkt pro spoření na stáří. Výsledek závisí na zvolených investicích a nákladech. Před výběrem ověřte podmínky daňové podpory a dopady předčasného ukončení.'],
+    ['Příprava na důchod',invest,[/duchod|na penzi|na stari/,/spor|setr|priprav|invest/],
+      'Odhadněte rozdíl mezi budoucími výdaji a očekávanou penzí. Přehled pojištění a odhad důchodu nabízí ePortál ČSSZ. Zohledněte inflaci, dobu do důchodu a případný příspěvek zaměstnavatele.'],
+    ['Podpojištění',insurance,[/podpojist/],
+      'Při podpojištění je pojistná částka nižší než pojistná hodnota majetku. Pojišťovna může podle podmínek krátit i dílčí škodu. Po rekonstrukci zkontrolujte cenu obnovy a nastavení indexace.'],
+    ['Pojištění bydlení',insurance,[/domacnost/,/nemovit|stavb|budov/,/pojist/],
+      'Pojištění nemovitosti obvykle chrání stavbu a její pevné části, pojištění domácnosti především movité vybavení. U kuchyňské linky, sklepa nebo vestavěných skříní ověřte zařazení a limity ve smlouvě.'],
+    ['Škoda od souseda',insurance,[/soused\w* (?:me |nas )?vytopil|vytopil\w* (?:me|nas) soused/],
+      'Upozorněte souseda nebo správce, aby se zastavil únik vody. Až bude bezpečno, škodu vyfoťte a sepište poškozené věci. Ozvěte se své pojišťovně a se sousedem ověřte, zda má pojištění odpovědnosti.'],
+    ['Vytopení sousedů',insurance,[/vytopit souseda omylem|vytopil\w* (?:jsem |jsme )?soused/,/soused/],
+      'Pokud je to bezpečné, zastavte přívod vody a upozorněte sousedy a správce. Škodu vyfoťte a ohlaste pojišťovně. Pro škodu u souseda prověřte pojištění odpovědnosti, pro vlastní škodu majetkové pojištění.'],
+    ['Pojistná událost',insurance,[/pojistn\w* udalost|nahlasit skodu/],
+      'Nejdřív zajistěte bezpečí a podle možností zabraňte další škodě. Stav zdokumentujte, uschovejte účtenky a škodu co nejdříve nahlaste pojišťovně. Před likvidací poškozených věcí ověřte její pokyny.'],
+    ['Spoluúčast',insurance,[/spoluucast/],
+      'Spoluúčast je část škody, kterou nesete sami. Například u plně kryté škody 20 000 Kč a pevné spoluúčasti 2 000 Kč by pojišťovna vyplatila 18 000 Kč.'],
+    ['Pojištění auta',insurance,[/povinn\w* ruceni|havarijni\w* pojist/],
+      'Povinné ručení kryje zejména újmu způsobenou jiným provozem vozidla. Havarijní pojištění může krýt škody na vlastním vozidle. Porovnejte rozsah rizik, spoluúčast a asistenci.'],
+    ['Cestovní pojištění',insurance,[/cestovni\w* pojist|pojisteni na cest/],
+      'Ověřte léčebné výlohy, převoz domů a odpovědnost. Zkontrolujte cílovou zemi, plánované sporty a výluky u dřívějších nemocí. Číslo asistenční služby si uložte ještě před odjezdem.'],
+    ['Pojištění invalidity',insurance,[/invalidit/,/pojist|kryt/],
+      'Odhadněte výpadek příjmu po započtení případného invalidního důchodu a náklady na úpravu bydlení. Ve smlouvě ověřte kryté stupně invalidity, nemoc i úraz, výluky a způsob výplaty.']
+  ];
+  function guide(q,previous) {
+    if (/\b(aktual\w*|dnes|nyni|letos|nejlepsi|kolik|ktery|ktera|ktere|kde|proc|kdy|mohu|muzu|zrusit|vypoved\w*|dan\w*|sazb\w*|vyhodnejsi|jak dlouho|porovnej|doporuc\w*|20\d\d)\b/.test(q) &&
+        !/proviz|list vlastnictvi|dan z prodeje/.test(q)) return null;
+    if (/zdaneni|danov/.test(q)) return null;
+    if (/porovnat|rozdil|versus|\bvs\b| nebo /.test(q) &&
+        !/podnaje?m|sporici|terminovan|povinn|havarijni|domacnost|spotrebitelsk|pujc/.test(q)) return null;
+    const next=/^(a )?(co dal|co jeste|co potrebuji|jake podklady|co si pripravit|na co si dat pozor)$/.test(q);
+    const example=/^(a )?(priklad|dej mi priklad|ukaz mi priklad)$/.test(q);
+    if (next || example) {
+      const row=guides.find(([title])=>title===previous);
+      if (row && row[4] && example===row[4].startsWith('Například')) return [row[4],row[1]===contact?'Probrat s Markem':row[0],row[1],undefined,row[0]];
+      return null;
+    }
+    const row=guides.find(([, ,patterns])=>patterns.every(p=>p.test(q)));
+    if (!row) return null;
+    const [title,path,,text]=row;
+    const label=path===contact?'Probrat s Markem':path===insurance?'Pojištění':path===realty?'Reality':path===loan?'Hypotéky':path===money?'Finance':path===invest?'Investice':title;
+    return [text,label,path,undefined,title];
+  }
+
   function directReply(q, previous) {
+    if (/prevod na bezpecn\w* ucet|prevest.*bezpecn\w* ucet|falesn\w* banker|podvodn\w* (sms|odkaz|platb)|prozradil\w* pin|poslal\w* penize podvodnik|banka.*bezpecn\w* ucet/.test(q))
+      return ['Přerušte hovor, nic dalšího nepotvrzujte a peníze nepřevádějte. Okamžitě zavolejte bance na číslo z karty nebo její aplikace. Požádejte o zabezpečení účtu a prověření plateb. Při probíhajícím podvodu volejte 158.', '', ''];
     const neighbor = /\bsoused/.test(q);
     const dispute = previous === 'Sousedský spor';
     if (neighbor || dispute) {
@@ -307,6 +459,8 @@
       return ['Soukromí ani neověřené informace o lidech nekomentuji. Rád vám pomůžu s bydlením nebo financemi.', '', ''];
     if (named && /kontakt|zavolat|telefon|napsat|schuzk|e mail/.test(q))
       return ['Markovi můžete zavolat nebo napsat přes kontaktní formulář. První konzultace je zdarma a nezávazná.', 'Kontaktovat Marka', contact];
+    const practical = guide(q,previous);
+    if (practical) return practical;
     if (/\b(stavet|postavit|vystavb\w*|stavb\w* domu|rozestaven\w*)\b/.test(q) &&
         !/pojist|stavebni povoleni|danov|zakon/.test(q)) return build;
     if (previous === build[1] && /pozem|^ano$|^ne$|parcel/.test(q)) {
@@ -467,6 +621,9 @@
     const s=data.reply;
     if (typeof s!=='string' || !s.trim() || s.length>700 || /https?:|www\.|[<>]|i['’]m sorry|i can['’]t|\b(the|your|please|cannot|sorry|you|should)\b/i.test(s)) return false;
     if (!/[áčďéěíňóřšťúůýž]/i.test(s) && !/\b(je|pro|se|na|do|nebo|jak|co|jsou|ano)\b/i.test(s)) return false;
+    if (/\b(?:garantuji|zarucuji|bezrizikov\w*|jisty zisk|urcite vam schvali|nemuzete prodelat)\b/.test(normalize(s)) &&
+        !/\b(?:neni|neexistuje|nikdo|nejsou)\b/.test(normalize(s))) return false;
+    if (!data.source && !data.wiki && /\d\s*(?:%|Kč|CZK|EUR)/i.test(s)) return false;
     const evidence=normalize(s+' '+(data.title || ''));
     if (/strel|naboj|zbran|puska/.test(evidence) && !/strel|naboj|zbran|puska/.test(q)) return false;
     if (data.wiki) {
@@ -556,7 +713,8 @@
     if (!question.trim()) return;
     cancel();
     let query = correct(question);
-    let q = normalize(query);
+    const clean = s => normalize(s).replace(/^(?:dobry den|ahoj|zdravim|prosim) (?:prosim )?/, '');
+    let q = clean(query);
     const previous = contextFor(q,topic);
     recent.unshift(topic);
     recent.length = Math.min(recent.length,2);
@@ -565,16 +723,22 @@
       q = normalize(query);
     }
     const direct = directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
-    const [reply, label, href, galaxyClue] = direct || answer(query);
+    const [reply, label, href, galaxyClue, guideTopic] = direct || answer(query);
     lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
     const followUp = /^(a jak |a co |a proc |proc |co dal|a dal|co to |muzes to |ukaz|dej mi priklad|priklad|jak se to |jak to |cim se |a cim se )/.test(q);
     const term = q.match(/\b(rpsn|ltv|dsti|dti|iban|swift)\b/);
-    if (direct) topic = href === '/clanky/konec-fixace/' && label.startsWith('Co si') ? 'Fixace hypotéky' : label.split(' na Banky.cz')[0];
+    if (guideTopic) topic = guideTopic;
+    else if (direct) topic = href === '/clanky/konec-fixace/' && label.startsWith('Co si') ? 'Fixace hypotéky' : label.split(' na Banky.cz')[0];
     else if (term) topic = term[1].toUpperCase();
     else if (label !== 'Napsat Markovi' && (!followUp || !topic || label !== 'Domluvit konzultaci'))
       topic = href === indexUrl ? 'Hypotéky' : label;
     else if (!followUp && label === 'Napsat Markovi') topic = '';
+    // U doplnění dotazu odešleme jen pevný název tématu, bez historie.
+    const continuation = guides.some(([title])=>title===previous) &&
+      /^(?:a |jak (?:to|se to)|co kdyz|proc |kolik |kdy |co jeste|co dal|priklad)/.test(q) &&
+      !/\b(?:novy dotaz|zmenme|ted jine tema)\b/.test(q);
+    if (!direct && continuation && !term && (label==='Napsat Markovi' || label==='Domluvit konzultaci')) topic=previous;
     const currentTopic = /^[\p{L} ]{1,45}$/u.test(topic) ? topic : '';
     if (['Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
@@ -623,9 +787,13 @@
         message.textContent = 'Swiss Life Hypoindex za '+period+' uvádí průměrnou nabídkovou sazbu hypoték '+percent+' % ročně. Konkrétní nabídka banky závisí mimo jiné na délce fixace a podílu vlastních peněz.';
         return;
       }
+      // U obecných praktických dotazů stačí jedna odpověď modelu bez plánování vyhledávání.
+      const advice = /^(jak |na co |co (?:mam|si|bych|kdyz)|s cim )/.test(q) &&
+        /hypote|pojist|invest|prodej|prodat|odhad|nemovit|koupi bytu|koupit byt/.test(q) &&
+        !/aktual|dnes|nyni|letos|\d|cnb|sazb|urok|inflac|kurz|poplat|pravn|zakon|danov|\bdan|lhut|nabidk|kolik|zdroj|vyhled|banky cz|zboril|podpor|dotac|limit|podmink|predpis|refinanc/.test(q);
       const result = await fetch('https://mz-asistent.marekzboril-web.workers.dev/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({question:query,topic:currentTopic,search:true}), signal:controller.signal,
+        body:JSON.stringify({question:query,topic:currentTopic,search:!advice}), signal:controller.signal,
         credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
       });
       if (!result.ok) {
@@ -638,6 +806,13 @@
       }
       const data = await result.json();
       if (controller.signal.aborted) throw new Error();
+      if (data.general && /nepodařilo najít spolehlivý aktuální zdroj/.test(data.reply) &&
+          /hypote|uver|nemovit|pojist|invest|najem|sazb|sporici|\bbyt[uy]?\b/.test(q)) {
+        message.textContent = 'Aktuální údaj se mi nepodařilo ověřit. S Markem můžete projít konkrétní podmínky a podklady.';
+        response.replaceChildren(message);
+        contactMark();
+        return;
+      }
       if ((!data.useWeb || data.reply) && !credible(data,q,currentTopic)) {
         response.replaceChildren(message);
         message.textContent = label === 'Napsat Markovi'
@@ -734,6 +909,7 @@
         topic = '';
       }
       message.textContent = 'AI · ' + data.reply;
+      if (advice && !data.outside && label==='Napsat Markovi') contactMark();
     } catch {
       message.textContent = 'Odpověď z webu · ' + reply;
     } finally {

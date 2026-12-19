@@ -54,7 +54,7 @@ Na stránkách služeb a obsahu používat místní klasifikaci českých dotaz�
 
 Volitelná AI po souhlasu v chatu používá Worker mz-asistent pouze na tarifu Workers Free. Nasazovat cloudflare/asistent.mjs zvlášť jako ES modul s vazbou AI (Workers AI) a LIMIT (ratelimit 6/60 s, namespace 20081), bez logování obsahu. Netlify Worker nespouští, žádný token nepotřebuje. Při chybě nebo vyčerpání limitu zůstává místní odpověď. Po změně ověřit české odpovědi, vypnutí AI a záložní režim.
 
-Při zapnuté AI směrovat psané dotazy po kontrole citlivých vzorů přes Cloudflare. Rychlá tlačítka zůstávají místní. U kontaktu a inzerce Worker vrací pokyn zobrazit údaje webu. Základní sazby načítá z pevné adresy ČNB bez předání dotazu, při výpadku ukázat odkaz bez odhadu hodnoty.
+Praktické scénáře v asistent.js vyřizovat místně v obou režimech. Při zapnuté AI směrovat ostatní psané dotazy po kontrole citlivých vzorů přes Cloudflare. Pro obecné praktické otázky bez potřeby vyhledávání lze použít search=false. Aktuální údaje vyžadují zdroj. Návaznost udržovat jen pomocí pevného názvu tématu. Regrese ověřovat offline přes tests/asistent.py a tests/poradna.py. Rychlá tlačítka zůstávají místní. U kontaktu a inzerce Worker vrací pokyn zobrazit údaje webu. Základní sazby načítá z pevné adresy ČNB bez předání dotazu, při výpadku ukázat odkaz bez odhadu hodnoty.
 
 U obecných dotazů se souhlasem s AI může Worker vyhledat stručné heslo na české Wikipedii. Odkazy vytvářet jen z ověřených identifikátorů zdroje, nikdy z adres navržených modelem. Kurzy, inflaci a základní sazby čerpat z ČNB včetně data nebo období. Bez zdroje neslibovat aktuálnost. Plošné hledání na internetu není součástí tohoto bezplatného režimu.
 

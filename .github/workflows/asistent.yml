@@ -17,5 +17,6 @@ jobs:
       - run: |
           python -m pip install playwright==1.51.0
           python tests/asistent.py
+          python tests/poradna.py
           python tests/security.py
           python tests/web.py

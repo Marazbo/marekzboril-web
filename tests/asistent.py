@@ -62,6 +62,41 @@ with sync_playwright() as pw:
         }
         if (calls.length!==before) throw Error('Vesmírné hlášky mají fungovat místně');
       }
+      async function sequence() {
+        const before=calls.length;
+        for(const [q,word] of [
+          ['Prodej domu s hypotékou','výmazu'],['Co si připravit?', 'úvěrovou smlouvu'],
+          ['Jak ověřit stavební parcelu?', 'územní'],['Co ještě?', 'správců sítí'],
+          ['Jak sestavit rodinný rozpočet?', 'měsíc'],['Příklad','8 000'],
+          ['Co je ETF?', 'burze'],['Dej mi příklad', 'stovky'],
+          ['Hypotéka pro OSVČ','obrat'],['Jaké podklady?', 'výpisy'],
+          ['Přestal jsem zvládat splátky', 'věřitele'],['Co dál?', 'upomínky'],
+          ['Nájemce mi dluží nájem', 'zámky'],['Soused mě vytopil', 'škodu'],
+          ['Pročíst návrh rezervační smlouvy', 'poplatek'],['Na co si dát pozor?', 'sankce'],
+          ['Jak se liší pojištění nemovitosti a domácnosti?', 'vybavení'],
+          ['Jak srovnat dvě půjčky?', 'RPSN'],
+          ['Chci prodat byt s hypotékou, telefon 777 123 456','vyčíslení'],
+        ]) await check(q,word);
+        if(calls.length!==before) throw Error('Nečekaný požadavek');
+      }
+      await sequence();
+      el('#ai').click();
+      await sequence();
+      reply={reply:'Zkontrolujte rozsah ochrany a výluky ve smlouvě.'};
+      await check('Jak se připravit na rozhovor o pojištění?', 'rozsah');
+      if(calls.at(-1).search!==false) throw Error('Zbytečné hledání');
+      reply={general:true,reply:'Pro tuto otázku se mi nepodařilo najít spolehlivý aktuální zdroj.'};
+      await check('Jaká je dnes sazba na spořicím účtu?', 'nepodařilo ověřit');
+      if(!calls.at(-1).search) throw Error('Chybí vyhledávání');
+      await check('Co je ETF?', 'burze');
+      reply={reply:'Záleží na způsobu obchodování.'};
+      await check('A jak je to s likviditou?', 'obchodování');
+      if(calls.at(-1).topic!=='Fondy ETF') throw Error('Ztracené téma '+calls.at(-1).topic);
+      reply={reply:'Zaručuji vám výnos 20 %.'};
+      await check('Mohu vydělat bez rizika?', '');
+      if(el('#log').lastElementChild.textContent.includes('Zaručuji')) throw Error('Nepodložený slib');
+      calls.length=0;
+      el('#ai').click();
       await examples();
       await space();
       await check('Jak spočítat rezervu?', 'Finanční rezerva');
