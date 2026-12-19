@@ -62,7 +62,7 @@ Průměrnou nabídkovou sazbu načítá v obou režimech funkce hypoindex z měs
 
 U dotazů na Marka Zbořila má přednost profesní profil z /o-mne/. Nevyhledávat jmenovce na Wikipedii. Osobní spekulace neověřovat. U navazujících odpovědí v chatu držet jen téma, bez ukládání historie mimo prohlížeč.
 
-Odborné zdroje chatu (18. 12. 2026). Banky.cz poskytují slovník přes SitemapDictionary a veřejná hesla. ČNB doplňuje doporučení k refinancování. U Swiss Life Select průběžně ověřovat 14 vlastních shrnutí v cloudflare/asistent.mjs podle odkazů, protože přímé načítání z Workeru bylo odmítnuto. Nabídky čte netlify/functions/nabidky.mjs z veřejného profilu marek.zboril na Swiss Life Select Reality podle ID a jména. Při chybě odkázat na profil. Těmto webům neposílat konverzaci.
+Odborné zdroje chatu (18. 12. 2026). Banky.cz poskytují slovník přes SitemapDictionary a veřejná hesla. ČNB doplňuje doporučení k refinancování. U Swiss Life Select průběžně ověřovat 14 vlastních shrnutí v cloudflare/asistent.mjs podle odkazů, protože přímé načítání z Workeru bylo odmítnuto. Nabídky čte netlify/functions/nabidky.mjs z veřejného profilu marek.zboril na Swiss Life Select Reality podle ID a jména. V chatu používat Swiss Life pouze jako zdroj. Odkazovat na služby a nabídky na vlastním webu a na kontakt s Markem Zbořilem. Těmto webům neposílat konverzaci.
 
 ## Světlý a tmavý režim
 Vzhled na všech stránkách vychází z nastavení zařízení. Ruční volbu ukládá vzhled.js pouze v prohlížeči pod klíčem mz-vzhled. V navigaci ponechat přepínač vpravo nahoře. Při změnách barev ověřit také formuláře, kalkulačku a chat v obou režimech.

@@ -351,7 +351,7 @@
       const place = normalize(city).split(' ')[0];
       if ((id && q.split(' ').includes(id)) || (place.length >= 4 && q.split(' ').includes(place))) {
         const detail = [...card.querySelectorAll('h3,p:not(.kicker),strong')].map(n => n.textContent.trim());
-        return [detail.join(' · ') + '. Dostupnost ověřte u Marka.', 'Detail nabídky', card.href];
+        return [detail.join(' · ') + '. Dostupnost ověřte u Marka.', 'Kontaktovat Marka', contact];
       }
     }
     const input = features(q);
@@ -576,7 +576,7 @@
       topic = href === indexUrl ? 'Hypotéky' : label;
     else if (!followUp && label === 'Napsat Markovi') topic = '';
     const currentTopic = /^[\p{L} ]{1,45}$/u.test(topic) ? topic : '';
-    if (['Detail nabídky','Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
+    if (['Zobrazit nabídky','Kontaktovat Marka'].includes(label)) topic = '';
     const line = document.createElement('div'), response = document.createElement('div');
     line.textContent = question;
     const message = document.createElement('span');
@@ -587,16 +587,14 @@
     link.textContent = label + ' →';
     link.onclick = () => dialog.close();
     if (href && label !== 'Napsat Markovi') response.append(link);
-    if (href === '/#properties') {
-      for (const card of document.querySelectorAll('#properties a.listing')) {
-        const city = card.querySelector('h3')?.textContent;
-        if (!city || card.origin !== 'https://swisslife-reality.cz') continue;
-        const item = link.cloneNode();
-        item.href = card.href;
-        item.textContent = city + ' · ' + card.querySelector('p:not(.kicker)')?.textContent;
-        response.append(item);
-      }
+    function contactMark() {
+      const action = document.createElement('a');
+      action.href = contact;
+      action.textContent = 'Domluvit konzultaci s Markem Zbořilem →';
+      action.onclick = () => dialog.close();
+      response.append(action);
     }
+    if (href === '/#properties' || href === cover[2]) contactMark();
     log.append(line,response);
     function revealReply() {
       if (!response.isConnected || response !== log.lastElementChild) return;
@@ -649,29 +647,21 @@
         return;
       }
       if (data.expert && data.listings) {
-        const profileUrl = 'https://swisslife-reality.cz/marek.zboril';
-        const all = document.createElement('a');
-        all.href = profileUrl;
-        all.rel = 'noreferrer';
-        all.textContent = 'Swiss Life Select Reality →';
-        response.replaceChildren(message,all);
+        link.href = '/#properties';
+        link.textContent = 'Nabídky Marka Zbořila →';
+        response.replaceChildren(message,link);
+        contactMark();
         message.textContent = 'Načítám nabídky z Markova profilu…';
         try {
           const res = await fetch('/.netlify/functions/nabidky',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
           if (!res.ok) throw new Error();
           const items = await res.json();
           if (!items.length) throw new Error();
-          message.textContent = 'Výběr z Markova profilu. Dostupnost ověřte v detailu.';
-          for (const item of items) {
-            if (!/^\d+$/.test(item.id)) continue;
-            const a = document.createElement('a');
-            a.href = 'https://swisslife-reality.cz/bo/'+item.id+'?agent_urlName=marek.zboril';
-            a.rel = 'noreferrer';
-            a.textContent = item.title;
-            all.before(a);
-          }
+          const titles = items.filter(item => /^\d+$/.test(item.id) && item.title).map(item => item.title);
+          if (!titles.length) throw new Error();
+          message.textContent = 'Z nabídky Marka Zbořila vybíráme ' + titles.join(' · ') + '.';
         } catch {
-          message.textContent = 'Aktuální nabídky ověřte přímo na Markově profilu.';
+          message.textContent = 'Prohlédněte si nabídky na webu. Aktuální dostupnost vám potvrdí Marek.';
         }
         return;
       }
@@ -683,6 +673,11 @@
         if (url.hostname === 'www.banky.cz' && url.pathname.startsWith('/slovnik/')) {
           const termName = url.pathname.split('/')[2].replaceAll('-', ' ');
           if (/^[a-z ]{2,45}$/.test(termName)) topic = termName.toUpperCase();
+        }
+        if (url.hostname === 'www.swisslifeselect.cz' || url.hostname === 'swisslife-reality.cz') {
+          if (href && href.startsWith('/') && href !== contact) response.append(link);
+          contactMark();
+          return;
         }
         const citation = document.createElement('a');
         citation.href = url.href;
