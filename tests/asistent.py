@@ -28,6 +28,17 @@ with sync_playwright() as pw:
         const text=el('#log').lastElementChild.textContent;
         if (!text.includes(expected)) throw Error(q+' => '+text+' (čekáno '+expected+')');
       }
+      async function examples() {
+        const before=calls.length;
+        await check('Jak se vypořádat s problémovým sousedem?', 'hluk');
+        await check('Hluk v noci', '156');
+        await check('Domluva nepomohla', 'SVJ');
+        await check('Vyhrožuje mi', '158');
+        await check('Jak správně nastavit životní pojištění?', 'invaliditě');
+        await check('Hello there', 'Generále Kenobi!');
+        await check('Hello there!', 'Generále Kenobi!');
+        if (calls.length!==before) throw Error('Ukázkové dotazy mají fungovat místně');
+      }
       async function space() {
         const before=calls.length;
         const answers=new Set();
@@ -51,6 +62,7 @@ with sync_playwright() as pw:
         }
         if (calls.length!==before) throw Error('Vesmírné hlášky mají fungovat místně');
       }
+      await examples();
       await space();
       await check('Jak spočítat rezervu?', 'Finanční rezerva');
       await check('Vyplatí se změna banky?', 'Refinancování');
@@ -95,7 +107,8 @@ with sync_playwright() as pw:
       ]) await check(q,expected);
       if(calls.length) throw Error('Síť bez souhlasu');
       el('#ai').click();
-      await check('Příklad','téma');\n      await space();
+      await check('Příklad','téma');\n      await examples();
+      await space();
       reply={general:true,reply:'The answer is not available.'};
       await check('Kdo byl Koperník?','upřesnit');
       reply={general:true,reply:'Tato vzdálenost se používá pro střelbu.',wiki:1,title:'Střelba'};

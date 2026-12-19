@@ -147,10 +147,8 @@
       'Povstalci hledají tajnou základnu. Trvají na diskrétním prodeji a dobrém spojení s okrajem galaxie.',
       'Impérium má na každou žádost formulář. Povstalci mají zase trochu problém doložit adresu trvalého pobytu.'
     ]],
-    [/^(hello there|general kenobi|generale kenobi|zdravim generale kenobi)$/, [
-      '„Generále Kenobi!“ Takhle vřele mě na prohlídce naposledy vítal majitel čtyř světelných mečů.',
-      '„Hello there!“ Obi-Wan si na prohlídku odskočil rovnou ze stropu. Světlou výšku si tím ověřil osobně.'
-    ]],
+    [/^hello there$/, ['Generále Kenobi!']],
+    [/^(general kenobi|generale kenobi|zdravim generale kenobi)$/, ['Hello there!']],
     [parsecs, [
       'Jeden parsek je asi 3,26 světelného roku. Han Solo se chlubil, že Kesselskou trasu zvládl za méně než dvanáct parseků. Zkrátil si cestu.',
       'Parsek měří vzdálenost. Jeden odpovídá asi 3,26 světelného roku. Když je byt jeden parsek od centra, ani Han Solo by to nenazval pěší dostupností.'
@@ -275,6 +273,21 @@
   }
 
   function directReply(q, previous) {
+    const neighbor = /\bsoused/.test(q);
+    const dispute = previous === 'Sousedský spor';
+    if (neighbor || dispute) {
+      if (/vyhroz|napadl|agresiv|nasil|ohrozu|zabit/.test(q))
+        return ['Pokud vám teď hrozí nebezpečí, přesuňte se do bezpečí a volejte 158 nebo 112. Se sousedem se nekonfrontujte. Výhrůžky si uschovejte, pokud je to bezpečné.', 'Sousedský spor', ''];
+      if (/hluk|hluc|dela ramus|nocni klid|rusi v noci|dupou|dupe|hlasit/.test(q))
+        return ['Zapište si, kdy hluk začíná a jak dlouho trvá. Pokud je to bezpečné, zkuste se domluvit na konkrétní hodině ztišení. Při opakování informujte správce domu. Probíhající rušení nočního klidu můžete oznámit obecní policii na 156.', 'Sousedský spor', ''];
+      if (dispute && /nepom|nefung|odmita|domluv|co dal/.test(q))
+        return ['Sepište konkrétní události a navrhněte řešení písemně. V bytovém domě můžete zapojit správce nebo výbor SVJ, v nájmu i pronajímatele. Pokud obě strany souhlasí, může pomoci mediátor.', 'Sousedský spor', ''];
+      if (neighbor && /problem|spor|vyporadat|konflikt|obtezu|neshod|zly|neprizpusob|sikan/.test(q))
+        return ['Pokud je to bezpečné, řekněte sousedovi v klidu, co vám vadí, a navrhněte konkrétní změnu. Když se situace opakuje, zapisujte si události s datem a časem. Jde o hluk, výhrůžky, nebo něco jiného?', 'Sousedský spor', ''];
+    }
+    if (/\bzivotni\w* pojist|\bzivotk[oaue]|pojisteni zivota/.test(q) &&
+        /nastav|sjedna|vybrat|zvolit|potrebu|na co|jak spravne/.test(q))
+      return ['Spočítejte, kolik by domácnosti každý měsíc chybělo při dlouhé nemoci, invaliditě nebo úmrtí. Zvažte, jak dlouho byste pomoc potřebovali. Zohledněte dluhy, úspory i stávající krytí. Podle toho porovnejte pojistné částky, dobu krytí, čekací doby a výluky.', ...cover.slice(1)];
     const joke = galaxyReply(q);
     if (joke) return joke;
     if (/^(kdo (je|byl) (to )?)?petr pavel$/.test(q))
