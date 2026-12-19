@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - run: npm audit --ignore-scripts --audit-level=high
-      - run: node --test tests/worker.mjs tests/souhrn.mjs
+      - run: node --test tests/worker.mjs tests/souhrn.mjs tests/sporeni.mjs
       - run: |
           python -m pip install playwright==1.51.0
           python tests/asistent.py

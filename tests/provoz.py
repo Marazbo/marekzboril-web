@@ -24,4 +24,5 @@ for path in ('/web.css','/asistent.js','/vzhled.js','/kontakt.js','/finance/kalk
     assert read(site+path).strip()==open('.'+path,'rb').read().strip(),path
 assert json.loads(read(site+'/.netlify/functions/hypoindex'))['rate']>0
 assert json.loads(read(site+'/.netlify/functions/nabidky'))
+assert [r['amount'] for r in json.loads(read(site+'/.netlify/functions/sporeni'))['rows']]==[100000,400000,1000000]
 print(len(urls),'stránek, skripty a veřejné zdroje OK')

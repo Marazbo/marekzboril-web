@@ -50,6 +50,8 @@ Informace o formulářích a měření udržovat společně na /ochrana-osobnich
 
 ## Asistent MZ
 
+Spořicí účty v obou režimech porovnávat podle tří modelových vkladů přes netlify/functions/sporeni.mjs. Z Banky.cz se čte veřejná tabulka bez předání dotazu a částky. Datum načtení není zárukou platnosti nabídky. Při změně struktury nebo výpadku zobrazit odkaz a nepřebírat staré sazby.
+
 Na stránkách služeb a obsahu používat místní klasifikaci českých dotazů v asistent.js bez placeného API ve výchozím režimu. Odpovědi a vzorové dotazy aktualizovat spolu se službami. Na úvodní stránce čerpat nabídky přímo z karet. Konverzaci neukládat ani neposílat do statistik. Osobní doporučení přenechat Markovi.
 
 Volitelná AI po souhlasu v chatu používá Worker mz-asistent pouze na tarifu Workers Free. Nasazovat cloudflare/asistent.mjs zvlášť jako ES modul s vazbou AI (Workers AI) a LIMIT (ratelimit 6/60 s, namespace 20081), bez logování obsahu. Netlify Worker nespouští, žádný token nepotřebuje. Při chybě nebo vyčerpání limitu zůstává místní odpověď. Po změně ověřit české odpovědi, vypnutí AI a záložní režim.
