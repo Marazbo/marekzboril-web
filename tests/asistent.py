@@ -109,6 +109,15 @@ with sync_playwright() as pw:
       el('#ai').click();
       await check('Příklad','téma');\n      await examples();
       await space();
+      for (const host of ['www.swisslifeselect.cz','swisslife-reality.cz']) {
+        reply={expert:true,reply:'Pojištění chrání váš příjem.',source:{name:'Swiss Life Select',url:'https://'+host+'/'}};
+        await check('Životní pojištění','Domluvit konzultaci s Markem Zbořilem');
+        const row=el('#log').lastElementChild;
+        if (!row.querySelector('a[href="/#kontakt"]') || row.querySelector('a[href*="swisslife"]')) throw Error(host);
+      }
+      reply={expert:true,listings:true,useWeb:true};
+      await check('Máte volné byty?', 'Nabídky Marka Zbořila');
+      if (el('#log').lastElementChild.querySelector('a[href*="swisslife"]')) throw Error('Externí profil');
       reply={general:true,reply:'The answer is not available.'};
       await check('Kdo byl Koperník?','upřesnit');
       reply={general:true,reply:'Tato vzdálenost se používá pro střelbu.',wiki:1,title:'Střelba'};
