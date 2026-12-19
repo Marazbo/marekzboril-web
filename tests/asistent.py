@@ -16,7 +16,14 @@ with sync_playwright() as pw:
       el('#open').click();
       const calls=[], queries=new Set();
       let reply, status=200;
+      let savingCalls=0,broken=false;
       window.fetch=async (url,options)=>{
+        if(url==='/.netlify/functions/sporeni' && !options.body && options.credentials==='omit'){
+          savingCalls++;
+          return Response.json({checked:Date.now(),rows:[100000,400000,1000000].map((amount,i)=>({
+            amount,rate:3+i,leaders:[{bank:'Banka '+i,product:'Produkt '+i,note:'Podmínka '+i}]
+          }))},{status:broken?503:200});
+        }
         calls.push(JSON.parse(options.body));
         return Response.json(reply,{status});
       };
@@ -86,7 +93,23 @@ with sync_playwright() as pw:
       await check('Jak se připravit na rozhovor o pojištění?', 'rozsah');
       if(calls.at(-1).search!==false) throw Error('Zbytečné hledání');
       reply={general:true,reply:'Pro tuto otázku se mi nepodařilo najít spolehlivý aktuální zdroj.'};
-      await check('Jaká je dnes sazba na spořicím účtu?', 'nepodařilo ověřit');
+      for(const ai of [false,true]){
+        el('#ai').checked=ai;
+        el('#ai').onchange();
+        const before=calls.length;
+        await check('Jaká banka má nejvýhodnější spořicí účet','Banka 0');
+        await check('A pro 400 tisíc?', 'Podmínka 1');
+        await check('1 000 000 Kč', 'Produkt 2');
+        await check('Kde je nejlepsi sporici ucet pro 250000?', 'nemá přesný');
+        await check('Jaká je dnes sazba na spořicím účtu?', 'Banka 2');
+        await check('A bez podmínek?', 'samostatně neřadí');
+        broken=true;
+        await check('Srovnání spořicích účtů','nepodařilo ověřit');
+        broken=false;
+        if(!el('#log').lastElementChild.querySelector('a[href="/#kontakt"]')||calls.length!==before) throw Error('Únik dotazu');
+      }
+      if(savingCalls!==14) throw Error('Srovnání');
+      await check('Jaká je dnes sazba termínovaného vkladu?', 'nepodařilo ověřit');
       if(!calls.at(-1).search) throw Error('Chybí vyhledávání');
       await check('Co je ETF?', 'burze');
       reply={reply:'Záleží na způsobu obchodování.'};

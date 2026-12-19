@@ -709,6 +709,35 @@
     log.replaceChildren();
     input.value = '';
   };
+  const savingsUrl='https://www.banky.cz/prehled-a-porovnani/sporici-ucet/';
+  const savingsTopic='Srovnání spořicích účtů';
+  function savingsQuestion(q,previous) {
+    const follow=previous===savingsTopic && /^(?:a |pro |pri |co |kdyz |na )*(?:\d|milion|jake podminky|bez podminek|bez karty)/.test(q)
+      && !/hypot|pujc|uver|invest|pojist|terminovan|akci|koup/.test(q);
+    const account=/\bsporici\w* (?:bankovni )?(?:ucet|uct\w*|konto)|\bsporak\b/.test(q);
+    if (!follow && !(account && /nej|vyhod|sazb|uro[kc]|porovn|srovn|jaka banka|ktera banka|kde|nabidk|kolik|aktual|dnes/.test(q)
+        && !/terminovan|jak (?:se )?(?:pocita|vypoc|zdan)|histor|loni|predpov/.test(q))) return null;
+    if (/dets|deti|dite|eur\b|eurech|usd|dolar|junior|podnikatel/.test(q))
+      return ['Toto srovnání zahrnuje běžné korunové spořicí účty pro dospělé. Pro jiný typ účtu zkontrolujte nabídky zvlášť.','Porovnat s Markem',contact];
+    return ['Sazby se nepodařilo ověřit. V přehledu Banky.cz porovnejte úrok pro svou částku, limity a podmínky bonusu.',savingsTopic,savingsUrl];
+  }
+  function savingsText({rows,checked},q) {
+    if(!Number.isFinite(checked) || Math.abs(Date.now()-checked)>7200000 || rows.length!==3 ||
+       !rows.every((r,i)=>r.amount===[100000,400000,1000000][i] && Number.isFinite(r.rate) && r.rate>0 && r.leaders.length)) throw Error();
+    const date=new Date(checked).toLocaleDateString('cs-CZ',{timeZone:'Europe/Prague'});
+    const digits=q.replace(/(\d) (?=\d)/g,'$1');
+    const amount=digits.match(/\b(\d+) *(tisic\w*|tis|milion\w*|mil|k)?\b/);
+    const value=amount?Number(amount[1])*(amount[2]?.startsWith('mil')?1e6:amount[2]?1000:1):/\bmilion\b/.test(q)?1e6:null;
+    const exact=rows.find(r=>r.amount===value);
+    const show=exact?[exact]:rows;
+    const lines=show.map(r=>r.amount.toLocaleString('cs-CZ')+' Kč – '+r.leaders.map(l=>l.bank+(exact?' ('+l.product+')':'')).join(', ')+' '+r.rate.toLocaleString('cs-CZ',{minimumFractionDigits:2})+' %');
+    const note=exact?.leaders.length===1 && exact.leaders[0].note;
+    const intro=/bez (?:podmin|kart|aktiv|prij)/.test(q)?'Účty bez podmínek zdroj samostatně neřadí. ':
+      value && !exact?'Pro tuto částku tabulka nemá přesný údaj. ':'';
+    return intro+'Nejvyšší uvedené roční sazby mezi porovnanými bankami podle Banky.cz (načteno '+date+')\n'+lines.join('\n')+
+      '\n'+(note?'Detail z tabulky – '+note+'. ':'')+'Ověřte limit vkladu, požadovaný příjem a platby kartou. '+(exact?'':'Pro detail napište jednu z částek.');
+  }
+
   async function ask(question, typed = false) {
     if (!question.trim()) return;
     cancel();
@@ -722,7 +751,7 @@
       query = 'Aktuální sazby hypoték';
       q = normalize(query);
     }
-    const direct = directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
+    const direct = savingsQuestion(clean(question),previous) || directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
     const [reply, label, href, galaxyClue, guideTopic] = direct || answer(query);
     lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
@@ -767,12 +796,27 @@
     }
     requestAnimationFrame(revealReply);
     input.value = '';
-    if (!useAI && href !== indexUrl) return;
+    if (href === savingsUrl) {
+      link.textContent='Srovnání na Banky.cz →';
+      contactMark();
+    }
+    if (!useAI && href !== indexUrl && href !== savingsUrl) return;
     const controller = new AbortController();
     pending = controller;
     get('button[type=submit]').disabled = true;
     const timeout = setTimeout(() => controller.abort(), 24000);
     try {
+      if (href === savingsUrl) {
+        message.textContent='Ověřuji sazby na Banky.cz…';
+        const res=await fetch('/.netlify/functions/sporeni',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+        if(!res.ok) throw Error();
+        const data=await res.json();
+        if(!controller.signal.aborted) {
+          message.style.whiteSpace='pre-line';
+          message.textContent=savingsText(data,clean(question));
+        }
+        return;
+      }
       if (href === indexUrl) {
         message.textContent = 'Ověřuji Swiss Life Hypoindex…';
         const index = await fetch('/.netlify/functions/hypoindex', {
@@ -807,7 +851,7 @@
       const data = await result.json();
       if (controller.signal.aborted) throw new Error();
       if (data.general && /nepodařilo najít spolehlivý aktuální zdroj/.test(data.reply) &&
-          /hypote|uver|nemovit|pojist|invest|najem|sazb|sporici|\bbyt[uy]?\b/.test(q)) {
+          /hypote|uver|nemovit|pojist|invest|najem|sazb|sporici|terminovan|\bbyt[uy]?\b/.test(q)) {
         message.textContent = 'Aktuální údaj se mi nepodařilo ověřit. S Markem můžete projít konkrétní podmínky a podklady.';
         response.replaceChildren(message);
         contactMark();
