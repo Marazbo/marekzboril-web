@@ -422,6 +422,33 @@
     return [text,label,path,undefined,title];
   }
 
+  // Drž hubu! Pouze samostatná replika, nikdy část klientova dotazu.
+  const movieLines = [
+    ['Jsem z Montargis!', /^(?:(?:ja )?(?:jmenuju se |jmenuji se |jsem |sem )?(?:quentin|kventin|kventen|kantyn|kantin|kanten|kvanten) (?:a )?)?(?:(?:ja )?(?:jsem|sem) )?z (?:montargis|montarzi|montarzy|montarzis)(?: ty jis)?$/],
+    ['Víš, že máš oči jako kůň?', /^(?:vis ze )?mas oci (?:jako|jak) kun$/],
+    ['Mám udělat koně, co se chce projet?', /^mam udelat kone (?:co|ktery) se chce projet$/],
+    ['Pěkná mechanika.', /^pekna mechanika$/],
+    ['Ty jíš?', /^ty jis$/]
+  ];
+  const movieCues = [
+    /^(?:film |hlaska z filmu )?drz hubu$/,
+    /^vidis (?:tamhlety|tamhle ty) dve tlusty baby$/,
+    /^to jsme my pitomce$/,
+    /^mam jednoho a vy mi z nej delate zeleninu$/,
+    /^tvuj plan byl primo genialni(?: ale jeste ho trosku vylepsime)?$/,
+    /^(?:hele )?kdybych mel srovnat mercedes a bmw$/,
+    /^(?:quentin a ruby|ruby a quentin)$/
+  ];
+  let lastMovieLine;
+  function movieReply(q) {
+    const cue=movieLines.find(([,pattern])=>pattern.test(q));
+    if (!cue && !movieCues.some(pattern=>pattern.test(q))) return null;
+    const available=movieLines.filter(line=>line!==cue && line!==lastMovieLine &&
+      !q.includes(normalize(line[0])));
+    lastMovieLine=available[Math.floor(Math.random()*available.length)];
+    return ['„'+lastMovieLine[0]+'“','',''];
+  }
+
   function directReply(q, previous) {
     if (/prevod na bezpecn\w* ucet|prevest.*bezpecn\w* ucet|falesn\w* banker|podvodn\w* (sms|odkaz|platb)|prozradil\w* pin|poslal\w* penize podvodnik|banka.*bezpecn\w* ucet/.test(q))
       return ['Přerušte hovor, nic dalšího nepotvrzujte a peníze nepřevádějte. Okamžitě zavolejte bance na číslo z karty nebo její aplikace. Požádejte o zabezpečení účtu a prověření plateb. Při probíhajícím podvodu volejte 158.', '', ''];
@@ -751,7 +778,7 @@
       query = 'Aktuální sazby hypoték';
       q = normalize(query);
     }
-    const direct = savingsQuestion(clean(question),previous) || directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
+    const direct = movieReply(clean(question)) || savingsQuestion(clean(question),previous) || directReply(q, previous) || financeReply(q, previous) || planning(q, previous) || intent(q,previous);
     const [reply, label, href, galaxyClue, guideTopic] = direct || answer(query);
     lastGalaxy = galaxyClue;
     const useAI = typed && ai.checked && !direct && !/@|(?:\d[ .+/-]*){6}|https?:|www\./i.test(question);
