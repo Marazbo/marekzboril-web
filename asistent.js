@@ -428,18 +428,19 @@
     ['Víš, že máš oči jako kůň?', /^(?:vis ze )?mas oci (?:jako|jak) kun$/],
     ['Mám udělat koně, co se chce projet?', /^mam udelat kone (?:co|ktery) se chce projet$/],
     ['Pěkná mechanika.', /^pekna mechanika$/],
+    ['Tohle je Rubi, Rubi z Pito.', /^(?:tohle je |to je )?rub[iy](?: rub[iy])?(?: z (?:pito|pyto|puteaux))?$/],
+    ['Bistro U dvou přátel.', /^(?:bistro |hospoda |restaurace )?u (?:dvou|2) (?:pratel|kamaradu)$/],
+    ['Říkám mu půl prdeláci, ty žereš jak bagr.', /^(?:(?:rikam (?:mu |ti )?)?pul ?prdelac[ieu] )?(?:ty )?zeres (?:jak|jako) bagr$/],
+    ['Ne, kadím.', /^ne kadim$/],
+    ['Směnárna!', /^(?:tohle je |to je )?smenarna$/],
+    ['Hledáme debila, jeřábníka a zabijáka.', /^hledame (?:jednoho )?debila (?:a )?jerabnika (?:a )?zabijaka$/],
+    ['Jmenoval se Míšo nebo Mišel?', /^(?:(?:jmenoval|menoval|jmenuje) se )?mi(?:so|sa|cho) (?:a )?nebo (?:misel|michel)$/],
     ['Ty jíš?', /^ty jis$/]
   ];
   const movieCues = [
     /^(?:ja jsem |jsem |jmenuju se )?(?:quentin|kv?[ae]nt[aeiy]n)$/,
-    /^(?:tohle je |to je )?rub[iy](?: rub[iy])?(?: z (?:pito|pyto|puteaux))?$/,
     /^(?:komisar |inspektor )?martin(?:o|eau)$/,
-    /^(?:bistro |hospoda |restaurace )?u (?:dvou|2) (?:pratel|kamaradu)$/,
-    /^(?:(?:rikam (?:mu |ti )?)?pul ?prdelac[ieu] )?(?:ty )?zeres (?:jak|jako) bagr$/,
     /^(?:(?:ja )?(?:jsem|sem|je to) )?african z (?:martiniku?|martinique)(?: jeho otec je joseph)?$/,
-    /^ne kadim$/,
-    /^(?:tohle je |to je )?smenarna$/,
-    /^hledame (?:jednoho )?debila (?:a )?jerabnika (?:a )?zabijaka$/,
     /^(?:film |hlaska z filmu )?drz hubu$/,
     /^vidis (?:tamhlety|tamhle ty) dve tlusty baby$/,
     /^to jsme my pitomce$/,
@@ -449,12 +450,16 @@
     /^(?:(?:quentin|kv?[ae]nt[aeiy]n) a rub[iy]|rub[iy] a (?:quentin|kv?[ae]nt[aeiy]n))$/
   ];
   let lastMovieLine;
+  const usedMovieLines = new Set();
   function movieReply(q) {
     const cue=movieLines.find(([,pattern])=>pattern.test(q));
     if (!cue && !movieCues.some(pattern=>pattern.test(q))) return null;
     const available=movieLines.filter(line=>line!==cue && line!==lastMovieLine &&
       !q.includes(normalize(line[0])));
-    lastMovieLine=available[Math.floor(Math.random()*available.length)];
+    if (available.every(line=>usedMovieLines.has(line))) usedMovieLines.clear();
+    const fresh=available.filter(line=>!usedMovieLines.has(line));
+    lastMovieLine=fresh[Math.floor(Math.random()*fresh.length)];
+    usedMovieLines.add(lastMovieLine);
     return ['„'+lastMovieLine[0]+'“','',''];
   }
 
