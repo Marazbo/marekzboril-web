@@ -39,13 +39,17 @@ with sync_playwright() as pw:
         const before=calls.length;
         const lines=['Jsem z Montargis!','Víš, že máš oči jako kůň?','Mám udělat koně, co se chce projet?','Ty jíš?','Pěkná mechanika.'];
         let last='';
-        for(const q of [...lines,'Ahoj, jmenuju se Quentin, jsem z Montargis! Ty jíš?', 'ja jsem kventin z montarzi', 'Drž hubu!', 'Drž hubu!', 'To jsme my, pitomče!','Ty jis?']){
+        for(const q of [...lines,
+          'Afričan z Martiniku','AFRICAN Z MARTINIKU!', 'Mas oči jako kůň', 'Ne kadím', 'Ne, kadim!',
+          'Směnárna', 'smenarna', 'Hledáme debila jeřábníka a zabijáka',
+          'Hledame debila, jerabnika a zabijaka!','Ahoj, jmenuju se Quentin, jsem z Montargis! Ty jíš?', 'ja jsem kventin z montarzi', 'Drž hubu!', 'Drž hubu!', 'To jsme my, pitomče!','Ty jis?']){
           await check(q,'„');
           const row=el('#log').lastElementChild, text=row.textContent.slice(1,-1);
           if(!lines.includes(text)||text===last||q.includes(text)||row.querySelector('a')||
              (q==='Ty jis?' && text===lines[3])||(q.includes('kventin') && text===lines[0])) throw Error(q+' => '+text);
           last=text;
         }
+        await check('Jaký kurz sledovat ve směnárně?', 'poplatků');
         await check('Jak se vypořádat s problémovým sousedem?', 'hluk');
         await check('Hluk v noci', '156');
         await check('Domluva nepomohla', 'SVJ');
