@@ -37,9 +37,17 @@ with sync_playwright() as pw:
       }
       async function examples() {
         const before=calls.length;
-        const lines=['Jsem z Montargis!','Víš, že máš oči jako kůň?','Mám udělat koně, co se chce projet?','Ty jíš?','Pěkná mechanika.'];
+        const lines=['Jsem z Montargis!','Víš, že máš oči jako kůň?','Mám udělat koně, co se chce projet?','Ty jíš?','Pěkná mechanika.',
+          'Tohle je Rubi, Rubi z Pito.','Bistro U dvou přátel.','Říkám mu půl prdeláci, ty žereš jak bagr.',
+          'Ne, kadím.','Směnárna!','Hledáme debila, jeřábníka a zabijáka.','Jmenoval se Míšo nebo Mišel?'];
+        const seen=new Set();
+        for(let i=0;i<lines.length*2;i++){
+          await check('Drž hubu!', '„');
+          seen.add(el('#log').lastElementChild.textContent.slice(1,-1));
+        }
+        if(lines.some(line=>!seen.has(line))) throw Error('Neúplný výběr odpovědí');
         let last='';
-        for(const q of [...lines,
+        for(const q of [...lines,'Jmenoval se Míšo nebo mišel','Miso nebo Michel?',
           'Martino','Bistro u dvou přátel','Směnárna','Kentán','Tohle je Rubi, Rubi z pito',
           'Říkám mu půl prdeláci, ty žereš jak bagr','Rikam mu pulprdelaci ty zeres jako bagr',
           'Quentin','Kentan z Montargis','Ruby z Puteaux','U dvou pratel','Kentán a Rubi',
