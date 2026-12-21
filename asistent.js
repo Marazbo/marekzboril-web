@@ -424,13 +424,18 @@
 
   // Drž hubu! Pouze samostatná replika, nikdy část klientova dotazu.
   const movieLines = [
-    ['Jsem z Montargis!', /^(?:(?:ja )?(?:jmenuju se |jmenuji se |jsem |sem )?(?:quentin|kventin|kventen|kantyn|kantin|kanten|kvanten) (?:a )?)?(?:(?:ja )?(?:jsem|sem) )?z (?:montargis|montarzi|montarzy|montarzis)(?: ty jis)?$/],
+    ['Jsem z Montargis!', /^(?:(?:ja )?(?:jmenuju se |jmenuji se |jsem |sem )?(?:quentin|kv?[ae]nt[aeiy]n) (?:a )?)?(?:(?:ja )?(?:jsem|sem) )?z (?:montargis|montarzi|montarzy|montarzis)(?: ty jis)?$/],
     ['Víš, že máš oči jako kůň?', /^(?:vis ze )?mas oci (?:jako|jak) kun$/],
     ['Mám udělat koně, co se chce projet?', /^mam udelat kone (?:co|ktery) se chce projet$/],
     ['Pěkná mechanika.', /^pekna mechanika$/],
     ['Ty jíš?', /^ty jis$/]
   ];
   const movieCues = [
+    /^(?:ja jsem |jsem |jmenuju se )?(?:quentin|kv?[ae]nt[aeiy]n)$/,
+    /^(?:tohle je |to je )?rub[iy](?: rub[iy])?(?: z (?:pito|pyto|puteaux))?$/,
+    /^(?:komisar |inspektor )?martin(?:o|eau)$/,
+    /^(?:bistro |hospoda |restaurace )?u (?:dvou|2) (?:pratel|kamaradu)$/,
+    /^(?:(?:rikam (?:mu |ti )?)?pul ?prdelac[ieu] )?(?:ty )?zeres (?:jak|jako) bagr$/,
     /^(?:(?:ja )?(?:jsem|sem|je to) )?african z (?:martiniku?|martinique)(?: jeho otec je joseph)?$/,
     /^ne kadim$/,
     /^(?:tohle je |to je )?smenarna$/,
@@ -441,7 +446,7 @@
     /^mam jednoho a vy mi z nej delate zeleninu$/,
     /^tvuj plan byl primo genialni(?: ale jeste ho trosku vylepsime)?$/,
     /^(?:hele )?kdybych mel srovnat mercedes a bmw$/,
-    /^(?:quentin a ruby|ruby a quentin)$/
+    /^(?:(?:quentin|kv?[ae]nt[aeiy]n) a rub[iy]|rub[iy] a (?:quentin|kv?[ae]nt[aeiy]n))$/
   ];
   let lastMovieLine;
   function movieReply(q) {
