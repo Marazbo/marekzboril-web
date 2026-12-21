@@ -37,6 +37,15 @@ with sync_playwright() as pw:
       }
       async function examples() {
         const before=calls.length;
+        const lines=['Jsem z Montargis!','Víš, že máš oči jako kůň?','Mám udělat koně, co se chce projet?','Ty jíš?','Pěkná mechanika.'];
+        let last='';
+        for(const q of [...lines,'Ahoj, jmenuju se Quentin, jsem z Montargis! Ty jíš?', 'ja jsem kventin z montarzi', 'Drž hubu!', 'Drž hubu!', 'To jsme my, pitomče!','Ty jis?']){
+          await check(q,'„');
+          const row=el('#log').lastElementChild, text=row.textContent.slice(1,-1);
+          if(!lines.includes(text)||text===last||q.includes(text)||row.querySelector('a')||
+             (q==='Ty jis?' && text===lines[3])||(q.includes('kventin') && text===lines[0])) throw Error(q+' => '+text);
+          last=text;
+        }
         await check('Jak se vypořádat s problémovým sousedem?', 'hluk');
         await check('Hluk v noci', '156');
         await check('Domluva nepomohla', 'SVJ');
