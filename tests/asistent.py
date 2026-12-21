@@ -39,7 +39,7 @@ with sync_playwright() as pw:
         const before=calls.length;
         const lines=['Jsem z Montargis!','Víš, že máš oči jako kůň?','Mám udělat koně, co se chce projet?','Ty jíš?','Pěkná mechanika.',
           'Tohle je Rubi, Rubi z Pito.','Bistro U dvou přátel.','Říkám mu půl prdeláci, ty žereš jak bagr.',
-          'Ne, kadím.','Směnárna!','Hledáme debila, jeřábníka a zabijáka.','Jmenoval se Míšo nebo Mišel?'];
+          'Ne, kadím.','Směnárna!','Hledáme debila, jeřábníka a zabijáka.','Jmenoval se Míšo nebo Mišel?','Čistírna!','Skvrna!'];
         const seen=new Set();
         for(let i=0;i<lines.length*2;i++){
           await check('Drž hubu!', '„');
@@ -47,7 +47,9 @@ with sync_playwright() as pw:
         }
         if(lines.some(line=>!seen.has(line))) throw Error('Neúplný výběr odpovědí');
         let last='';
-        for(const q of [...lines,'Jmenoval se Míšo nebo mišel','Miso nebo Michel?',
+        for(const q of [...lines,
+          'Ty máš oči jako kůň','ty mas oci jak kun','Víš, že ty máš oči jako kůň?',
+          'Čistírna','Skvrna','CISTIRNA','Půlprdeláč','Pulprdelaci','Půl prdeláči','Půlprdeláči, ty žereš jak bagr','Jmenoval se Míšo nebo mišel','Miso nebo Michel?',
           'Martino','Bistro u dvou přátel','Směnárna','Kentán','Tohle je Rubi, Rubi z pito',
           'Říkám mu půl prdeláci, ty žereš jak bagr','Rikam mu pulprdelaci ty zeres jako bagr',
           'Quentin','Kentan z Montargis','Ruby z Puteaux','U dvou pratel','Kentán a Rubi',
@@ -58,8 +60,12 @@ with sync_playwright() as pw:
           const row=el('#log').lastElementChild, text=row.textContent.slice(1,-1);
           if(!lines.includes(text)||text===last||q.includes(text)||row.querySelector('a')||
              (q==='Ty jis?' && text===lines[3])||(q.includes('kventin') && text===lines[0])) throw Error(q+' => '+text);
+          if ((q.includes('oči') || q.includes('oci')) && text===lines[1]) throw Error('Opakování repliky');
+          if (/prdel/i.test(q) && text.includes('bagr')) throw Error('Opakování přezdívky');
           last=text;
         }
+        await check('Čistírna odpadních vod na pozemku, jak prověřit stavební pozemek?', 'územní');
+        await check('Skvrna na zdi při předání bytu', 'měřidel');
         await check('Martino, prodávám byt s hypotékou', 'vyčíslení');
         await check('Jaký kurz sledovat ve směnárně?', 'poplatků');
         await check('Jak se vypořádat s problémovým sousedem?', 'hluk');
