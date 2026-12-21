@@ -431,6 +431,10 @@
     ['Ty jíš?', /^ty jis$/]
   ];
   const movieCues = [
+    /^(?:(?:ja )?(?:jsem|sem|je to) )?african z (?:martiniku?|martinique)(?: jeho otec je joseph)?$/,
+    /^ne kadim$/,
+    /^(?:tohle je |to je )?smenarna$/,
+    /^hledame (?:jednoho )?debila (?:a )?jerabnika (?:a )?zabijaka$/,
     /^(?:film |hlaska z filmu )?drz hubu$/,
     /^vidis (?:tamhlety|tamhle ty) dve tlusty baby$/,
     /^to jsme my pitomce$/,
@@ -486,6 +490,8 @@
       return ['Soukromí ani neověřené informace o lidech nekomentuji. Rád vám pomůžu s bydlením nebo financemi.', '', ''];
     if (named && /kontakt|zavolat|telefon|napsat|schuzk|e mail/.test(q))
       return ['Markovi můžete zavolat nebo napsat přes kontaktní formulář. První konzultace je zdarma a nezávazná.', 'Kontaktovat Marka', contact];
+    if (/\bsmenarn\w*\b/.test(q) && /kurz|nakup|prodej|vymen|poplat/.test(q) && !/kde|nejbliz|otevir|adresa|dnes|aktual|eur|usd|dolar|nemovit|hypotek|prostor/.test(q))
+      return ['Když kupujete cizí měnu, sledujte kurz „prodej“. Když ji měníte zpět na koruny, sledujte „nákup“. Před výměnou si nechte potvrdit konečnou částku včetně poplatků.', 'Finance', money];
     const practical = guide(q,previous);
     if (practical) return practical;
     if (/\b(stavet|postavit|vystavb\w*|stavb\w* domu|rozestaven\w*)\b/.test(q) &&
