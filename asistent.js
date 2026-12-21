@@ -425,16 +425,18 @@
   // Drž hubu! Pouze samostatná replika, nikdy část klientova dotazu.
   const movieLines = [
     ['Jsem z Montargis!', /^(?:(?:ja )?(?:jmenuju se |jmenuji se |jsem |sem )?(?:quentin|kv?[ae]nt[aeiy]n) (?:a )?)?(?:(?:ja )?(?:jsem|sem) )?z (?:montargis|montarzi|montarzy|montarzis)(?: ty jis)?$/],
-    ['Víš, že máš oči jako kůň?', /^(?:vis ze )?mas oci (?:jako|jak) kun$/],
+    ['Víš, že máš oči jako kůň?', /^(?:vis ze )?(?:ty )?mas (?:ty )?oci (?:jako|jak) kun$/],
     ['Mám udělat koně, co se chce projet?', /^mam udelat kone (?:co|ktery) se chce projet$/],
     ['Pěkná mechanika.', /^pekna mechanika$/],
     ['Tohle je Rubi, Rubi z Pito.', /^(?:tohle je |to je )?rub[iy](?: rub[iy])?(?: z (?:pito|pyto|puteaux))?$/],
     ['Bistro U dvou přátel.', /^(?:bistro |hospoda |restaurace )?u (?:dvou|2) (?:pratel|kamaradu)$/],
-    ['Říkám mu půl prdeláci, ty žereš jak bagr.', /^(?:(?:rikam (?:mu |ti )?)?pul ?prdelac[ieu] )?(?:ty )?zeres (?:jak|jako) bagr$/],
+    ['Říkám mu půl prdeláci, ty žereš jak bagr.', /^(?:(?:rikam (?:mu |ti )?)?pul ?prdelac[ieua]?(?: (?:ty )?zeres jako? bagr)?|(?:ty )?zeres jako? bagr)$/],
     ['Ne, kadím.', /^ne kadim$/],
     ['Směnárna!', /^(?:tohle je |to je )?smenarna$/],
     ['Hledáme debila, jeřábníka a zabijáka.', /^hledame (?:jednoho )?debila (?:a )?jerabnika (?:a )?zabijaka$/],
     ['Jmenoval se Míšo nebo Mišel?', /^(?:(?:jmenoval|menoval|jmenuje) se )?mi(?:so|sa|cho) (?:a )?nebo (?:misel|michel)$/],
+    ['Čistírna!', /^(?:tohle je |to je )?cistirna$/],
+    ['Skvrna!', /^(?:tohle je |to je )?skvrna$/],
     ['Ty jíš?', /^ty jis$/]
   ];
   const movieCues = [
