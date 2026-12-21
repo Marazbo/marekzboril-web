@@ -52,11 +52,16 @@ function calculate() {
     const valid=/^-?\d+(\.\d{1,3})?$/.test(clean) && n>=Number(input.dataset.min) && n<=Number(input.dataset.max)
       && (input.dataset.decimal==='true' || Number.isInteger(n));
     input.setAttribute('aria-invalid',String(!valid));
+    const error=document.getElementById(input.id+'-error');
+    error.hidden=valid;
+    if (valid) input.removeAttribute('aria-describedby');
+    else input.setAttribute('aria-describedby',error.id);
     return valid ? n : NaN;
   });
   results.replaceChildren();
   if (values.some(Number.isNaN)) {
-    results.textContent='Zkontrolujte zvýrazněné pole. '+fields.querySelector('[aria-invalid=true]').title+'.';
+    const first=fields.querySelector('[aria-invalid=true]');
+    results.textContent=first.labels[0].textContent+': '+first.title;
     return;
   }
   for(const [name,value] of plans[select.value].result(values)){
@@ -82,10 +87,16 @@ function show() {
     const decimal=text.includes('%');
     input.inputMode=decimal?'decimal':'numeric';
     input.value=valuesByPlan.get(select.value)?.[i] ?? String(value).replace('.',',');
-    input.title='Rozsah '+min+' až '+max;
+    input.id='plan-field-'+i;
+    const error=document.createElement('small');
+    error.id=input.id+'-error';
+    const range=min.toLocaleString('cs-CZ')+' až '+max.toLocaleString('cs-CZ');
+    input.title=decimal ? 'Zadejte číslo v rozsahu '+range+' (nejvýše 3 desetinná místa).'
+                        : 'Zadejte celé číslo v rozsahu '+range+'.';
+    error.textContent=input.title;
     Object.assign(input.dataset,{min,max,decimal});
     label.append(text,input);
-    fields.append(label);
+    fields.append(label,error);
   }
   if (['dostupnost','refinancovani'].includes(select.value)) {
     const rate=fields.querySelectorAll('input')[select.value==='dostupnost'?1:3];
