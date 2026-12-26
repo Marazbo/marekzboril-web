@@ -28,3 +28,9 @@ for url,card in cards:
         price=' '.join(value.split())+' Kč'+(' (Za m2)' if unit else '')
         assert '<strong>'+price+'</strong>' in ' '.join(detail.split()),code
 print(len(cards),'ověřených cen a odkazů')
+
+# Kontroluj také skutečně nasazený výběr, nikoli jen soubory v main.
+with urlopen('https://marekzboril.cz/', timeout=15) as page:
+    assert page.url == 'https://marekzboril.cz/'
+    live = page.read().decode()
+assert re.findall(r'<a class="listing" href="([^"]+)">(.*?)</a>', live, re.S) == cards, 'Rozdíl na živém webu'
