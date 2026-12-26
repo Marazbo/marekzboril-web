@@ -1,5 +1,8 @@
 name: Kontrola webu MZ
 on:
+  schedule:
+    - cron: "15 4 * * 1"
+  workflow_dispatch:
   pull_request:
     paths: ['**.js', '**.mjs', '**.html', 'web.css', 'sitemap.xml', 'images/**', '_headers', 'package*.json', 'tests/**', '.github/workflows/asistent.yml']
 permissions:
@@ -20,3 +23,5 @@ jobs:
           python tests/poradna.py
           python tests/security.py
           python tests/web.py
+      - if: github.event_name != 'pull_request' && always()
+        run: python tests/provoz.py || (sleep 15 && python tests/provoz.py)

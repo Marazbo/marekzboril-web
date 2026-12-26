@@ -1,0 +1,20 @@
+name: Změny větví
+on:
+  push:
+    branches: ['**']
+  create:
+  delete:
+permissions: {}
+jobs:
+  zaznam:
+    if: github.event_name == 'push' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Zaznamenej událost bez stažení kódu
+        env:
+          REF_NAME: ${{ github.event.ref }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          FORCED: ${{ github.event.forced }}
+        run: printf '%s %s %s -> %s forced=%s\n' "$GITHUB_EVENT_NAME" "$REF_NAME" "$BEFORE" "$AFTER" "$FORCED"

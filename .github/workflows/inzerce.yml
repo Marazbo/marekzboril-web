@@ -1,0 +1,20 @@
+name: Denní kontrola inzerce
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['tests/nabidky.py', '.github/workflows/inzerce.yml']
+permissions:
+  contents: read
+jobs:
+  inzerce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m py_compile tests/nabidky.py
+      - if: github.event_name != 'pull_request'
+        run: python tests/nabidky.py
