@@ -17,7 +17,12 @@ assert [row['url'] for row in schema['itemListElement']] == [url for url,_ in ca
 profile,_ = read('https://swisslife-reality.cz/marek.zboril')
 assert re.search(r'<h1[^>]*>\s*Marek Zbořil\s*</h1>',profile)
 ids = set(re.findall(r'/bo/(\d+)\?agent_urlName=marek\.zboril',profile))
-assert ids and ids == {url.split('-')[-1] for url,_ in cards}, 'Prověřit změnu portfolia, včetně stránkování'
+assert ids, 'Profil neobsahuje ověřitelná ID. Prověřit zdroj, nabídky ponechat.'
+local_ids = {url.split('-')[-1] for url,_ in cards}
+if ids != local_ids:
+    only_site = ', '.join(sorted(local_ids - ids)) or 'žádné'
+    only_profile = ', '.join(sorted(ids - local_ids)) or 'žádné'
+    raise AssertionError(f'Pouze na webu: {only_site}. Pouze na profilu: {only_profile}. Ověřte detaily a stránkování.')
 for url,card in cards:
     code=url.split('-')[-1]
     detail,final=read(url)
